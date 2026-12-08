@@ -1,5 +1,5 @@
 PKG="SSTspmbs"
-NAME="spm-bootstrap - Sunstorm Package Manager (CLI bootstrap variant)"
+NAME="spmbootstrap - Sunstorm Package Manager (CLI bootstrap variant)"
 ARCH="sparc"
 VERSION="0.1.0,REV=1"
 CATEGORY="application"
