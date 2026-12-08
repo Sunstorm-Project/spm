@@ -1,0 +1,24 @@
+# Package traits — spm-bootstrap
+#
+# CLI-only build of spm.  No openssl link-time dependency (HTTPS support
+# is loaded via dlopen at runtime; bootstrap won't have it on the bare
+# snapshot, and that's fine — the bootstrap variant is for installing
+# local .pkg.* files, not pulling from HTTPS registries).
+#
+# compression=lzw forces .pkg.Z output so the bare snapshot (which has
+# Solaris native uncompress but not yet SST gzip) can install it via
+# native pkgadd before SST gzip is in place.
+
+compression=lzw
+
+# Standard workload traits — same as the regular spm package.
+workload_profileable=yes
+loop_heavy=no
+threads_self_managed=no
+alias_clean=yes
+alignment_clean=yes
+strict_fp=no
+mp_candidate=no
+large_locality_sensitive=no
+vis_beneficial=no
+expected_outputs=binary
