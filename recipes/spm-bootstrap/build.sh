@@ -31,7 +31,8 @@ build_spm_bootstrap() {
     cp -a "${spm_source_dir}" "${spm_work_dir}"
     cd "${spm_work_dir}"
 
-    local spm_cflags="${COMMON_CFLAGS} ${COMMON_CPPFLAGS} -Wall -D_REENTRANT"
+    # SPM uses native Solaris sockets with no emulated creation flags.
+    local spm_cflags="${COMMON_CFLAGS} ${COMMON_CPPFLAGS} -Wall -D_REENTRANT -DSOLCOMPAT_NATIVE_SOCKET"
     local spm_ldflags="${COMMON_LDFLAGS} ${COMMON_LIBS}"
 
     log "  Building spm CLI (no GUI, no agent)..."

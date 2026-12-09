@@ -31,7 +31,8 @@ build_spm() {
 
     # spm uses a hand-written Makefile; invoke cross-compiler directly.
     # spm loads OpenSSL at runtime via dlopen — only needs headers at compile time.
-    local spm_cflags="${COMMON_CFLAGS} ${COMMON_CPPFLAGS} -Wall -D_REENTRANT"
+    # SPM uses native Solaris sockets with no emulated creation flags.
+    local spm_cflags="${COMMON_CFLAGS} ${COMMON_CPPFLAGS} -Wall -D_REENTRANT -DSOLCOMPAT_NATIVE_SOCKET"
     local spm_ldflags="${COMMON_LDFLAGS} ${COMMON_LIBS}"
 
     log "  Building the SPM CLI, GUI and agent..."
