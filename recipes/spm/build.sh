@@ -57,6 +57,15 @@ build_spm() {
     ln -s ../init.d/spm-agent "${dest}/etc/rc0.d/K10spm-agent"
     [ -f spm.1 ]  && cp spm.1  "${dest}${PREFIX}/share/man/man1/"
     [ -f spm.1m ] && cp spm.1m "${dest}${PREFIX}/share/man/man1/"
+    # CDE discovers actions, icons and application launchers in these system paths.
+    local appconfig="${dest}/usr/dt/appconfig"
+    mkdir -p "${appconfig}/types/C" "${appconfig}/icons/C" \
+             "${appconfig}/appmanager/C/System_Admin" "${dest}${PREFIX}/share/dt"
+    cp dt/types/spm.dt "${appconfig}/types/C/"
+    cp dt/icons/Spm.* "${appconfig}/icons/C/"
+    cp dt/types/spm.dt dt/icons/Spm.* "${dest}${PREFIX}/share/dt/"
+    printf '%s\n' '#!/bin/sh' 'exec /usr/dt/bin/dtaction SpmGui' > "${appconfig}/appmanager/C/System_Admin/SpmGui"
+    chmod 755 "${appconfig}/appmanager/C/System_Admin/SpmGui"
     cp repos.conf.example "${dest}${PREFIX}/etc/repos.conf.example"
 
     pkg_staging "${PKG_CODE}" "${VERSION}" "${dest}" "${PACKAGES_DIR}/spm"
