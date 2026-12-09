@@ -3,6 +3,9 @@ import base64
 import argparse
 import hashlib
 import json
+import os
+from pathlib import Path
+from catalog_signature import ROOT, sign, verify
 import re
 import subprocess
 
@@ -62,13 +65,23 @@ def sv_metadata(data):
     return code.decode('ascii'), sorted(set(deps)), info.get(b'PSTAMP', b'').decode('ascii')
 
 
-def refresh(check_only):
+KEY = ROOT / "catalog-key.inc"
+# Last verified unsigned catalog. Only the publisher accepts this exact migration input.
+UNSIGNED_BASELINE = "46a7ca7e1ddb46c61336f06ba3d233db6f46220d65f226c9b56376af6d4e0096"
+
+
+def refresh(check_only, pending):
     record = json.loads(subprocess.check_output(["gh", "api", CONTENT + "?ref=catalog"]))
-    catalog = json.loads(base64.b64decode(record["content"]))
+    original = base64.b64decode(record["content"])
+    bootstrap = hashlib.sha256(original).hexdigest() == UNSIGNED_BASELINE
+    if not bootstrap:
+        verify(original, KEY)
+    catalog = json.loads(original)
+    catalog.pop("signature", None)
     repositories = catalog["repositories"]
     old = {a["browser_download_url"]: a for releases in repositories.values()
            for release in releases for a in release["assets"]}
-    changed = False
+    changed = bootstrap
     for repo in pages(f"orgs/{OWNER}/repos?type=public&per_page=100"):
         name = repo["name"]
         if repo["archived"] or name.lower() == "sunstorm":
@@ -117,19 +130,36 @@ def refresh(check_only):
                     releases.append(entry)
                 entry["assets"].append(item)
                 changed = True
-    if check_only and changed:
-        print("Catalog refresh has pending updates")
+    if check_only:
+        print("Catalog refresh has pending updates" if changed else "Catalog is current")
         return
     if changed:
-        data = (json.dumps(catalog, indent=2) + "\n").encode()
-        update = dict(branch="catalog", sha=record["sha"], message="Refresh Solaris package catalog",
-                      content=base64.b64encode(data).decode())
-        subprocess.run(["gh", "api", "--method", "PUT", CONTENT, "--input", "-"],
-                       input=json.dumps(update).encode(), stdout=subprocess.DEVNULL, check=True)
-    print("Catalog updated" if changed else "Catalog is current")
+        pending.write_text(json.dumps(dict(sha=record["sha"], catalog=catalog)))
+    print("Catalog refresh prepared" if changed else "Catalog is current")
+
+
+def publish(pending):
+    private_key = os.environ.pop("CATALOG_SIGNING_KEY").encode()
+    if not pending.exists():
+        return
+    candidate = json.loads(pending.read_text())
+    data = sign(candidate["catalog"], private_key, KEY)
+    update = dict(branch="catalog", sha=candidate["sha"], message="Publish signed Solaris package catalog",
+                  content=base64.b64encode(data).decode())
+    subprocess.run(["gh", "api", "--method", "PUT", CONTENT, "--input", "-"],
+                   input=json.dumps(update).encode(), stdout=subprocess.DEVNULL, check=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
-    refresh(parser.parse_args().check)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--prepare", type=Path)
+    mode.add_argument("--publish", type=Path)
+    args = parser.parse_args()
+    if args.publish:
+        publish(args.publish)
+    elif args.prepare or args.check:
+        refresh(args.check, args.prepare)
+    else:
+        parser.error("specify --check, --prepare or --publish")

@@ -7,7 +7,7 @@
 # Produces: spm-VERSION-sparc.pkg
 
 PKGNAME="SSTspm"
-VERSION="1.0.1"
+VERSION="1.0.2"
 BASEDIR="/opt/sst"
 SRCDIR=${SRCDIR:-`pwd`}
 BUILDDIR="/tmp/spm-build"

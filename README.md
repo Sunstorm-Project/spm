@@ -197,3 +197,11 @@ CC=/opt/sst/bin/gcc sh build-pkg.sh
 ## License
 
 MIT
+
+### Catalog signatures
+
+SPM and the bootstrap CLI embed the Sunstorm Ed25519 public key. During
+`spm update` they authenticate the catalog before importing any package
+entries. The catalog signature covers the release URLs, SHA-256 digests and
+dependency metadata. Package downloads still use HTTPS and digest verification.
+A failed catalog signature leaves the last saved index in place.
