@@ -204,6 +204,14 @@ int config_load(spm_config_t *cfg)
 
     fclose(f);
 
+    /* The original installer selected this filename. Keep an existing local
+     * trust bundle, including a site-managed symlink. */
+    if (strcmp(cfg->ca_bundle, "/opt/sst/etc/ssl/certs/ca-bundle.crt") == 0) {
+        struct stat st;
+        if (lstat(cfg->ca_bundle, &st) < 0 && errno == ENOENT)
+            strcpy(cfg->ca_bundle, SPM_CA_BUNDLE);
+    }
+
     /* Migrate the retired built-in source in memory. Custom sources keep
      * their URLs, names, and enabled settings. */
     for (i = 0; i < cfg->repo_count; ++i) {
