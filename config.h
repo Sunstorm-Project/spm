@@ -15,6 +15,7 @@
 #define SPM_VAR       SPM_BASE "/var"
 #define SPM_CACHE     SPM_VAR  "/cache"
 #define SPM_ROLLBACK  SPM_VAR  "/rollback"
+#define SPM_CATALOG_URL "https://raw.githubusercontent.com/Sunstorm-Project/spm/catalog/catalog.json"
 #define SPM_CONF      SPM_ETC  "/repos.conf"
 #define SPM_INSTALLED SPM_VAR  "/installed.db"
 #define SPM_IDX_DIR   SPM_VAR  "/index"
@@ -26,9 +27,10 @@
 
 #define REPO_TYPE_TGCWARE   1
 #define REPO_TYPE_GITHUB    2
+#define REPO_TYPE_CATALOG   3
 
 #define MAX_REPOS           16
-#define MAX_GH_REPOS        32
+#define MAX_GH_REPOS        128
 
 /* Repository definition */
 typedef struct {

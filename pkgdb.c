@@ -113,15 +113,13 @@ void pkgdb_add_tgcware(pkgdb_t *db, const tgc_index_t *idx,
  * GITHUB RELEASES IMPORT
  * ================================================================ */
 
-void pkgdb_add_github(pkgdb_t *db, const char *json_body,
+static int import_github_releases(pkgdb_t *db, json_value_t *root,
+                                  int from_catalog,
                        const char *repo_name, const char *gh_repo,
                        const char *owner)
 {
-    json_value_t *root;
     int i, j, nrel;
-
-    root = json_parse(json_body);
-    if (!root) return;
+    if (!root) return -1;
 
     /* GitHub API returns an array of releases */
     if (root->type == JSON_ARRAY) {
@@ -315,6 +313,41 @@ void pkgdb_add_github(pkgdb_t *db, const char *json_body,
                 }
             }
 
+            if (from_catalog) {
+                const char *code = json_get_str(asset, "package_code");
+                const char *stamp = json_get_str(asset, "pstamp");
+                json_value_t *deps = json_get(asset, "dependencies");
+                size_t used = 0;
+                int k;
+
+                if (stamp) {
+                    if (!spm_safe_component(stamp) || strlen(stamp) >= sizeof(pkg.pstamp))
+                        return -1;
+                    strcpy(pkg.pstamp, stamp);
+                }
+                if (deps && deps->type != JSON_ARRAY)
+                    return -1;
+                for (k = 0; deps && k < json_array_len(deps); ++k) {
+                    json_value_t *value = json_array_get(deps, k);
+                    const char *dep;
+                    size_t length;
+                    if (!value || value->type != JSON_STRING)
+                        return -1;
+                    dep = value->u.str_val;
+                    if (!spm_safe_component(dep))
+                        return -1;
+                    length = strlen(dep);
+                    if (used + (used != 0) + length >= sizeof(pkg.deps))
+                        return -1;
+                    if (used) pkg.deps[used++] = ',';
+                    memcpy(pkg.deps + used, dep, length + 1);
+                    used += length;
+                }
+                if (code && spm_safe_component(code) &&
+                    strlen(code) < sizeof(pkg.pkg_code))
+                    strcpy(pkg.pkg_code, code);
+            }
+
             /* Per-package description when name was extracted from
              * filename (avoids all sunstorm assets sharing one desc) */
             if (pkg.name[0] && pkg.version[0]) {
@@ -326,7 +359,79 @@ void pkgdb_add_github(pkgdb_t *db, const char *json_body,
         }
     }
 
+    return nrel;
+}
+
+int pkgdb_add_github(pkgdb_t *db, const char *body, const char *repo_name,
+                     const char *gh_repo, const char *owner)
+{
+    json_value_t *root = json_parse(body);
+    int count;
+
+    if (!root || root->type != JSON_ARRAY) {
+        if (root) json_free(root);
+        return -1;
+    }
+    count = import_github_releases(db, root, 0, repo_name, gh_repo, owner);
     json_free(root);
+    return count;
+}
+
+int pkgdb_add_catalog(pkgdb_t *db, const char *body, const char *repo_name)
+{
+    json_value_t *root = json_parse(body);
+    json_value_t *repos;
+    const char *owner;
+    int i, j, k, before = db->avail_count;
+    int result = -1;
+
+    if (!root || json_get_int(root, "schema") != 1)
+        goto done;
+    owner = json_get_str(root, "owner");
+    repos = json_get(root, "repositories");
+    if (!owner || !spm_safe_component(owner) || !repos ||
+        repos->type != JSON_OBJECT || repos->u.obj.count == 0)
+        goto done;
+
+    for (i = 0; i < repos->u.obj.count; i++) {
+        json_pair_t *entry = &repos->u.obj.pairs[i];
+        char prefix[256];
+        int length;
+
+        if (!spm_safe_component(entry->key) || entry->value->type != JSON_ARRAY)
+            goto done;
+        length = snprintf(prefix, sizeof(prefix),
+                          "https://github.com/%s/%s/releases/download/", owner, entry->key);
+        if (length < 0 || length >= (int)sizeof(prefix))
+            goto done;
+
+        for (j = 0; j < json_array_len(entry->value); j++) {
+            json_value_t *release = json_array_get(entry->value, j);
+            json_value_t *assets = json_get(release, "assets");
+            if (!assets || assets->type != JSON_ARRAY)
+                goto done;
+            for (k = 0; k < json_array_len(assets); k++) {
+                json_value_t *asset = json_array_get(assets, k);
+                const char *url = json_get_str(asset, "browser_download_url");
+                const char *digest = json_get_str(asset, "digest");
+                if (!url || strncmp(url, prefix, length) != 0 ||
+                    !digest || strncmp(digest, "sha256:", 7) != 0 ||
+                    strlen(digest) != 71 ||
+                    strspn(digest + 7, "0123456789abcdefABCDEF") != 64)
+                    goto done;
+            }
+        }
+        if (import_github_releases(db, entry->value, 1, repo_name, entry->key, owner) < 0)
+            goto done;
+    }
+    if (db->avail_count > before)
+        result = db->avail_count - before;
+
+done:
+    if (result < 0)
+        db->avail_count = before;
+    if (root) json_free(root);
+    return result;
 }
 
 /* ================================================================
@@ -345,16 +450,16 @@ int pkgdb_save_index(const pkgdb_t *db)
 
     fprintf(f, "# spm available package index\n");
     fprintf(f, "# name|version|release|arch|pkg_code|desc|download|"
-               "filename|md5|deps|size|repo|src_type|src_url|src_repo\n");
+               "filename|md5|deps|size|repo|src_type|src_url|src_repo|pstamp\n");
 
     for (i = 0; i < db->avail_count; i++) {
         const avail_pkg_t *p = &db->available[i];
-        fprintf(f, "%s|%s|%d|%s|%s|%s|%s|%s|%s|%s|%s|%s|%d|%s|%s\n",
+        fprintf(f, "%s|%s|%d|%s|%s|%s|%s|%s|%s|%s|%s|%s|%d|%s|%s|%s\n",
                 p->name, p->version, p->release, p->arch,
                 p->pkg_code, p->description, p->download_url,
                 p->filename, p->md5, p->deps, p->size_str,
                 p->repo_name, p->source_type, p->source_url,
-                p->source_repo);
+                p->source_repo, p->pstamp);
     }
 
     fclose(f);
@@ -364,7 +469,7 @@ int pkgdb_save_index(const pkgdb_t *db)
 static void load_avail_line(pkgdb_t *db, char *line)
 {
     avail_pkg_t pkg;
-    char *fields[15];
+    char *fields[16];
     int nf = 0;
     char *tok;
 
@@ -372,7 +477,7 @@ static void load_avail_line(pkgdb_t *db, char *line)
     memset(fields, 0, sizeof(fields));
 
     tok = line;
-    while (tok && nf < 15) {
+    while (tok && nf < 16) {
         fields[nf++] = tok;
         tok = strchr(tok, '|');
         if (tok) *tok++ = '\0';
@@ -396,6 +501,7 @@ static void load_avail_line(pkgdb_t *db, char *line)
     if (nf > 13) strncpy(pkg.source_url, fields[13], sizeof(pkg.source_url) - 1);
     if (nf > 14) strncpy(pkg.source_repo, fields[14], sizeof(pkg.source_repo) - 1);
 
+    if (nf > 15) strncpy(pkg.pstamp, fields[15], sizeof(pkg.pstamp) - 1);
     add_avail(db, &pkg);
 }
 
@@ -575,6 +681,10 @@ int pkgdb_load_installed(pkgdb_t *db)
                 } else if (strncmp(line, "VERSION=", 8) == 0) {
                     val = line + 8;
                     strncpy(pkg.version, val, sizeof(pkg.version) - 1);
+                } else if (strncmp(line, "PSTAMP=", 7) == 0) {
+                    val = line + 7;
+                    if (spm_safe_component(val) && strlen(val) < sizeof(pkg.pstamp))
+                        strcpy(pkg.pstamp, val);
                 } else if (strncmp(line, "INSTDATE=", 9) == 0) {
                     val = line + 9;
                     strncpy(pkg.install_date, val,
@@ -644,6 +754,25 @@ static int ver_cmp(const char *a, const char *b)
     if (*a) return 1;
     if (*b) return -1;
     return 0;
+}
+
+int pkgdb_upgrade_status(const pkgdb_t *db, int available, int installed)
+{
+    const avail_pkg_t *next = &db->available[available];
+    const installed_pkg_t *current = &db->installed[installed];
+    int i;
+
+    if (next->pstamp[0]) {
+        for (i = 0; i < db->avail_count; ++i) {
+            const avail_pkg_t *candidate = &db->available[i];
+            if (candidate->pstamp[0] &&
+                strcmp(candidate->pkg_code, current->pkg_code) == 0 &&
+                strcmp(candidate->pstamp, current->pstamp) == 0)
+                return ver_cmp(next->version, candidate->version) > 0;
+        }
+        return -1;
+    }
+    return ver_cmp(next->version, current->version) > 0;
 }
 
 int pkgdb_find_avail(const pkgdb_t *db, const char *name)
@@ -789,6 +918,14 @@ int pkgdb_avail_is_installed(const pkgdb_t *db, int avail_idx)
 
     if (avail_idx < 0 || avail_idx >= db->avail_count) return 0;
     p = &db->available[avail_idx];
+
+    if (p->pstamp[0]) {
+        for (i = 0; i < db->inst_count; ++i)
+            if (strcmp(db->installed[i].pkg_code, p->pkg_code) == 0 &&
+                strcmp(db->installed[i].pstamp, p->pstamp) == 0)
+                return 1;
+        return 0;
+    }
 
     /* Check by pkg_code and version against installed list */
     if (p->pkg_code[0]) {
@@ -982,11 +1119,13 @@ static int previous_candidate(const pkgdb_t *db, const avail_pkg_t *next, avail_
     for (i = 0; i < db->inst_count; i++) {
         const installed_pkg_t *installed = &db->installed[i];
         if (strcmp(installed->pkg_code, next->pkg_code) != 0 ||
-            version_matches(installed->version, next->version)) continue;
+            (next->pstamp[0] ? strcmp(installed->pstamp, next->pstamp) == 0 :
+             version_matches(installed->version, next->version))) continue;
         for (j = 0; j < db->avail_count; j++) {
             const avail_pkg_t *old = &db->available[j];
             if (strcmp(old->pkg_code, installed->pkg_code) != 0 ||
-                !version_matches(installed->version, old->version) ||
+                (old->pstamp[0] ? strcmp(installed->pstamp, old->pstamp) != 0 :
+                 next->pstamp[0] || !version_matches(installed->version, old->version)) ||
                 !spm_safe_component(old->name) || !spm_safe_component(old->version) ||
                 !spm_safe_component(old->filename) || !spm_safe_component(old->repo_name) ||
                 (old->source_type != SRC_GITHUB && old->source_type != SRC_TGCWARE)) continue;
@@ -1071,6 +1210,7 @@ void pkgdb_record_install(pkgdb_t *db, const avail_pkg_t *pkg,
     memset(&inst, 0, sizeof(inst));
     strncpy(inst.name, pkg->name, sizeof(inst.name) - 1);
     strncpy(inst.version, pkg->version, sizeof(inst.version) - 1);
+    strncpy(inst.pstamp, pkg->pstamp, sizeof(inst.pstamp) - 1);
     strncpy(inst.pkg_code, pkg->pkg_code, sizeof(inst.pkg_code) - 1);
     strncpy(inst.repo_name, pkg->repo_name, sizeof(inst.repo_name) - 1);
     inst.source_type = pkg->source_type;
@@ -1264,92 +1404,54 @@ int pkgdb_rollback(pkgdb_t *db, int inst_idx)
  * DEPENDENCY RESOLUTION
  * ================================================================ */
 
+static int visit_dependencies(pkgdb_t *db, int idx, unsigned char *state,
+                              int *result, int *count)
+{
+    const avail_pkg_t *pkg = &db->available[idx];
+    char copy[sizeof(pkg->deps)], *cursor, *code;
+    state[idx] = 1;
+    snprintf(copy, sizeof(copy), "%s", pkg->deps);
+    for (code = strtok_r(copy, ",", &cursor); code;
+         code = strtok_r(NULL, ",", &cursor)) {
+        int dep;
+        size_t len;
+        while (*code == ' ') code++;
+        len = strlen(code);
+        while (len && code[len-1] == ' ') code[--len] = 0;
+        if (!len || !strcmp(code, pkg->pkg_code) || pkgdb_sys_installed(code))
+            continue;
+        dep = pkgdb_find_by_code(db, code);
+        if (dep < 0 || state[dep] == 1) {
+            fprintf(stderr, "Cannot resolve dependency %s for %s\n", code, pkg->pkg_code);
+            return -1;
+        }
+        if (state[dep] == 2) continue;
+        if (visit_dependencies(db, dep, state, result, count)) return -1;
+        result[(*count)++] = dep;
+    }
+    state[idx] = 2;
+    return 0;
+}
+
 int *pkgdb_resolve_deps(pkgdb_t *db, int avail_idx, int *count)
 {
-    const avail_pkg_t *pkg;
-    int *result = NULL;
-    int alloc = 0, n = 0;
-    char deps_copy[512];
-    char *tok, *saveptr;
-
+    unsigned char *state;
+    int *result;
     *count = 0;
-    if (avail_idx < 0 || avail_idx >= db->avail_count) return NULL;
-    pkg = &db->available[avail_idx];
-
-    if (!pkg->deps[0]) return NULL;
-
-    strncpy(deps_copy, pkg->deps, sizeof(deps_copy) - 1);
-    deps_copy[sizeof(deps_copy) - 1] = '\0';
-
-    tok = strtok_r(deps_copy, ",", &saveptr);
-    while (tok) {
-        /* Trim whitespace */
-        while (*tok == ' ') tok++;
-        {
-            int len = strlen(tok);
-            while (len > 0 && tok[len-1] == ' ') tok[--len] = '\0';
-        }
-
-        /* Skip self-reference (TGCware index includes pkg's own code) */
-        if (*tok && strcmp(tok, pkg->pkg_code) == 0) {
-            tok = strtok_r(NULL, ",", &saveptr);
-            continue;
-        }
-
-        if (*tok) {
-            /* Check if this dep is already installed on the system */
-            if (!pkgdb_sys_installed(tok)) {
-                /* Find in available packages */
-                int dep_idx = pkgdb_find_by_code(db, tok);
-                if (dep_idx >= 0) {
-                    /* Check if not already in our result list */
-                    int found = 0, k;
-                    for (k = 0; k < n; k++) {
-                        if (result[k] == dep_idx) { found = 1; break; }
-                    }
-                    if (!found) {
-                        if (n >= alloc) {
-                            alloc = alloc ? alloc * 2 : 16;
-                            result = (int *)realloc(result, alloc * sizeof(int));
-                        }
-                        result[n++] = dep_idx;
-
-                        /* Recursively resolve sub-dependencies */
-                        {
-                            int sub_count = 0;
-                            int *sub = pkgdb_resolve_deps(db, dep_idx,
-                                                          &sub_count);
-                            if (sub) {
-                                int j;
-                                for (j = 0; j < sub_count; j++) {
-                                    int dup = 0;
-                                    for (k = 0; k < n; k++) {
-                                        if (result[k] == sub[j]) {
-                                            dup = 1;
-                                            break;
-                                        }
-                                    }
-                                    if (!dup) {
-                                        if (n >= alloc) {
-                                            alloc = alloc ? alloc * 2 : 16;
-                                            result = (int *)realloc(result,
-                                                        alloc * sizeof(int));
-                                        }
-                                        result[n++] = sub[j];
-                                    }
-                                }
-                                free(sub);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        tok = strtok_r(NULL, ",", &saveptr);
+    if (avail_idx < 0 || avail_idx >= db->avail_count) {
+        *count = -1;
+        return NULL;
     }
-
-    *count = n;
-    return n > 0 ? result : NULL;
+    state = calloc(db->avail_count, sizeof(*state));
+    result = malloc(db->avail_count * sizeof(*result));
+    if (!state || !result || visit_dependencies(db, avail_idx, state, result, count)) {
+        free(result);
+        result = NULL;
+        *count = -1;
+    }
+    if (*count == 0) { free(result); result = NULL; }
+    free(state);
+    return result;
 }
 
 /* Track visited packages during dep tree printing to avoid cycles */

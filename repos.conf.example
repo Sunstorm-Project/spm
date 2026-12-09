@@ -6,16 +6,8 @@ ca_bundle = /opt/sst/etc/ssl/cert.pem
 interval = 21600
 notify = yes
 
-[repo:firefly128]
-type = github
-name = firefly128 SPARC Apps
-owner = firefly128
-repos = pizzafool,sparccord,wesnoth-sparc
-enabled = yes
-
 [repo:sunstorm]
-type = github
+type = catalog
 name = Sunstorm Distribution
-owner = Sunstorm-Project
-repos = sunstorm
+url = https://raw.githubusercontent.com/Sunstorm-Project/spm/catalog/catalog.json
 enabled = yes

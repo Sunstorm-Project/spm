@@ -45,12 +45,12 @@ build_spm() {
     # Install manually (Makefile targets are Solaris-native paths)
     mkdir -p "${dest}${PREFIX}/bin" \
              "${dest}${PREFIX}/share/man/man1" \
-             "${dest}${PREFIX}/etc/spm"
+             "${dest}${PREFIX}/etc"
 
     cp spm "${dest}${PREFIX}/bin/"
     [ -f spm.1 ]  && cp spm.1  "${dest}${PREFIX}/share/man/man1/"
     [ -f spm.1m ] && cp spm.1m "${dest}${PREFIX}/share/man/man1/"
-    [ -f spm.conf.sample ] && cp spm.conf.sample "${dest}${PREFIX}/etc/spm/"
+    cp repos.conf.example "${dest}${PREFIX}/etc/repos.conf.example"
 
     pkg_staging "${PKG_CODE}" "${VERSION}" "${dest}" "${PACKAGES_DIR}/spm"
 }

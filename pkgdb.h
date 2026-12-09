@@ -22,6 +22,7 @@
 
 typedef struct {
     char name[128];         /* Human name: "curl", "pizzafool" */
+    char pstamp[64];        /* Exact native build stamp, when verified */
     char version[64];       /* "8.18.0", "1.0" */
     int  release;           /* Release number (TGCware) or 0 */
     char arch[32];          /* "sparc", "sparcv8", "sparc64" */
@@ -47,6 +48,7 @@ typedef struct {
     char version[64];
     char pkg_code[64];
     char repo_name[64];
+    char pstamp[64];
     char install_date[32];
     char pkg_file[256];     /* Cached .pkg path for rollback */
     int  source_type;
@@ -92,7 +94,9 @@ void pkgdb_add_tgcware(pkgdb_t *db, const tgc_index_t *idx,
  * gh_repo: "pizzafool" (the GitHub repository name).
  * owner: "firefly128" (the GitHub username).
  */
-void pkgdb_add_github(pkgdb_t *db, const char *json_body,
+int pkgdb_add_catalog(pkgdb_t *db, const char *body, const char *repo_name);
+
+int pkgdb_add_github(pkgdb_t *db, const char *json_body,
                        const char *repo_name, const char *gh_repo,
                        const char *owner);
 
@@ -135,6 +139,9 @@ int pkgdb_find_installed(const pkgdb_t *db, const char *name);
  * Find available package by SVR4 package code.
  * Returns index or -1.
  */
+/* Return 1 for newer, 0 otherwise, or -1 for ambiguous build identity. */
+int pkgdb_upgrade_status(const pkgdb_t *db, int available, int installed);
+
 int pkgdb_find_by_code(const pkgdb_t *db, const char *code);
 
 /*

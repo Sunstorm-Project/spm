@@ -85,34 +85,20 @@ void config_defaults(spm_config_t *cfg)
     cfg->agent_interval = AGENT_DEFAULT_INTERVAL;
     cfg->agent_notify = 1;
 
-    /* firefly128 GitHub releases */
-    cfg->repos[0].type = REPO_TYPE_GITHUB;
+    cfg->repos[0].type = REPO_TYPE_CATALOG;
     cfg->repos[0].enabled = 1;
-    strcpy(cfg->repos[0].name, "firefly128");
-    strcpy(cfg->repos[0].display_name, "firefly128 SPARC Apps");
-    strcpy(cfg->repos[0].owner, "firefly128");
-    strcpy(cfg->repos[0].repos[0], "pizzafool");
-    strcpy(cfg->repos[0].repos[1], "sparccord");
-    strcpy(cfg->repos[0].repos[2], "wesnoth-sparc");
-    cfg->repos[0].repo_count = 3;
-
-    /* Sunstorm distribution packages */
-    cfg->repos[1].type = REPO_TYPE_GITHUB;
-    cfg->repos[1].enabled = 1;
-    strcpy(cfg->repos[1].name, "sunstorm");
-    strcpy(cfg->repos[1].display_name, "Sunstorm Distribution");
-    strcpy(cfg->repos[1].owner, "Sunstorm-Project");
-    strcpy(cfg->repos[1].repos[0], "sunstorm");
-    cfg->repos[1].repo_count = 1;
-
-    cfg->repo_count = 2;
+    strcpy(cfg->repos[0].name, "sunstorm");
+    strcpy(cfg->repos[0].display_name, "Sunstorm Distribution");
+    strcpy(cfg->repos[0].url, SPM_CATALOG_URL);
+    cfg->repo_count = 1;
 }
 
 int config_load(spm_config_t *cfg)
 {
     FILE *f;
-    char line[1024];
+    char line[MAX_GH_REPOS * 65 + 16];
     char section[128] = "";
+    int i;
     repo_def_t *cur_repo = NULL;
 
     config_defaults(cfg);
@@ -184,6 +170,8 @@ int config_load(spm_config_t *cfg)
                     cur_repo->type = REPO_TYPE_TGCWARE;
                 else if (strcmp(val, "github") == 0)
                     cur_repo->type = REPO_TYPE_GITHUB;
+                else if (strcmp(val, "catalog") == 0)
+                    cur_repo->type = REPO_TYPE_CATALOG;
             } else if (strcmp(key, "name") == 0) {
                 strncpy(cur_repo->display_name, val,
                         sizeof(cur_repo->display_name) - 1);
@@ -215,6 +203,20 @@ int config_load(spm_config_t *cfg)
     }
 
     fclose(f);
+
+    /* Migrate the retired built-in source in memory. Custom sources keep
+     * their URLs, names, and enabled settings. */
+    for (i = 0; i < cfg->repo_count; ++i) {
+        repo_def_t *repo = &cfg->repos[i];
+        if (repo->type == REPO_TYPE_GITHUB &&
+            strcmp(repo->name, "sunstorm") == 0 &&
+            (strcmp(repo->owner, "Sunstorm-Project") == 0 ||
+             strcmp(repo->owner, "firefly128") == 0) &&
+            repo->repo_count == 1 && strcmp(repo->repos[0], "sunstorm") == 0) {
+            repo->type = REPO_TYPE_CATALOG;
+            strcpy(repo->url, SPM_CATALOG_URL);
+        }
+    }
 
     return 0;
 }
@@ -248,11 +250,12 @@ int config_save(const spm_config_t *cfg)
 
         fprintf(f, "[repo:%s]\n", r->name);
         fprintf(f, "type = %s\n",
+                r->type == REPO_TYPE_CATALOG ? "catalog" :
                 r->type == REPO_TYPE_TGCWARE ? "tgcware" : "github");
         fprintf(f, "name = %s\n", r->display_name);
         fprintf(f, "enabled = %s\n", r->enabled ? "yes" : "no");
 
-        if (r->type == REPO_TYPE_TGCWARE) {
+        if (r->type == REPO_TYPE_TGCWARE || r->type == REPO_TYPE_CATALOG) {
             fprintf(f, "url = %s\n", r->url);
             if (r->source_url[0])
                 fprintf(f, "source = %s\n", r->source_url);

@@ -15,24 +15,25 @@ class DefaultsTests(unittest.TestCase):
 #include "config.h"
 #include <stdio.h>
 int main(void) {
-    spm_config_t cfg; int i;
+    spm_config_t cfg; int i, j;
     config_defaults(&cfg);
     printf("%s\n%d\n",cfg.ca_bundle,cfg.repo_count);
-    for(i=0;i<cfg.repo_count;i++)
-        printf("%s %d %d %s\n",cfg.repos[i].name,cfg.repos[i].enabled,cfg.repos[i].type,cfg.repos[i].owner);
+    for(i=0;i<cfg.repo_count;i++) {
+        printf("%s %d %d %s",cfg.repos[i].name,cfg.repos[i].enabled,cfg.repos[i].type,cfg.repos[i].url);
+        for (j=0; j<cfg.repos[i].repo_count; j++)
+            printf(" %s", cfg.repos[i].repos[j]);
+        putchar('\n');
+    }
     return 0;
 }
 ''')
             subprocess.run(['cc','-Wall','-Wextra','-I'+str(ROOT),str(ROOT/'config.c'),str(source),'-o',str(binary)],check=True)
             lines=subprocess.check_output([str(binary)],text=True).splitlines()
-            self.assertEqual(lines[:2],['/opt/sst/etc/ssl/cert.pem','2'])
+            self.assertEqual(lines[:2],['/opt/sst/etc/ssl/cert.pem','1'])
             repos={line.split()[0]:line.split()[1:] for line in lines[2:]}
-            self.assertEqual(set(repos),{'firefly128','sunstorm'})
-            self.assertTrue(all(fields[:2]==['1','2'] for fields in repos.values()))
-            self.assertEqual(repos['sunstorm'][2],'Sunstorm-Project')
             sample=configparser.ConfigParser();sample.read(ROOT/'repos.conf.example')
             self.assertEqual(sample['ssl']['ca_bundle'],lines[0])
-            self.assertEqual(sample['repo:sunstorm']['owner'],repos['sunstorm'][2])
+            self.assertEqual(repos,{'sunstorm':['1','3',sample['repo:sunstorm']['url']]})
             self.assertFalse(any(section=='repo:tgcware' for section in sample.sections()))
 
 if __name__=='__main__':unittest.main()

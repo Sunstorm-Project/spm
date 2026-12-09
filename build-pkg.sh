@@ -71,9 +71,7 @@ cp ${SRCDIR}/dt/icons/Spm.m.pm ${STAGEDIR}${BASEDIR}/share/dt/
 cp ${SRCDIR}/dt/icons/Spm.l.bm ${STAGEDIR}${BASEDIR}/share/dt/
 
 # Generate default config if not present
-if [ ! -f ${STAGEDIR}${BASEDIR}/etc/repos.conf ]; then
-    cp "${SRCDIR}/repos.conf.example" "${STAGEDIR}${BASEDIR}/etc/repos.conf"
-fi
+cp "${SRCDIR}/repos.conf.example" "${STAGEDIR}${BASEDIR}/etc/repos.conf.example"
 
 echo "Staged to ${STAGEDIR}"
 
@@ -107,7 +105,7 @@ f none ${BASEDIR}/bin/spm 0755 root bin
 f none ${BASEDIR}/bin/spm-gui 0755 root bin
 f none ${BASEDIR}/bin/spm-agent 0755 root bin
 d none ${BASEDIR}/etc 0755 root bin
-f none ${BASEDIR}/etc/repos.conf 0644 root bin
+f none ${BASEDIR}/etc/repos.conf.example 0644 root bin
 d none ${BASEDIR}/var 0755 root bin
 d none ${BASEDIR}/var/cache 0755 root bin
 d none ${BASEDIR}/var/index 0755 root bin
