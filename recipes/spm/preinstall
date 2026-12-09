@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+conf="${PKG_INSTALL_ROOT}/opt/sst/etc/repos.conf"
+if [ -f "$conf" ]; then
+    umask 077
+    cp -p "$conf" "${PKGSAV:?}/repos.conf.upgrade"
+fi
+if { [ -z "${PKG_INSTALL_ROOT}" ] || [ "$PKG_INSTALL_ROOT" = / ]; } &&
+   [ -x /etc/init.d/spm-agent ] && [ -f /opt/sst/var/agent.pid ]; then
+    /usr/xpg4/bin/sh /etc/init.d/spm-agent stop
+fi

@@ -1,8 +1,8 @@
 /*
  * spm.c - Sunstorm Package Manager
  *
- * Main CLI entry point.  Uses native OpenSSL (TGCware) for
- * HTTPS access to TGCware repositories and GitHub releases.
+ * Main CLI entry point.  Uses package-owned OpenSSL3 for
+ * HTTPS access to configured repositories and GitHub releases.
  *
  * Commands:
  *   update                  - Refresh package indices
@@ -17,7 +17,7 @@
  *   repo list               - List configured repos
  *   cache clean             - Clear download cache
  *
- * Build: see Makefile (requires -lssl -lcrypto -lsocket -lnsl)
+ * Build: see Makefile (runtime-loaded OpenSSL3; -lsolcompat -lsocket -lnsl -ldl)
  */
 
 #include "config.h"
@@ -63,7 +63,7 @@ static void usage(void)
         "  cache clean         Clear download cache\n"
         "\n"
         "Configuration: %s/repos.conf\n"
-        "SSL: native OpenSSL (TGCware)\n"
+        "SSL: package-owned OpenSSL3\n"
         "\n",
         SPM_VERSION, SPM_ETC);
 }
@@ -146,36 +146,56 @@ static int cmd_update(void)
                 if (resp.body) free(resp.body);
             }
 
+        } else if (r->type == REPO_TYPE_CATALOG) {
+            int count = -1;
+
+            memset(&resp, 0, sizeof(resp));
+            if (strncmp(r->url, "https://", 8) == 0 &&
+                http_get(r->url, &resp) == 0 && resp.status_code == 200 && resp.body)
+                count = pkgdb_add_catalog(g_db, resp.body, r->name);
+            http_response_free(&resp);
+            if (count < 0) {
+                fprintf(stderr, "Could not refresh catalog %s. Existing index retained.\n", r->name);
+                return 1;
+            }
+            printf("  [catalog] %s: %d packages\n", r->name, count);
+            total_pkgs += count;
         } else if (r->type == REPO_TYPE_GITHUB) {
             int j;
             printf("  [github] %s ...\n", r->name);
 
             for (j = 0; j < r->repo_count; j++) {
-                char api_url[512];
+                const int page_size = 100;
                 int before = g_db->avail_count;
-
-                snprintf(api_url, sizeof(api_url),
-                         "https://api.github.com/repos/%s/%s/releases",
-                         r->owner, r->repos[j]);
+                int page, fetched;
 
                 printf("    %s/%s ... ", r->owner, r->repos[j]);
                 fflush(stdout);
+                for (page = 1; ; page++) {
+                    char api_url[512];
+                    int status;
 
-                printf("connecting... ");
-                fflush(stdout);
-
-                memset(&resp, 0, sizeof(resp));
-                if (http_get(api_url, &resp) == 0 && resp.body) {
-                    pkgdb_add_github(g_db, resp.body, r->name,
-                                      r->repos[j], r->owner);
-                    printf(" %d releases\n",
-                           g_db->avail_count - before);
-                    total_pkgs += g_db->avail_count - before;
-                    free(resp.body);
-                } else {
-                    printf(" failed\n");
-                    if (resp.body) free(resp.body);
+                    snprintf(api_url, sizeof(api_url),
+                             "https://api.github.com/repos/%s/%s/releases?per_page=%d&page=%d",
+                             r->owner, r->repos[j], page_size, page);
+                    memset(&resp, 0, sizeof(resp));
+                    fetched = -1;
+                    if (http_get(api_url, &resp) == 0 &&
+                        resp.status_code == 200 && resp.body)
+                        fetched = pkgdb_add_github(g_db, resp.body, r->name,
+                                                  r->repos[j], r->owner);
+                    status = resp.status_code;
+                    http_response_free(&resp);
+                    if (fetched < 0) {
+                        fprintf(stderr, "\nCould not refresh %s/%s page %d (HTTP %d). Existing index retained.\n",
+                                r->owner, r->repos[j], page, status);
+                        return 1;
+                    }
+                    if (fetched < page_size)
+                        break;
                 }
+                printf("%d packages\n", g_db->avail_count - before);
+                total_pkgs += g_db->avail_count - before;
             }
         }
     }
@@ -388,6 +408,7 @@ static int cmd_deps(const char *name)
     {
         int count = 0;
         int *deps = pkgdb_resolve_deps(g_db, idx, &count);
+        if (count < 0) return 1;
         if (deps && count > 0) {
             int j;
             printf("\n%d uninstalled dependencies:\n", count);
@@ -446,7 +467,8 @@ static int cmd_install(int argc, char **argv)
         {
             int dep_count = 0;
             int *deps = pkgdb_resolve_deps(g_db, idx, &dep_count);
-            if (deps && dep_count > 0) {
+            if (dep_count < 0) return 1;
+            if (deps) {
                 int j;
                 printf("\nResolving %d dependencies for %s:\n",
                        dep_count, argv[i]);
@@ -525,7 +547,7 @@ static int cmd_rollback(const char *name)
 static int cmd_upgrade(int argc, char **argv)
 {
     int i;
-    int upgraded = 0;
+    int upgraded = 0, failed = 0;
 
     if (g_db->avail_count == 0) {
         fprintf(stderr, "No packages in index. Run 'spm update' first.\n");
@@ -538,18 +560,23 @@ static int cmd_upgrade(int argc, char **argv)
         fflush(stdout);
         for (i = 0; i < g_db->inst_count; i++) {
             const installed_pkg_t *ip = &g_db->installed[i];
-            int aidx = pkgdb_find_avail(g_db, ip->name);
+            int aidx = pkgdb_find_by_code(g_db, ip->pkg_code);
             if (aidx >= 0) {
                 const avail_pkg_t *ap = &g_db->available[aidx];
-                /* Compare versions */
-                if (strcmp(ap->version, ip->version) != 0) {
+                int upgrade = pkgdb_upgrade_status(g_db, aidx, i);
+                if (upgrade < 0) {
+                    failed++;
+                    fprintf(stderr, "  %s: installed build cannot be identified. Use 'spm upgrade %s' to select the catalog build.\n", ip->pkg_code, ap->name);
+                } else if (upgrade > 0) {
                     printf("  %s: %s -> %s\n", ip->name,
                            ip->version, ap->version);
                     if (pkgdb_install(g_db, aidx) == 0)
                         upgraded++;
+                    else failed++;
                 }
             }
         }
+        if (failed) return 1;
         if (upgraded == 0) printf("All packages are up to date.\n");
         else printf("%d package(s) upgraded.\n", upgraded);
     } else {
@@ -558,15 +585,18 @@ static int cmd_upgrade(int argc, char **argv)
             int aidx = pkgdb_find_avail(g_db, argv[i]);
             if (aidx < 0) {
                 fprintf(stderr, "Package '%s' not found.\n", argv[i]);
+                failed++;
                 continue;
             }
             printf("Upgrading %s...\n", argv[i]);
             if (pkgdb_install(g_db, aidx) == 0)
                 upgraded++;
+            else
+                failed++;
         }
     }
 
-    return 0;
+    return failed != 0;
 }
 
 /* ================================================================
@@ -583,9 +613,10 @@ static int cmd_repo_list(void)
         repo_def_t *r = &g_config.repos[i];
         printf("  [%s] %s\n", r->enabled ? "on " : "off", r->name);
         printf("    Type: %s\n",
+               r->type == REPO_TYPE_CATALOG ? "Catalog" :
                r->type == REPO_TYPE_TGCWARE ? "TGCware" : "GitHub");
 
-        if (r->type == REPO_TYPE_TGCWARE) {
+        if (r->type == REPO_TYPE_TGCWARE || r->type == REPO_TYPE_CATALOG) {
             printf("    URL:  %s\n", r->url);
             if (r->source_url[0])
                 printf("    Src:  %s\n", r->source_url);
@@ -602,7 +633,7 @@ static int cmd_repo_list(void)
         printf("\n");
     }
 
-    printf("SSL: native OpenSSL (TGCware)\n");
+    printf("SSL: package-owned OpenSSL3\n");
     if (g_config.ca_bundle[0])
         printf("CA bundle: %s\n", g_config.ca_bundle);
     return 0;

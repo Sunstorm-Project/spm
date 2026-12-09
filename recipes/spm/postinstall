@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+conf="${PKG_INSTALL_ROOT}/opt/sst/etc/repos.conf"
+saved="${PKGSAV:?}/repos.conf.upgrade"
+if [ -f "$saved" ]; then
+    cp -p "$saved" "$conf"
+    rm -f "$saved"
+elif [ ! -f "$conf" ]; then
+    cp "$conf.example" "$conf"
+fi
+if [ -z "${PKG_INSTALL_ROOT}" ] || [ "$PKG_INSTALL_ROOT" = / ]; then
+    /etc/init.d/spm-agent start
+fi

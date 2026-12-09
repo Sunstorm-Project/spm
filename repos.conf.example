@@ -1,0 +1,13 @@
+# spm repository configuration
+[ssl]
+ca_bundle = /opt/sst/etc/ssl/cert.pem
+
+[agent]
+interval = 21600
+notify = yes
+
+[repo:sunstorm]
+type = catalog
+name = Sunstorm Distribution
+url = https://raw.githubusercontent.com/Sunstorm-Project/spm/catalog/catalog.json
+enabled = yes
