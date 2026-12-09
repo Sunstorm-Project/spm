@@ -1,0 +1,2780 @@
+{
+  "schema": 1,
+  "owner": "Sunstorm-Project",
+  "repositories": {
+    "abuse": [
+      {
+        "tag_name": "sunstorm-0.9.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTabuse-0.9.1.sst-sunos5.7-sparc.pkg",
+            "size": 14724096,
+            "browser_download_url": "https://github.com/Sunstorm-Project/abuse/releases/download/sunstorm-0.9.1/SSTabuse-0.9.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:324299d4f2894a4696141006c21b9775b5a12b3fa2daa29daff5da61b2e475d6",
+            "package_code": "SSTabuse",
+            "dependencies": [
+              "SSTft2",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTsdl2",
+              "SSTsdm",
+              "SSTsphw",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "atk": [
+      {
+        "tag_name": "sunstorm-2.36.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTatk-2.36.0.sst-sunos5.7-sparc.pkg",
+            "size": 1454080,
+            "browser_download_url": "https://github.com/Sunstorm-Project/atk/releases/download/sunstorm-2.36.0/SSTatk-2.36.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:0069056d3969a52ceaa740b8f899ec1d2a6caa7b7798e6159e884f926344332c",
+            "package_code": "SSTatk",
+            "dependencies": [
+              "SSTglib",
+              "SSTgtxt",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "autoconf": [
+      {
+        "tag_name": "sunstorm-2.73",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTaconf-2.73.sst-sunos5.7-sparc.pkg",
+            "size": 3543040,
+            "browser_download_url": "https://github.com/Sunstorm-Project/autoconf/releases/download/sunstorm-2.73/SSTaconf-2.73.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:af71017fa88ed13a82c6e14ae62fdc72dc93dc0fbae079fc86825d5656370f35",
+            "package_code": "SSTaconf",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTm4",
+              "SSTperl"
+            ]
+          }
+        ]
+      }
+    ],
+    "automake": [
+      {
+        "tag_name": "sunstorm-1.18.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTamake-1.18.1.sst-sunos5.7-sparc.pkg",
+            "size": 2623488,
+            "browser_download_url": "https://github.com/Sunstorm-Project/automake/releases/download/sunstorm-1.18.1/SSTamake-1.18.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:0d7e9ddaea2808bc3fd6bf072785d77114a3a66b5cb49c02b1ede6338a671880",
+            "package_code": "SSTamake",
+            "dependencies": [
+              "SSTaconf",
+              "SSTlsolc",
+              "SSTperl"
+            ]
+          }
+        ]
+      }
+    ],
+    "bash": [
+      {
+        "tag_name": "sunstorm-5.3",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTbash-5.3.sst-sunos5.7-sparc.pkg",
+            "size": 1265664,
+            "browser_download_url": "https://github.com/Sunstorm-Project/bash/releases/download/sunstorm-5.3/SSTbash-5.3.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:bfd5a1fd5897c828ed4e2c9a9466b1bcc1a489793d18beffbbf12497bed09f27",
+            "package_code": "SSTbash",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTncurs",
+              "SSTrdln"
+            ]
+          }
+        ]
+      }
+    ],
+    "binutils-gdb": [
+      {
+        "tag_name": "sunstorm-binutils-2.45",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTbinut-2.45.sst-sunos5.7-sparc.pkg",
+            "size": 13148160,
+            "browser_download_url": "https://github.com/Sunstorm-Project/binutils-gdb/releases/download/sunstorm-binutils-2.45/SSTbinut-2.45.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:350ec6882877098201ae48d21edc18c69f09791417051d596c8f185ffd577a9c",
+            "package_code": "SSTbinut",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-gdb-17.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgdb-17.1.sst-sunos5.7-sparc.pkg",
+            "size": 14742528,
+            "browser_download_url": "https://github.com/Sunstorm-Project/binutils-gdb/releases/download/sunstorm-gdb-17.1/SSTgdb-17.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:e628d56fc8aea92c1b226fdfa1fd586600835a65533e76163d2452bcd260170b",
+            "package_code": "SSTgdb",
+            "dependencies": [
+              "SSTexpat",
+              "SSTgmp",
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTlstdc",
+              "SSTmpfr",
+              "SSTncurs",
+              "SSTrdln",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "bison": [
+      {
+        "tag_name": "sunstorm-3.8.2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTbison-3.8.2.sst-sunos5.7-sparc.pkg",
+            "size": 2464256,
+            "browser_download_url": "https://github.com/Sunstorm-Project/bison/releases/download/sunstorm-3.8.2/SSTbison-3.8.2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:2814cf9a6e02450b24dd3a8e715b24fe977d5702c059de5fe8340bd01e149c89",
+            "package_code": "SSTbison",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTm4"
+            ]
+          }
+        ]
+      }
+    ],
+    "boost": [
+      {
+        "tag_name": "sunstorm-1.90.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTboost-1.90.0.sst-sunos5.7-sparc.pkg.gz",
+            "size": 16461779,
+            "browser_download_url": "https://github.com/Sunstorm-Project/boost/releases/download/sunstorm-1.90.0/SSTboost-1.90.0.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:5e3d14df93545cdc5bb25f709f70448ace933371eba6038c1d3af3c42cac9d3d",
+            "package_code": "SSTboost",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "bzip2": [
+      {
+        "tag_name": "sunstorm-1.0.8",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTbz2-1.0.8.sst-sunos5.7-sparc.pkg",
+            "size": 374272,
+            "browser_download_url": "https://github.com/Sunstorm-Project/bzip2/releases/download/sunstorm-1.0.8/SSTbz2-1.0.8.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:a19646ed8428b34fd49fc81e56c0f4e2d5ecd7dbaa7cbde56c237981a82e9a79",
+            "package_code": "SSTbz2",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "cairo": [
+      {
+        "tag_name": "sunstorm-1.18.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTcairo-1.18.4.sst-sunos5.7-sparc.pkg",
+            "size": 1651200,
+            "browser_download_url": "https://github.com/Sunstorm-Project/cairo/releases/download/sunstorm-1.18.4/SSTcairo-1.18.4.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:7a865e56784d84567bbaf9266fe7b433c4f248ae012dd4f2d35d2385c4741e18",
+            "package_code": "SSTcairo",
+            "dependencies": [
+              "SSTexpat",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTglib",
+              "SSTgtxt",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTpixm",
+              "SSTxrnd",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "chocolate-keen": [
+      {
+        "tag_name": "sunstorm-2026.11.03",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTchkeen-2026.11.03.sst-sunos5.7-sparc.pkg",
+            "size": 483328,
+            "browser_download_url": "https://github.com/Sunstorm-Project/chocolate-keen/releases/download/sunstorm-2026.11.03/SSTchkeen-2026.11.03.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:313513048fc5f32e246b97249655d172bd2dad907e975aeaadb1f2d0113be205",
+            "package_code": "SSTchkeen",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTsdl2",
+              "SSTsphw"
+            ]
+          }
+        ]
+      }
+    ],
+    "cmake": [
+      {
+        "tag_name": "sunstorm-4.3.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTcmake-4.3.1.sst-sunos5.7-sparc.pkg",
+            "size": 63422464,
+            "browser_download_url": "https://github.com/Sunstorm-Project/cmake/releases/download/sunstorm-4.3.1/SSTcmake-4.3.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:6f8c7e43a8e6aed711a234c8a812e504cda741913c95cc2522b58682687bbf89",
+            "package_code": "SSTcmake",
+            "dependencies": [
+              "SSTcurl",
+              "SSTlsolc",
+              "SSTncurs",
+              "SSTossl",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "commander-genius": [
+      {
+        "tag_name": "sunstorm-3.5.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTcgeni-3.5.1.sst-sunos5.7-sparc.pkg",
+            "size": 6239232,
+            "browser_download_url": "https://github.com/Sunstorm-Project/commander-genius/releases/download/sunstorm-3.5.1/SSTcgeni-3.5.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:ea194c438174e5cfd5a69f5ebcb9a948ebccf77431b8698c699eaa50d708fd32",
+            "package_code": "SSTcgeni",
+            "dependencies": [
+              "SSTft2",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTsdi",
+              "SSTsdl2",
+              "SSTsdm",
+              "SSTsdttf",
+              "SSTsphw",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "coreutils": [
+      {
+        "tag_name": "sunstorm-9.10",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTcorut-9.10.sst-sunos5.7-sparc.pkg",
+            "size": 3089408,
+            "browser_download_url": "https://github.com/Sunstorm-Project/coreutils/releases/download/sunstorm-9.10/SSTcorut-9.10.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:87386a38810a64402821cc657e2ceac6cd60369279d610cecd09816c8b13e1b5",
+            "package_code": "SSTcorut",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "curl": [
+      {
+        "tag_name": "sunstorm-8.19.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTcurl-8.19.0.sst-sunos5.7-sparc.pkg",
+            "size": 4456960,
+            "browser_download_url": "https://github.com/Sunstorm-Project/curl/releases/download/sunstorm-8.19.0/SSTcurl-8.19.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:df633c081d09464d7c4ea97ade4fe4d5c6e578955a4cda00b38a45e5638b3cc5",
+            "package_code": "SSTcurl",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTossl",
+              "SSTzlib"
+            ]
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-ca-2026.11.05",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTca-2026.11.05.sst-sunos5.7-sparc.pkg",
+            "size": 204800,
+            "browser_download_url": "https://github.com/Sunstorm-Project/curl/releases/download/sunstorm-ca-2026.11.05/SSTca-2026.11.05.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:75382451da313777401e51f059e7f6179c30850beb4bcef5ae017de4a8371e64",
+            "package_code": "SSTca",
+            "dependencies": []
+          }
+        ]
+      }
+    ],
+    "diffutils": [
+      {
+        "tag_name": "sunstorm-3.12",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTdiffu-3.12.sst-sunos5.7-sparc.pkg",
+            "size": 720384,
+            "browser_download_url": "https://github.com/Sunstorm-Project/diffutils/releases/download/sunstorm-3.12/SSTdiffu-3.12.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:2833ad7e74be3c682d3cc2e77c5589c16cce57470040e0b88c1cdceac8b2d8a2",
+            "package_code": "SSTdiffu",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "expat": [
+      {
+        "tag_name": "sunstorm-2.7.5",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTexpat-2.7.5.sst-sunos5.7-sparc.pkg",
+            "size": 451584,
+            "browser_download_url": "https://github.com/Sunstorm-Project/expat/releases/download/sunstorm-2.7.5/SSTexpat-2.7.5.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:b413fb1f7453618a8500578f1d001881dc0c4b8f50c81486d844f4207776ca83",
+            "package_code": "SSTexpat",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "findutils": [
+      {
+        "tag_name": "sunstorm-4.10.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTfindu-4.10.0.sst-sunos5.7-sparc.pkg",
+            "size": 1291776,
+            "browser_download_url": "https://github.com/Sunstorm-Project/findutils/releases/download/sunstorm-4.10.0/SSTfindu-4.10.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:e651f11154caa503766c50e0d990bde1b77f79f471bc593bbdb5cb51c04cfa96",
+            "package_code": "SSTfindu",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "flex": [
+      {
+        "tag_name": "sunstorm-2.6.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTflex-2.6.4.sst-sunos5.7-sparc.pkg",
+            "size": 867840,
+            "browser_download_url": "https://github.com/Sunstorm-Project/flex/releases/download/sunstorm-2.6.4/SSTflex-2.6.4.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:a2c81882d834364291512ec2d53b6df3b3f2b152fbfb13af18e2207f251a0510",
+            "package_code": "SSTflex",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTm4"
+            ]
+          }
+        ]
+      }
+    ],
+    "fontconfig": [
+      {
+        "tag_name": "sunstorm-2.17.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTfcfg-2.17.1.sst-sunos5.7-sparc.pkg",
+            "size": 1164800,
+            "browser_download_url": "https://github.com/Sunstorm-Project/fontconfig/releases/download/sunstorm-2.17.1/SSTfcfg-2.17.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:ea4d69f8dc28770861141c1cfd4c7ac666aa4718aa5992dfee4c5ecebf31cc13",
+            "package_code": "SSTfcfg",
+            "dependencies": [
+              "SSTexpat",
+              "SSTft2",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "freealut": [
+      {
+        "tag_name": "sunstorm-1.1.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSToalut-1.1.0.sst-sunos5.7-sparc.pkg",
+            "size": 131072,
+            "browser_download_url": "https://github.com/Sunstorm-Project/freealut/releases/download/sunstorm-1.1.0/SSToalut-1.1.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:0202f59321824cda0d6f9278a57c223c886fc784f49f74501cac7998b960b5d0",
+            "package_code": "SSToalut",
+            "dependencies": [
+              "SSTlsolc",
+              "SSToal"
+            ]
+          }
+        ]
+      }
+    ],
+    "freetype": [
+      {
+        "tag_name": "sunstorm-2.14.3",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTft2-2.14.3.sst-sunos5.7-sparc.pkg",
+            "size": 1568768,
+            "browser_download_url": "https://github.com/Sunstorm-Project/freetype/releases/download/sunstorm-2.14.3/SSTft2-2.14.3.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:9b716b167afe2efd649e7149f1fec2b10a985b3434e7237b1a2d8b6c756da319",
+            "package_code": "SSTft2",
+            "dependencies": [
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "fribidi": [
+      {
+        "tag_name": "sunstorm-1.0.16",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTfbd-1.0.16.sst-sunos5.7-sparc.pkg",
+            "size": 293376,
+            "browser_download_url": "https://github.com/Sunstorm-Project/fribidi/releases/download/sunstorm-1.0.16/SSTfbd-1.0.16.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:d1ac70eea5a414ad4c2cc344b108e5664c53f0fd8b09d6c38a4f466600f33d0d",
+            "package_code": "SSTfbd",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "gawk": [
+      {
+        "tag_name": "sunstorm-5.4.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgawk-5.4.1.sst-sunos5.7-sparc.pkg",
+            "size": 3903488,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gawk/releases/download/sunstorm-5.4.1/SSTgawk-5.4.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:452621973e6c356418fc6d0bf17225e8ae4e7f78cbf05e06cada16b9c9a5c60e",
+            "package_code": "SSTgawk",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTrdln"
+            ]
+          }
+        ]
+      }
+    ],
+    "gcc": [
+      {
+        "tag_name": "sunstorm-15.3.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgcc-15.3.0.sst-sunos5.7-sparc.pkg",
+            "size": 86512640,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gcc/releases/download/sunstorm-15.3.0/SSTgcc-15.3.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:65925e0808aa74611b3741dd53b57e7be8869d55df6fd8008767f01f306e76f5",
+            "package_code": "SSTgcc",
+            "dependencies": [
+              "SSTbinut",
+              "SSTgmp",
+              "SSTlgcc",
+              "SSTlsolc",
+              "SSTlstdc",
+              "SSTmpc",
+              "SSTmpfr",
+              "SUNWcsr",
+              "SUNWcsu"
+            ]
+          },
+          {
+            "name": "SSTlgcc-15.3.0.sst-sunos5.7-sparc.pkg",
+            "size": 684032,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gcc/releases/download/sunstorm-15.3.0/SSTlgcc-15.3.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:0a683026a0d87129fedbb6a327fa7efdc9fdda33813578aea0aa580dfa7a6e4a",
+            "package_code": "SSTlgcc",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          },
+          {
+            "name": "SSTlstdc-15.3.0.sst-sunos5.7-sparc.pkg",
+            "size": 22507520,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gcc/releases/download/sunstorm-15.3.0/SSTlstdc-15.3.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:7f273b42ae43e64c6973ea3cfa8e2295363d0daa9d7dde16e96b7bb0c28c26c3",
+            "package_code": "SSTlstdc",
+            "dependencies": [
+              "SSTlgcc",
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "gdbm": [
+      {
+        "tag_name": "sunstorm-1.26",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgdbm-1.26.sst-sunos5.7-sparc.pkg",
+            "size": 720896,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gdbm/releases/download/sunstorm-1.26/SSTgdbm-1.26.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:ea8de2a66fdd4ba711ca876357d9f9f3e332958540b064e0314062e6eba09575",
+            "package_code": "SSTgdbm",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "gdk-pixbuf": [
+      {
+        "tag_name": "sunstorm-2.44.6",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgdkpb-2.44.6.sst-sunos5.7-sparc.pkg",
+            "size": 2969088,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gdk-pixbuf/releases/download/sunstorm-2.44.6/SSTgdkpb-2.44.6.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:d57bafb86c39734b0505323e02368d08b06fbd1fbb0af714334eeedb62c78c41",
+            "package_code": "SSTgdkpb",
+            "dependencies": [
+              "SSTglib",
+              "SSTgtxt",
+              "SSTjpeg",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "gettext": [
+      {
+        "tag_name": "sunstorm-1.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgtxt-1.0.sst-sunos5.7-sparc.pkg",
+            "size": 38887424,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gettext/releases/download/sunstorm-1.0/SSTgtxt-1.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:4a9aece8859bfe5acaa1308f9a91da428b51ae4a5c34b60d48f4f2ed7382f83b",
+            "package_code": "SSTgtxt",
+            "dependencies": [
+              "SSTliconv",
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "git": [
+      {
+        "tag_name": "sunstorm-2.53.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgit-2.53.0.sst-sunos5.7-sparc.pkg",
+            "size": 101426688,
+            "browser_download_url": "https://github.com/Sunstorm-Project/git/releases/download/sunstorm-2.53.0/SSTgit-2.53.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:6485bba13c2bceb5fbef5ea39948a40aa22c268ac5d8946cbbca32a07ad1cbac",
+            "package_code": "SSTgit",
+            "dependencies": [
+              "SSTbash",
+              "SSTcurl",
+              "SSTexpat",
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTossl",
+              "SSTpcre2",
+              "SSTperl",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "glib": [
+      {
+        "tag_name": "sunstorm-2.56.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTglib-2.56.4.sst-sunos5.7-sparc.pkg",
+            "size": 15387648,
+            "browser_download_url": "https://github.com/Sunstorm-Project/glib/releases/download/sunstorm-2.56.4/SSTglib-2.56.4.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:9ef640278478d96696345e301200febd7c56a9c71c499233ff8dffb3f5bd45d6",
+            "package_code": "SSTglib",
+            "dependencies": [
+              "SSTgtxt",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "gmp": [
+      {
+        "tag_name": "sunstorm-6.3.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgmp-6.3.0.sst-sunos5.7-sparc.pkg",
+            "size": 1085952,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gmp/releases/download/sunstorm-6.3.0/SSTgmp-6.3.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:8ef310460046e0751131ff15d8af86602ef8ec06f633b41c9f5397929ecc9eef",
+            "package_code": "SSTgmp",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "gnuchess": [
+      {
+        "tag_name": "sunstorm-6.3.0-r2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgchss-6.3.0-r2.sst-sunos5.7-sparc.pkg",
+            "size": 470528,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gnuchess/releases/download/sunstorm-6.3.0-r2/SSTgchss-6.3.0-r2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:c90276c2644144b38f07c7164632a34230c561cf7916b6abd8153fb52fedafe1",
+            "package_code": "SSTgchss",
+            "dependencies": [
+              "SSTlgcc",
+              "SSTlsolc",
+              "SSTlstdc"
+            ]
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-6.3.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgchss-6.3.0.sst-sunos5.7-sparc.pkg",
+            "size": 470528,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gnuchess/releases/download/sunstorm-6.3.0/SSTgchss-6.3.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:dc16b2a7d51bbd54b9a595691a7a4d49a5bf25d7f8ee42d851b1b174fd654099",
+            "package_code": "SSTgchss",
+            "dependencies": [
+              "SSTlgcc",
+              "SSTlsolc",
+              "SSTlstdc"
+            ]
+          }
+        ]
+      }
+    ],
+    "grep": [
+      {
+        "tag_name": "sunstorm-3.12",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgrep-3.12.sst-sunos5.7-sparc.pkg",
+            "size": 442880,
+            "browser_download_url": "https://github.com/Sunstorm-Project/grep/releases/download/sunstorm-3.12/SSTgrep-3.12.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:3a675fe2ce5630ba02ac7d9b21020f9acfe184501c176e0ab7c4471e3af31263",
+            "package_code": "SSTgrep",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTpcre2"
+            ]
+          }
+        ]
+      }
+    ],
+    "gzip": [
+      {
+        "tag_name": "sunstorm-1.15",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgzip-1.15.sst-sunos5.7-sparc.pkg",
+            "size": 259072,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gzip/releases/download/sunstorm-1.15/SSTgzip-1.15.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:8b825f62a988310e2a364f4ac4b1808301da0942405a90357e59c9acd71762a4",
+            "package_code": "SSTgzip",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "harfbuzz": [
+      {
+        "tag_name": "sunstorm-14.1.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSThbz-14.1.0.sst-sunos5.7-sparc.pkg",
+            "size": 4198400,
+            "browser_download_url": "https://github.com/Sunstorm-Project/harfbuzz/releases/download/sunstorm-14.1.0/SSThbz-14.1.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:5ddb315a5bfce089b85db9a2a02f1d7e1e66213c6bae231b497ae19534de98e9",
+            "package_code": "SSThbz",
+            "dependencies": [
+              "SSTft2",
+              "SSTglib",
+              "SSTgtxt",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "hunspell": [
+      {
+        "tag_name": "sunstorm-1.7.2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSThuns-1.7.2.sst-sunos5.7-sparc.pkg",
+            "size": 1415168,
+            "browser_download_url": "https://github.com/Sunstorm-Project/hunspell/releases/download/sunstorm-1.7.2/SSThuns-1.7.2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:7d5410b4f2b65ca5911f2f2f69b30555b01021f3006a9827fde19cb837da10ed",
+            "package_code": "SSThuns",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTncurs",
+              "SSTrdln"
+            ]
+          }
+        ]
+      }
+    ],
+    "isl": [
+      {
+        "tag_name": "sunstorm-0.27",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTisl-0.27.sst-sunos5.7-sparc.pkg",
+            "size": 5464576,
+            "browser_download_url": "https://github.com/Sunstorm-Project/isl/releases/download/sunstorm-0.27/SSTisl-0.27.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:1dbc59907d5df26d3cf8ec1984518ce7e11c4e3afa2c2a3d3e300ef8b406efd4",
+            "package_code": "SSTisl",
+            "dependencies": [
+              "SSTgmp",
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "less": [
+      {
+        "tag_name": "sunstorm-692",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTless-692.sst-sunos5.7-sparc.pkg",
+            "size": 542720,
+            "browser_download_url": "https://github.com/Sunstorm-Project/less/releases/download/sunstorm-692/SSTless-692.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:c47c06bc62983a7cbcdb8a65eea49dd828cb7b7607bc7fb8db160a2e312d3472",
+            "package_code": "SSTless",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTncurs"
+            ]
+          }
+        ]
+      }
+    ],
+    "libcroco": [
+      {
+        "tag_name": "sunstorm-0.6.13",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTcroco-0.6.13.sst-sunos5.7-sparc.pkg",
+            "size": 461824,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libcroco/releases/download/sunstorm-0.6.13/SSTcroco-0.6.13.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:7ef06c899207097895ca78e6e181f879df04c9e865a1933cc391c3876296b223",
+            "package_code": "SSTcroco",
+            "dependencies": [
+              "SSTglib",
+              "SSTgtxt",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTxml2",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "libffi": [
+      {
+        "tag_name": "sunstorm-3.5.2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlibfi-3.5.2.sst-sunos5.7-sparc.pkg",
+            "size": 203776,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libffi/releases/download/sunstorm-3.5.2/SSTlibfi-3.5.2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:eeb45a485aeec98c148dada6182822e96a5e20608b974eb7ad84b2a03b459692",
+            "package_code": "SSTlibfi",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libiconv": [
+      {
+        "tag_name": "sunstorm-1.19",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTliconv-1.19.sst-sunos5.7-sparc.pkg",
+            "size": 1273344,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libiconv/releases/download/sunstorm-1.19/SSTliconv-1.19.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:7746d2ddbfca31fe339115b6927e4c10c9cd374a6761284f2373e20966046e6b",
+            "package_code": "SSTliconv",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libjpeg": [
+      {
+        "tag_name": "sunstorm-3.1.4.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTjpeg-3.1.4.1.sst-sunos5.7-sparc.pkg",
+            "size": 2457600,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libjpeg/releases/download/sunstorm-3.1.4.1/SSTjpeg-3.1.4.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:452e3db420aedd4a7c288a786ef47440c25ccb1140b5c0ab765ceb88da159e74",
+            "package_code": "SSTjpeg",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libmad": [
+      {
+        "tag_name": "sunstorm-0.15.1b",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlmad-0.15.1b.sst-sunos5.7-sparc.pkg",
+            "size": 164864,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libmad/releases/download/sunstorm-0.15.1b/SSTlmad-0.15.1b.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:62573177f3c15a82ba85869ebca92fbb42a6a14d7a27dde2f9831c827183933f",
+            "package_code": "SSTlmad",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libogg": [
+      {
+        "tag_name": "sunstorm-1.3.5",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlogg-1.3.5.sst-sunos5.7-sparc.pkg",
+            "size": 514048,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libogg/releases/download/sunstorm-1.3.5/SSTlogg-1.3.5.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:b487d9118687f5e8041dcbcc5985fc0485cee85a85a431827564281dd68badcf",
+            "package_code": "SSTlogg",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libpng": [
+      {
+        "tag_name": "sunstorm-1.6.59",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlpng-1.6.59.sst-sunos5.7-sparc.pkg",
+            "size": 794624,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libpng/releases/download/sunstorm-1.6.59/SSTlpng-1.6.59.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:bf6361f87f6323638c06dd06a58849e9d91e314b60a43286cb588d6b79ffcc49",
+            "package_code": "SSTlpng",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "librsvg": [
+      {
+        "tag_name": "sunstorm-2.40.21",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTrsvg-2.40.21.sst-sunos5.7-sparc.pkg",
+            "size": 359936,
+            "browser_download_url": "https://github.com/Sunstorm-Project/librsvg/releases/download/sunstorm-2.40.21/SSTrsvg-2.40.21.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:a92fa518b9f664295e242dfade62b81eb4d0063db63d188bea470f7ee5e65984",
+            "package_code": "SSTrsvg",
+            "dependencies": [
+              "SSTcairo",
+              "SSTcroco",
+              "SSTexpat",
+              "SSTfbd",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTgdkpb",
+              "SSTglib",
+              "SSTgtxt",
+              "SSThbz",
+              "SSTjpeg",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTpango",
+              "SSTpixm",
+              "SSTxml2",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "libsolcompat": [
+      {
+        "tag_name": "sunstorm-1.0.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlsolc-1.0.1.sst-sunos5.7-sparc.pkg",
+            "size": 437248,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libsolcompat/releases/download/sunstorm-1.0.1/SSTlsolc-1.0.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:8e8963354ccfffc0482f2da3b2d2c084ef2508e5812fa59075c5ff459fe691e8",
+            "package_code": "SSTlsolc",
+            "dependencies": []
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-1.0.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlsolc-1.0.0.sst-sunos5.7-sparc.pkg",
+            "size": 437248,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libsolcompat/releases/download/sunstorm-1.0.0/SSTlsolc-1.0.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:16a64c89a767f1e4e81cd306d646e59c3060780b8525d8fe02b97809bffc5a50",
+            "package_code": "SSTlsolc",
+            "dependencies": []
+          }
+        ]
+      }
+    ],
+    "libssh2": [
+      {
+        "tag_name": "sunstorm-1.11.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlsh2-1.11.1.sst-sunos5.7-sparc.pkg",
+            "size": 645120,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libssh2/releases/download/sunstorm-1.11.1/SSTlsh2-1.11.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:86936e4160f608a44347d36eaeaabfc963a29a01b976427d992e201d6787f67b",
+            "package_code": "SSTlsh2",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTossl",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "libtool": [
+      {
+        "tag_name": "sunstorm-2.5.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTltool-2.5.4.sst-sunos5.7-sparc.pkg",
+            "size": 2703872,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libtool/releases/download/sunstorm-2.5.4/SSTltool-2.5.4.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:ce29e6dc994b87568206c968959afd5f688e4d8597381ed04aff6d3ec0003fd1",
+            "package_code": "SSTltool",
+            "dependencies": [
+              "SSTbash",
+              "SSTbinut",
+              "SSTgcc",
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libutf8proc": [
+      {
+        "tag_name": "sunstorm-2.11.3",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTutf8p-2.11.3.sst-sunos5.7-sparc.pkg",
+            "size": 783872,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libutf8proc/releases/download/sunstorm-2.11.3/SSTutf8p-2.11.3.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:2312c7e9ad393ec7af3a61b9660750337e8176cc38dd22ca4da37c026024fe53",
+            "package_code": "SSTutf8p",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libvorbis": [
+      {
+        "tag_name": "sunstorm-1.3.7",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlvor-1.3.7.sst-sunos5.7-sparc.pkg",
+            "size": 1512960,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libvorbis/releases/download/sunstorm-1.3.7/SSTlvor-1.3.7.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:721bc47f2880015fd0cb97dc60a10294e3b9da0de93a0954ad3199261a93abf8",
+            "package_code": "SSTlvor",
+            "dependencies": [
+              "SSTlogg",
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libxau": [
+      {
+        "tag_name": "sunstorm-1.0.12",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxau-1.0.12.sst-sunos5.7-sparc.pkg",
+            "size": 86528,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libxau/releases/download/sunstorm-1.0.12/SSTxau-1.0.12.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:9fa0fbc0142f226132137106a2e2109a86a7517db4c48b953e9d4fa20076006c",
+            "package_code": "SSTxau",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libxcb": [
+      {
+        "tag_name": "sunstorm-1.17.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxcb-1.17.0.sst-sunos5.7-sparc.pkg",
+            "size": 6609920,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libxcb/releases/download/sunstorm-1.17.0/SSTxcb-1.17.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:4328a5af39e837b996da6d31e294ddca5973e7e78b883c3ddb7a3e3af16fa641",
+            "package_code": "SSTxcb",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTxau",
+              "SSTxcbp",
+              "SSTxdmcp"
+            ]
+          }
+        ]
+      }
+    ],
+    "libxdmcp": [
+      {
+        "tag_name": "sunstorm-1.1.5",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxdmcp-1.1.5.sst-sunos5.7-sparc.pkg",
+            "size": 181248,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libxdmcp/releases/download/sunstorm-1.1.5/SSTxdmcp-1.1.5.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:4db195c06d0bc88bb029ba5206f4e57fbf2583859514d6411dbcda20f0e42900",
+            "package_code": "SSTxdmcp",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libxft": [
+      {
+        "tag_name": "sunstorm-2.3.8",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxft-2.3.8.sst-sunos5.7-sparc.pkg",
+            "size": 225280,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libxft/releases/download/sunstorm-2.3.8/SSTxft-2.3.8.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:cb605eec8f45b2b861c0e654bf7f8e793b9e7a6a2f40ab2750954be360a7b007",
+            "package_code": "SSTxft",
+            "dependencies": [
+              "SSTexpat",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTxrnd",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "libxkbcommon": [
+      {
+        "tag_name": "sunstorm-1.13.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxkbc-1.13.1.sst-sunos5.7-sparc.pkg",
+            "size": 2091008,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libxkbcommon/releases/download/sunstorm-1.13.1/SSTxkbc-1.13.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:9752763c8b3ea0480d9a0f0bcae1eb8fb92354b50bec936b830a5e88b6a22278",
+            "package_code": "SSTxkbc",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTxau",
+              "SSTxcb",
+              "SSTxcbp",
+              "SSTxdmcp"
+            ]
+          }
+        ]
+      }
+    ],
+    "libxml2": [
+      {
+        "tag_name": "sunstorm-2.9.14",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxml2-2.9.14.sst-sunos5.7-sparc.pkg",
+            "size": 8103424,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libxml2/releases/download/sunstorm-2.9.14/SSTxml2-2.9.14.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:0ff8ebc9ad6a0116e8d1d485b5c5dbf81103cb21c91200c1da996ca0fa8def31",
+            "package_code": "SSTxml2",
+            "dependencies": [
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "libxrender": [
+      {
+        "tag_name": "sunstorm-0.9.7",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxrnd-0.9.7.sst-sunos5.7-sparc.pkg",
+            "size": 103936,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libxrender/releases/download/sunstorm-0.9.7/SSTxrnd-0.9.7.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:7c18cd655a9ea87d79d0f5aa659733da8bb68b22f4318e0c2fa1cfb0ce5de164",
+            "package_code": "SSTxrnd",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "libzip": [
+      {
+        "tag_name": "sunstorm-1.11.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlzip-1.11.4.sst-sunos5.7-sparc.pkg",
+            "size": 326144,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libzip/releases/download/sunstorm-1.11.4/SSTlzip-1.11.4.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:ba61dfbbe317470dc38ad05ca517529bd8793f0cd8d4bdbece14d1e3a7770692",
+            "package_code": "SSTlzip",
+            "dependencies": [
+              "SSTbz2",
+              "SSTlsolc",
+              "SSTossl",
+              "SSTxz",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "tag_name": "sunstorm-2.30",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlinks-2.30.sst-sunos5.7-sparc.pkg",
+            "size": 1548288,
+            "browser_download_url": "https://github.com/Sunstorm-Project/links/releases/download/sunstorm-2.30/SSTlinks-2.30.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:117156261732fdb65eebe7a4d5afb3e955af12af14c6bba1ceb22116c6dd6241",
+            "package_code": "SSTlinks",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTncurs",
+              "SSTossl",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "lua51": [
+      {
+        "tag_name": "sunstorm-5.1.5",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlua51-5.1.5.sst-sunos5.7-sparc.pkg",
+            "size": 687616,
+            "browser_download_url": "https://github.com/Sunstorm-Project/lua51/releases/download/sunstorm-5.1.5/SSTlua51-5.1.5.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:ebfac6548eb757d88313084542bc82c58118862df261d5a4f3c4e85d31658359",
+            "package_code": "SSTlua51",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "lynx": [
+      {
+        "tag_name": "sunstorm-2.9.2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlynx-2.9.2.sst-sunos5.7-sparc.pkg",
+            "size": 1684480,
+            "browser_download_url": "https://github.com/Sunstorm-Project/lynx/releases/download/sunstorm-2.9.2/SSTlynx-2.9.2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:e8b1002001fa031dad54721fa13baecb1a12d5440c26ec5d17e8421ed2e2c832",
+            "package_code": "SSTlynx",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTncurs",
+              "SSTossl"
+            ]
+          }
+        ]
+      }
+    ],
+    "m4": [
+      {
+        "tag_name": "sunstorm-1.4.21",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTm4-1.4.21.sst-sunos5.7-sparc.pkg",
+            "size": 715264,
+            "browser_download_url": "https://github.com/Sunstorm-Project/m4/releases/download/sunstorm-1.4.21/SSTm4-1.4.21.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:b6356c552b9131f814c404aaf9617015c469c22b0d945685f9412d93aa48ed57",
+            "package_code": "SSTm4",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "make": [
+      {
+        "tag_name": "sunstorm-4.4.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTmake-4.4.1.sst-sunos5.7-sparc.pkg",
+            "size": 941568,
+            "browser_download_url": "https://github.com/Sunstorm-Project/make/releases/download/sunstorm-4.4.1/SSTmake-4.4.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:f0fddc70f86ee39c7f9da449dc4499bf0f5b50b9e2bcde87615162d07bd953bd",
+            "package_code": "SSTmake",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "midish": [
+      {
+        "tag_name": "sunstorm-1.4.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTmdish-1.4.1.sst-sunos5.7-sparc.pkg",
+            "size": 446464,
+            "browser_download_url": "https://github.com/Sunstorm-Project/midish/releases/download/sunstorm-1.4.1/SSTmdish-1.4.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:8a25fc31180d7df59f4e02600f2bb2dcc4dcb34b818d690e03991ea054609250",
+            "package_code": "SSTmdish",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "mpc": [
+      {
+        "tag_name": "sunstorm-1.4.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTmpc-1.4.0.sst-sunos5.7-sparc.pkg",
+            "size": 284160,
+            "browser_download_url": "https://github.com/Sunstorm-Project/mpc/releases/download/sunstorm-1.4.0/SSTmpc-1.4.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:cc516b695836a6aae6109c506bfd1045e1bbbae1c40dc5faff6f8585c4e32fbd",
+            "package_code": "SSTmpc",
+            "dependencies": [
+              "SSTgmp",
+              "SSTlsolc",
+              "SSTmpfr"
+            ]
+          }
+        ]
+      }
+    ],
+    "mpfr": [
+      {
+        "tag_name": "sunstorm-4.2.2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTmpfr-4.2.2.sst-sunos5.7-sparc.pkg",
+            "size": 981504,
+            "browser_download_url": "https://github.com/Sunstorm-Project/mpfr/releases/download/sunstorm-4.2.2/SSTmpfr-4.2.2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:f9c360808ddd511f6d106613c69083fee97cebdc1e5643d1d41b5a768daad3d3",
+            "package_code": "SSTmpfr",
+            "dependencies": [
+              "SSTgmp",
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "mudlet": [
+      {
+        "tag_name": "sunstorm-4.20.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTmdlt-4.20.1.sst-sunos5.7-sparc.pkg",
+            "size": 31905280,
+            "browser_download_url": "https://github.com/Sunstorm-Project/mudlet/releases/download/sunstorm-4.20.1/SSTmdlt-4.20.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:89dda1aff1b5825f4569cecf9cbdcbf864bd418cd26b7508dcc89588fb3f1443",
+            "package_code": "SSTmdlt",
+            "dependencies": [
+              "SSTboost",
+              "SSTexpat",
+              "SSTfcfg",
+              "SSTft2",
+              "SSThuns",
+              "SSTjpeg",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTlua51",
+              "SSTlzip",
+              "SSTossl",
+              "SSTpcre2",
+              "SSTpugi",
+              "SSTqt6",
+              "SSTsqlit",
+              "SSTxau",
+              "SSTxcb",
+              "SSTxcbc",
+              "SSTxcbi",
+              "SSTxcbk",
+              "SSTxcbp",
+              "SSTxcbr",
+              "SSTxcbu",
+              "SSTxcbw",
+              "SSTxdmcp",
+              "SSTxkbc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "ncurses": [
+      {
+        "tag_name": "sunstorm-6.6",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTncurs-6.6.sst-sunos5.7-sparc.pkg",
+            "size": 5659136,
+            "browser_download_url": "https://github.com/Sunstorm-Project/ncurses/releases/download/sunstorm-6.6/SSTncurs-6.6.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:94bb13cf2464128f7b44f626944c3821f4167c98e498d70955a9b66684e555eb",
+            "package_code": "SSTncurs",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "nethack": [
+      {
+        "tag_name": "sunstorm-3.6.7",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTnhack-3.6.7.sst-sunos5.7-sparc.pkg",
+            "size": 4105216,
+            "browser_download_url": "https://github.com/Sunstorm-Project/nethack/releases/download/sunstorm-3.6.7/SSTnhack-3.6.7.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:966e9e11c9f9206dc800d8b458d284d805622920c161bcf2966502da4ca81235",
+            "package_code": "SSTnhack",
+            "dependencies": [
+              "SSTgzip",
+              "SSTlsolc",
+              "SSTncurs"
+            ]
+          }
+        ]
+      }
+    ],
+    "nghttp2": [
+      {
+        "tag_name": "sunstorm-1.68.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTngh2-1.68.1.sst-sunos5.7-sparc.pkg",
+            "size": 621056,
+            "browser_download_url": "https://github.com/Sunstorm-Project/nghttp2/releases/download/sunstorm-1.68.1/SSTngh2-1.68.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:33d74f8b81788c774b5f6fcce438f419d3ee612bf31a00615100e3d9a458e061",
+            "package_code": "SSTngh2",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "omnispeak": [
+      {
+        "tag_name": "sunstorm-2026.11.03",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTomni-2026.11.03.sst-sunos5.7-sparc.pkg",
+            "size": 949248,
+            "browser_download_url": "https://github.com/Sunstorm-Project/omnispeak/releases/download/sunstorm-2026.11.03/SSTomni-2026.11.03.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:0054027bae15783d2352382dda7b33cc01d131d89637dcd4419b006ddec14077",
+            "package_code": "SSTomni",
+            "dependencies": [
+              "SSTliconv",
+              "SSTsdl2",
+              "SSTsphw"
+            ]
+          }
+        ]
+      }
+    ],
+    "openal-soft": [
+      {
+        "tag_name": "sunstorm-1.25.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSToal-1.25.1.sst-sunos5.7-sparc.pkg",
+            "size": 1897472,
+            "browser_download_url": "https://github.com/Sunstorm-Project/openal-soft/releases/download/sunstorm-1.25.1/SSToal-1.25.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:53b809d0bd617394b53ffef04903472f8c855ba408e0a5361a93b0b10321e586",
+            "package_code": "SSToal",
+            "dependencies": [
+              "SSTlgcc",
+              "SSTlsolc",
+              "SSTlstdc"
+            ]
+          }
+        ]
+      }
+    ],
+    "openssh": [
+      {
+        "tag_name": "sunstorm-10.6p2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTossh-10.6p2.sst-sunos5.7-sparc.pkg",
+            "size": 9195008,
+            "browser_download_url": "https://github.com/Sunstorm-Project/openssh/releases/download/sunstorm-10.6p2/SSTossh-10.6p2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:c0b214cc21f5e0dfa70a66bd3222bb1acebec444bcdc8b8f66c6fea98a421519",
+            "package_code": "SSTossh",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTossl",
+              "SSTprngd",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "openssl": [
+      {
+        "tag_name": "sunstorm-3.5.9",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTossl-3.5.9.sst-sunos5.7-sparc.pkg",
+            "size": 17300992,
+            "browser_download_url": "https://github.com/Sunstorm-Project/openssl/releases/download/sunstorm-3.5.9/SSTossl-3.5.9.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:10c494dc58ab5a68f14cd68018a0195a72fd83c5694ce263fc9bc3ccfcf80f58",
+            "package_code": "SSTossl",
+            "dependencies": [
+              "SSTca",
+              "SSTlsolc",
+              "SSTprngd",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "pango": [
+      {
+        "tag_name": "sunstorm-1.42.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpango-1.42.4.sst-sunos5.7-sparc.pkg",
+            "size": 827904,
+            "browser_download_url": "https://github.com/Sunstorm-Project/pango/releases/download/sunstorm-1.42.4/SSTpango-1.42.4.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:6780582a1f930b01535cbf99371930965b46623a5de518c7dcaad831d39316e9",
+            "package_code": "SSTpango",
+            "dependencies": [
+              "SSTcairo",
+              "SSTexpat",
+              "SSTfbd",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTglib",
+              "SSTgtxt",
+              "SSThbz",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTpixm",
+              "SSTxft",
+              "SSTxrnd",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "patch": [
+      {
+        "tag_name": "sunstorm-2.8.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpatch-2.8.1.sst-sunos5.7-sparc.pkg",
+            "size": 237056,
+            "browser_download_url": "https://github.com/Sunstorm-Project/patch/releases/download/sunstorm-2.8.1/SSTpatch-2.8.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:09dd4c294ee34ebfa01358fac33ec863ecdb5f5bf81d039357f0259fd44ec376",
+            "package_code": "SSTpatch",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "pcre2": [
+      {
+        "tag_name": "sunstorm-10.47",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpcre2-10.47.sst-sunos5.7-sparc.pkg",
+            "size": 5369856,
+            "browser_download_url": "https://github.com/Sunstorm-Project/pcre2/releases/download/sunstorm-10.47/SSTpcre2-10.47.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:488b8b7ba1b0c458f767b83a4e31c3ced8c76cb3544450e2472bf75c1cfdd272",
+            "package_code": "SSTpcre2",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "perl": [
+      {
+        "tag_name": "sunstorm-5.42.3",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTperl-5.42.3.sst-sunos5.7-sparc.pkg",
+            "size": 76853760,
+            "browser_download_url": "https://github.com/Sunstorm-Project/perl/releases/download/sunstorm-5.42.3/SSTperl-5.42.3.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:7e4738b2ba5c0185061366b8405cd120c7c336704ef63df24a3300cbf7b4306e",
+            "package_code": "SSTperl",
+            "dependencies": [
+              "SSTbz2",
+              "SSTgcc",
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "pixman": [
+      {
+        "tag_name": "sunstorm-0.46.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpixm-0.46.4.sst-sunos5.7-sparc.pkg",
+            "size": 590336,
+            "browser_download_url": "https://github.com/Sunstorm-Project/pixman/releases/download/sunstorm-0.46.4/SSTpixm-0.46.4.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:c7a68949cd6c1709d14ba2abb58ec43d4fb638771fe050cb9fa4f012f92d904a",
+            "package_code": "SSTpixm",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "pkgconf": [
+      {
+        "tag_name": "sunstorm-2.5.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpkgcf-2.5.1.sst-sunos5.7-sparc.pkg",
+            "size": 396800,
+            "browser_download_url": "https://github.com/Sunstorm-Project/pkgconf/releases/download/sunstorm-2.5.1/SSTpkgcf-2.5.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:4c236b76d458925292cd4b63c4e07af1db7901c3d19ea0e924abb209e5fba21a",
+            "package_code": "SSTpkgcf",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "playmidi": [
+      {
+        "tag_name": "sunstorm-2.4.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpmidi-2.4.0.sst-sunos5.7-sparc.pkg",
+            "size": 81408,
+            "browser_download_url": "https://github.com/Sunstorm-Project/playmidi/releases/download/sunstorm-2.4.0/SSTpmidi-2.4.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:2e52907e63f107f4c2a6e1a523778f6a7b166a16a7c3739ca36a3f30dc7815bd",
+            "package_code": "SSTpmidi",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTncurs",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "potato": [
+      {
+        "tag_name": "sunstorm-2.0.0b19",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpotat-2.0.0b19.sst-sunos5.7-sparc.pkg",
+            "size": 1087488,
+            "browser_download_url": "https://github.com/Sunstorm-Project/potato/releases/download/sunstorm-2.0.0b19/SSTpotat-2.0.0b19.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:829f3873ba9c6d38695e569ac3b2c8b3315cce7d2197c49ff34329963a65f50f",
+            "package_code": "SSTpotat",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTtcl",
+              "SSTtk",
+              "SSTtls"
+            ]
+          }
+        ]
+      }
+    ],
+    "prngd": [
+      {
+        "tag_name": "sunstorm-0.9.29",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTprngd-0.9.29.sst-sunos5.7-sparc.pkg",
+            "size": 88064,
+            "browser_download_url": "https://github.com/Sunstorm-Project/prngd/releases/download/sunstorm-0.9.29/SSTprngd-0.9.29.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:ac35568c17d0494bc703a241a25904fdf42001a7d8638d572b75fb4be6a46bcd",
+            "package_code": "SSTprngd",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "pugixml": [
+      {
+        "tag_name": "sunstorm-1.15",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpugi-1.15.sst-sunos5.7-sparc.pkg",
+            "size": 413696,
+            "browser_download_url": "https://github.com/Sunstorm-Project/pugixml/releases/download/sunstorm-1.15/SSTpugi-1.15.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:f2756004eddc5b703fcab10ff00bc056d4e8d0c256a8f56eea8eeb8ea0c6f91b",
+            "package_code": "SSTpugi",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "python3": [
+      {
+        "tag_name": "sunstorm-3.14.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpy3-3.14.4.sst-sunos5.7-sparc.pkg.gz",
+            "size": 62142326,
+            "browser_download_url": "https://github.com/Sunstorm-Project/python3/releases/download/sunstorm-3.14.4/SSTpy3-3.14.4.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:f61181e2775ba201a88b7b9d74d2a2482d8682a6d10d545620cfa91b69539f24",
+            "package_code": "SSTpy3",
+            "dependencies": [
+              "SSTbz2",
+              "SSTexpat",
+              "SSTgdbm",
+              "SSTlibfi",
+              "SSTlsolc",
+              "SSTncurs",
+              "SSTossl",
+              "SSTrdln",
+              "SSTsqlit",
+              "SSTxz",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "qt6": [
+      {
+        "tag_name": "sunstorm-6.11.0-r2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTqt6-6.11.0-r2.sst-sunos5.7-sparc.pkg",
+            "size": 58090496,
+            "browser_download_url": "https://github.com/Sunstorm-Project/qt6/releases/download/sunstorm-6.11.0-r2/SSTqt6-6.11.0-r2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:0ba20517aab7da49f9ea98bc12527528d95833241f7bc43da076350b3db20100",
+            "package_code": "SSTqt6",
+            "dependencies": [
+              "SSTexpat",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTjpeg",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTossl",
+              "SSTpcre2",
+              "SSTsqlit",
+              "SSTxau",
+              "SSTxcb",
+              "SSTxcbc",
+              "SSTxcbi",
+              "SSTxcbk",
+              "SSTxcbp",
+              "SSTxcbr",
+              "SSTxcbu",
+              "SSTxcbw",
+              "SSTxdmcp",
+              "SSTxkbc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-6.11.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTqt6-6.11.0.sst-sunos5.7-sparc.pkg",
+            "size": 58092032,
+            "browser_download_url": "https://github.com/Sunstorm-Project/qt6/releases/download/sunstorm-6.11.0/SSTqt6-6.11.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:c6c1eed53c1e6af0d581a0953f7e55a28415e2afdd06e7bde63c4412260fde57",
+            "package_code": "SSTqt6",
+            "dependencies": [
+              "SSTexpat",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTjpeg",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTossl",
+              "SSTpcre2",
+              "SSTsqlit",
+              "SSTxau",
+              "SSTxcb",
+              "SSTxcbc",
+              "SSTxcbi",
+              "SSTxcbk",
+              "SSTxcbp",
+              "SSTxcbr",
+              "SSTxcbu",
+              "SSTxcbw",
+              "SSTxdmcp",
+              "SSTxkbc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "readline": [
+      {
+        "tag_name": "sunstorm-8.3",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTrdln-8.3.sst-sunos5.7-sparc.pkg",
+            "size": 2454016,
+            "browser_download_url": "https://github.com/Sunstorm-Project/readline/releases/download/sunstorm-8.3/SSTrdln-8.3.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:db3e3f4576ac9ac4f9fee67289cd2b550af3742d63207ae1914fe24d5d9d4ae3",
+            "package_code": "SSTrdln",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTncurs"
+            ]
+          }
+        ]
+      }
+    ],
+    "rocksndiamonds": [
+      {
+        "tag_name": "sunstorm-4.4.1.3",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTrndia-4.4.1.3.sst-sunos5.7-sparc.pkg",
+            "size": 2359808,
+            "browser_download_url": "https://github.com/Sunstorm-Project/rocksndiamonds/releases/download/sunstorm-4.4.1.3/SSTrndia-4.4.1.3.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:b002b2b1d3a608be02a481303a1778ff9cde1ce646f17d3cbdf9414e17385fc7",
+            "package_code": "SSTrndia",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTsdi",
+              "SSTsdl2",
+              "SSTsdm",
+              "SSTsdn",
+              "SSTsphw",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "rsync": [
+      {
+        "tag_name": "sunstorm-3.4.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTrsync-3.4.1.sst-sunos5.7-sparc.pkg",
+            "size": 847360,
+            "browser_download_url": "https://github.com/Sunstorm-Project/rsync/releases/download/sunstorm-3.4.1/SSTrsync-3.4.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:601d7b6f8ac006cc2a248569d79d4dfc1be775d186b0e44f498b37272424c804",
+            "package_code": "SSTrsync",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTossl",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "screen": [
+      {
+        "tag_name": "sunstorm-5.0.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTscrn-5.0.1.sst-sunos5.7-sparc.pkg",
+            "size": 852992,
+            "browser_download_url": "https://github.com/Sunstorm-Project/screen/releases/download/sunstorm-5.0.1/SSTscrn-5.0.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:0586ac78c052e8747d48f9baf634c4b12cb85e924e3c65c64918c038c7a00509",
+            "package_code": "SSTscrn",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTncurs"
+            ]
+          }
+        ]
+      }
+    ],
+    "scummvm": [
+      {
+        "tag_name": "sunstorm-2026.4.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTscumm-2026.4.0.sst-sunos5.7-sparc.pkg.gz",
+            "size": 82077846,
+            "browser_download_url": "https://github.com/Sunstorm-Project/scummvm/releases/download/sunstorm-2026.4.0/SSTscumm-2026.4.0.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:108ac88073b580f0f01be7b2b24ca1446fb4b07f96a1fbb82d4adaf6b4c3625d",
+            "package_code": "SSTscumm",
+            "dependencies": [
+              "SSTft2",
+              "SSTjpeg",
+              "SSTlgcc",
+              "SSTlmad",
+              "SSTlogg",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTlstdc",
+              "SSTlvor",
+              "SSTsdi",
+              "SSTsdl2",
+              "SSTsdm",
+              "SSTsdn",
+              "SSTsphw",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "sdl2": [
+      {
+        "tag_name": "sunstorm-2.32.10",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTsdl2-2.32.10.sst-sunos5.7-sparc.pkg",
+            "size": 5762560,
+            "browser_download_url": "https://github.com/Sunstorm-Project/sdl2/releases/download/sunstorm-2.32.10/SSTsdl2-2.32.10.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:11e6ceaf17528ecc8ec5699ddf4a855f49a9e15d44262e0d06e78b7ce7a3b607",
+            "package_code": "SSTsdl2",
+            "dependencies": [
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTsphw"
+            ]
+          }
+        ]
+      }
+    ],
+    "sdl2-image": [
+      {
+        "tag_name": "sunstorm-2.8.10",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTsdi-2.8.10.sst-sunos5.7-sparc.pkg",
+            "size": 634368,
+            "browser_download_url": "https://github.com/Sunstorm-Project/sdl2-image/releases/download/sunstorm-2.8.10/SSTsdi-2.8.10.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:ac7c8d315cb0f785589a015c71db261a40b07f27baa6f6ad4f21bc0741c78a56",
+            "package_code": "SSTsdi",
+            "dependencies": [
+              "SSTjpeg",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTsdl2",
+              "SSTsphw"
+            ]
+          }
+        ]
+      }
+    ],
+    "sdl2-mixer": [
+      {
+        "tag_name": "sunstorm-2.8.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTsdm-2.8.1.sst-sunos5.7-sparc.pkg",
+            "size": 462336,
+            "browser_download_url": "https://github.com/Sunstorm-Project/sdl2-mixer/releases/download/sunstorm-2.8.1/SSTsdm-2.8.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:5988e08ffb763eec39ef97650ac66c7a2c94ad1b77334b1b04efb8f261042886",
+            "package_code": "SSTsdm",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTsdl2",
+              "SSTsphw"
+            ]
+          }
+        ]
+      }
+    ],
+    "sdl2-net": [
+      {
+        "tag_name": "sunstorm-2.2.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTsdn-2.2.0.sst-sunos5.7-sparc.pkg",
+            "size": 132608,
+            "browser_download_url": "https://github.com/Sunstorm-Project/sdl2-net/releases/download/sunstorm-2.2.0/SSTsdn-2.2.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:98d651d166c645ea3779f0479fb69d0071bae813d320b0c952ea836c2acc05e4",
+            "package_code": "SSTsdn",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTsdl2",
+              "SSTsphw"
+            ]
+          }
+        ]
+      }
+    ],
+    "sdl2-ttf": [
+      {
+        "tag_name": "sunstorm-2.24.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTsdttf-2.24.0.sst-sunos5.7-sparc.pkg",
+            "size": 329216,
+            "browser_download_url": "https://github.com/Sunstorm-Project/sdl2-ttf/releases/download/sunstorm-2.24.0/SSTsdttf-2.24.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:356232d3aad2789789bf43b6399864b5f7204843c4ffcb61befad291efad218c",
+            "package_code": "SSTsdttf",
+            "dependencies": [
+              "SSTft2",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTsdl2",
+              "SSTsphw",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "sed": [
+      {
+        "tag_name": "sunstorm-4.10",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTsed-4.10.sst-sunos5.7-sparc.pkg",
+            "size": 494080,
+            "browser_download_url": "https://github.com/Sunstorm-Project/sed/releases/download/sunstorm-4.10/SSTsed-4.10.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:66627d198d9b71c0ba20e172ba3b1d145901e7a36e29dbba6dcdb0887914b40c",
+            "package_code": "SSTsed",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "sparchw": [
+      {
+        "tag_name": "v1.0.0",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "SSTsphw-1.0.0.pkg",
+            "size": 182272,
+            "browser_download_url": "https://github.com/Sunstorm-Project/sparchw/releases/download/v1.0.0/SSTsphw-1.0.0.pkg",
+            "digest": "sha256:00ad8b6ce4e1508702c4f700dd4b74209d1c1856c0d1b681782c858bd60e324d",
+            "package_code": "SSTsphw",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "sqlite": [
+      {
+        "tag_name": "sunstorm-3.53.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTsqlit-3.53.0.sst-sunos5.7-sparc.pkg",
+            "size": 3782144,
+            "browser_download_url": "https://github.com/Sunstorm-Project/sqlite/releases/download/sunstorm-3.53.0/SSTsqlit-3.53.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:11e6a4038e7cae37139f93f64565894f1d9d1ca80360d8ff585f6abdd27d72a4",
+            "package_code": "SSTsqlit",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "sudo": [
+      {
+        "tag_name": "sunstorm-1.9.17p2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTsudo-1.9.17p2.sst-sunos5.7-sparc.pkg",
+            "size": 9152000,
+            "browser_download_url": "https://github.com/Sunstorm-Project/sudo/releases/download/sunstorm-1.9.17p2/SSTsudo-1.9.17p2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:2a006748e2f27571c788d0d44d5308b5a656902ea9366c4b3d6b48dd3b915853",
+            "package_code": "SSTsudo",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "tar": [
+      {
+        "tag_name": "sunstorm-1.35",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTtar-1.35.sst-sunos5.7-sparc.pkg",
+            "size": 1286144,
+            "browser_download_url": "https://github.com/Sunstorm-Project/tar/releases/download/sunstorm-1.35/SSTtar-1.35.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:94fbdcf1be7a128cb3f38731bba94663e819b47e133975198787e7b45ae8d696",
+            "package_code": "SSTtar",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "tcl": [
+      {
+        "tag_name": "sunstorm-8.6.17",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTtcl-8.6.17.sst-sunos5.7-sparc.pkg",
+            "size": 10629632,
+            "browser_download_url": "https://github.com/Sunstorm-Project/tcl/releases/download/sunstorm-8.6.17/SSTtcl-8.6.17.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:d1df714b786fdc927e16ef39f284924e385ae3994c4934dc2ae1f01503169869",
+            "package_code": "SSTtcl",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "tcl-tls": [
+      {
+        "tag_name": "sunstorm-2.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTtls-2.0.sst-sunos5.7-sparc.pkg",
+            "size": 235008,
+            "browser_download_url": "https://github.com/Sunstorm-Project/tcl-tls/releases/download/sunstorm-2.0/SSTtls-2.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:70cb49d247238c671a48ffdae747a4796ff90411379ed61845c4542c8d7ec17a",
+            "package_code": "SSTtls",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTossl",
+              "SSTtcl"
+            ]
+          }
+        ]
+      }
+    ],
+    "texinfo": [
+      {
+        "tag_name": "sunstorm-7.3",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTtxinf-7.3.sst-sunos5.7-sparc.pkg",
+            "size": 10018304,
+            "browser_download_url": "https://github.com/Sunstorm-Project/texinfo/releases/download/sunstorm-7.3/SSTtxinf-7.3.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:43905a576f3c6693d954e2db265039e44f5bb9e958006bf6156882f01069bc0a",
+            "package_code": "SSTtxinf",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTperl"
+            ]
+          }
+        ]
+      }
+    ],
+    "tinyfugue": [
+      {
+        "tag_name": "sunstorm-5.0b8",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTtf-5.0b8.sst-sunos5.7-sparc.pkg",
+            "size": 1112576,
+            "browser_download_url": "https://github.com/Sunstorm-Project/tinyfugue/releases/download/sunstorm-5.0b8/SSTtf-5.0b8.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:e77ed1de4e7c368bec9798c28a95522b7ab786a01e10bc9ccd6747a597f39eac",
+            "package_code": "SSTtf",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTncurs",
+              "SSTossl"
+            ]
+          }
+        ]
+      }
+    ],
+    "tk": [
+      {
+        "tag_name": "sunstorm-8.6.17",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTtk-8.6.17.sst-sunos5.7-sparc.pkg",
+            "size": 5668352,
+            "browser_download_url": "https://github.com/Sunstorm-Project/tk/releases/download/sunstorm-8.6.17/SSTtk-8.6.17.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:79056e66b5f648dd4faf5f09e5998ffcda943c8315c4815766ccceea9ffdbed0",
+            "package_code": "SSTtk",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTtcl",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "unixtop": [
+      {
+        "tag_name": "sunstorm-3.8beta1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTtop-3.8beta1.sst-sunos5.7-sparc.pkg",
+            "size": 73728,
+            "browser_download_url": "https://github.com/Sunstorm-Project/unixtop/releases/download/sunstorm-3.8beta1/SSTtop-3.8beta1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:24fcc8765f99d3742bddc749d57ab8182b0fe49cafd689664fc9f8dc58bc7a92",
+            "package_code": "SSTtop",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "unzip": [
+      {
+        "tag_name": "sunstorm-6.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTunzip-6.0.sst-sunos5.7-sparc.pkg",
+            "size": 348160,
+            "browser_download_url": "https://github.com/Sunstorm-Project/unzip/releases/download/sunstorm-6.0/SSTunzip-6.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:4730d43629f5b8f8cd6a9ae36f9ae995e733c42ad882cab847be7cd7cc255145",
+            "package_code": "SSTunzip",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "vim": [
+      {
+        "tag_name": "sunstorm-9.2.0337",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTvim-9.2.0337.sst-sunos5.7-sparc.pkg",
+            "size": 45400576,
+            "browser_download_url": "https://github.com/Sunstorm-Project/vim/releases/download/sunstorm-9.2.0337/SSTvim-9.2.0337.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:5fcf8624c0bfc90cbd51a24cd2d743cc6e9e2ab2d7512a86314b53af8afcbb6e",
+            "package_code": "SSTvim",
+            "dependencies": [
+              "SSTgtxt",
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTncurs"
+            ]
+          }
+        ]
+      }
+    ],
+    "wget": [
+      {
+        "tag_name": "sunstorm-1.25.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTwget-1.25.0.sst-sunos5.7-sparc.pkg",
+            "size": 902144,
+            "browser_download_url": "https://github.com/Sunstorm-Project/wget/releases/download/sunstorm-1.25.0/SSTwget-1.25.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:488cee67acc5a7be647f49f314e8077ec54b6095ab05ab3cda97bf470c2b5bf5",
+            "package_code": "SSTwget",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTossl",
+              "SSTpcre2",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "wxwidgets": [
+      {
+        "tag_name": "sunstorm-3.0.5",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTwxwd-3.0.5.sst-sunos5.7-sparc.pkg.gz",
+            "size": 14288953,
+            "browser_download_url": "https://github.com/Sunstorm-Project/wxwidgets/releases/download/sunstorm-3.0.5/SSTwxwd-3.0.5.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:52a13ab487b096a1d3295608bdf72378a8fe79baf0e2aeb95a16481ac9cdb826",
+            "package_code": "SSTwxwd",
+            "dependencies": [
+              "SSTcairo",
+              "SSTexpat",
+              "SSTfbd",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTglib",
+              "SSTgtxt",
+              "SSThbz",
+              "SSTjpeg",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTlstdc",
+              "SSTpango",
+              "SSTpixm",
+              "SSTxft",
+              "SSTxrnd",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "xboard": [
+      {
+        "tag_name": "sunstorm-4.9.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxbrd-4.9.1.sst-sunos5.7-sparc.pkg",
+            "size": 3245568,
+            "browser_download_url": "https://github.com/Sunstorm-Project/xboard/releases/download/sunstorm-4.9.1/SSTxbrd-4.9.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:b9c36697734d4f5934643ffc20dad547bf656a1db881009707444bc7521918c4",
+            "package_code": "SSTxbrd",
+            "dependencies": [
+              "SSTcairo",
+              "SSTcroco",
+              "SSTexpat",
+              "SSTfbd",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTgchss",
+              "SSTgdkpb",
+              "SSTglib",
+              "SSTgtxt",
+              "SSThbz",
+              "SSTjpeg",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTpango",
+              "SSTpixm",
+              "SSTrsvg",
+              "SSTxml2",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ],
+    "xcb-proto": [
+      {
+        "tag_name": "sunstorm-1.17.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxcbp-1.17.0.sst-sunos5.7-sparc.pkg",
+            "size": 1114624,
+            "browser_download_url": "https://github.com/Sunstorm-Project/xcb-proto/releases/download/sunstorm-1.17.0/SSTxcbp-1.17.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:0a2fe2da1862c14e507dbf13b95b4654c7eee4425994341de217b705db1d5297",
+            "package_code": "SSTxcbp",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "xcb-util": [
+      {
+        "tag_name": "sunstorm-0.4.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxcbu-0.4.1.sst-sunos5.7-sparc.pkg",
+            "size": 86016,
+            "browser_download_url": "https://github.com/Sunstorm-Project/xcb-util/releases/download/sunstorm-0.4.1/SSTxcbu-0.4.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:a8d26107fc24246b5f705c3b6f5c3fefdd532b90197600ffd43bd933c4fcae77",
+            "package_code": "SSTxcbu",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTxau",
+              "SSTxcb",
+              "SSTxcbp",
+              "SSTxdmcp"
+            ]
+          }
+        ]
+      }
+    ],
+    "xcb-util-cursor": [
+      {
+        "tag_name": "sunstorm-0.1.6",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxcbc-0.1.6.sst-sunos5.7-sparc.pkg",
+            "size": 78336,
+            "browser_download_url": "https://github.com/Sunstorm-Project/xcb-util-cursor/releases/download/sunstorm-0.1.6/SSTxcbc-0.1.6.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:5908d7fbf9f54de1cb0a6df0fed74416a6faa6e974ba083e2b0d1fc45a6b9d87",
+            "package_code": "SSTxcbc",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTxau",
+              "SSTxcb",
+              "SSTxcbi",
+              "SSTxcbp",
+              "SSTxcbr",
+              "SSTxcbu",
+              "SSTxdmcp"
+            ]
+          }
+        ]
+      }
+    ],
+    "xcb-util-image": [
+      {
+        "tag_name": "sunstorm-0.4.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxcbi-0.4.1.sst-sunos5.7-sparc.pkg",
+            "size": 108032,
+            "browser_download_url": "https://github.com/Sunstorm-Project/xcb-util-image/releases/download/sunstorm-0.4.1/SSTxcbi-0.4.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:6d52b057a1ab9ee9ca36a95700e2c8490abb9311c5fda64a066744b737cdf9c2",
+            "package_code": "SSTxcbi",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTxau",
+              "SSTxcb",
+              "SSTxcbp",
+              "SSTxcbu",
+              "SSTxdmcp"
+            ]
+          }
+        ]
+      }
+    ],
+    "xcb-util-keysyms": [
+      {
+        "tag_name": "sunstorm-0.4.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxcbk-0.4.1.sst-sunos5.7-sparc.pkg",
+            "size": 74752,
+            "browser_download_url": "https://github.com/Sunstorm-Project/xcb-util-keysyms/releases/download/sunstorm-0.4.1/SSTxcbk-0.4.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:bc6cb5b2d935e57e031e6819aaebe2bb46441e133a4209aa5c5d8c91099e5fe1",
+            "package_code": "SSTxcbk",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTxau",
+              "SSTxcb",
+              "SSTxcbp",
+              "SSTxdmcp"
+            ]
+          }
+        ]
+      }
+    ],
+    "xcb-util-render": [
+      {
+        "tag_name": "sunstorm-0.3.10",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxcbr-0.3.10.sst-sunos5.7-sparc.pkg",
+            "size": 77824,
+            "browser_download_url": "https://github.com/Sunstorm-Project/xcb-util-render/releases/download/sunstorm-0.3.10/SSTxcbr-0.3.10.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:13188a3fd3e03989dc0cda7a734be087e77d2a97559b02ed01f32059db39d2ee",
+            "package_code": "SSTxcbr",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTxau",
+              "SSTxcb",
+              "SSTxcbp",
+              "SSTxdmcp"
+            ]
+          }
+        ]
+      }
+    ],
+    "xcb-util-wm": [
+      {
+        "tag_name": "sunstorm-0.4.2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxcbw-0.4.2.sst-sunos5.7-sparc.pkg",
+            "size": 284672,
+            "browser_download_url": "https://github.com/Sunstorm-Project/xcb-util-wm/releases/download/sunstorm-0.4.2/SSTxcbw-0.4.2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:fdc38bab1dc0ded37e1043fd6a57af31998a2a06415e0637750336a838ccd6cc",
+            "package_code": "SSTxcbw",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTxau",
+              "SSTxcb",
+              "SSTxcbp",
+              "SSTxdmcp"
+            ]
+          }
+        ]
+      }
+    ],
+    "xz": [
+      {
+        "tag_name": "sunstorm-5.8.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxz-5.8.4.sst-sunos5.7-sparc.pkg",
+            "size": 1176576,
+            "browser_download_url": "https://github.com/Sunstorm-Project/xz/releases/download/sunstorm-5.8.4/SSTxz-5.8.4.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:30607ba5b797b0625e6a2af22b7018b05de20b3c97f6786a17ca78b793f48ac1",
+            "package_code": "SSTxz",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "zip": [
+      {
+        "tag_name": "sunstorm-3.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTzip-3.0.sst-sunos5.7-sparc.pkg",
+            "size": 699392,
+            "browser_download_url": "https://github.com/Sunstorm-Project/zip/releases/download/sunstorm-3.0/SSTzip-3.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:8d31a453c9e73e92e558d8df1fd8ebdf11404cb90a414e8f01d5a71cd3e8f2b4",
+            "package_code": "SSTzip",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "zlib": [
+      {
+        "tag_name": "sunstorm-1.3.2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTzlib-1.3.2.sst-sunos5.7-sparc.pkg",
+            "size": 379392,
+            "browser_download_url": "https://github.com/Sunstorm-Project/zlib/releases/download/sunstorm-1.3.2/SSTzlib-1.3.2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:dba0f3b89ff435ade2756bf36aacd593c2babb29ac1fa9188fe321b4a683a9fb",
+            "package_code": "SSTzlib",
+            "dependencies": [
+              "SSTlsolc"
+            ]
+          }
+        ]
+      }
+    ],
+    "pizzafool": [
+      {
+        "tag_name": "v1.0",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "pizzafool-1.0-sparc.pkg",
+            "size": 1068032,
+            "browser_download_url": "https://github.com/Sunstorm-Project/pizzafool/releases/download/v1.0/pizzafool-1.0-sparc.pkg",
+            "digest": "sha256:a8a60c73aee62a0bb0dced82eda190490c40901fcd652077166e32a8c8deb7d0",
+            "package_code": "JWpzfool",
+            "dependencies": [
+              "SUNWdtbas",
+              "SUNWxwplt"
+            ]
+          }
+        ]
+      }
+    ],
+    "sparccord": [
+      {
+        "tag_name": "v1.0",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "sparccord-1.0-sparc.pkg",
+            "size": 63488,
+            "browser_download_url": "https://github.com/Sunstorm-Project/sparccord/releases/download/v1.0/sparccord-1.0-sparc.pkg",
+            "digest": "sha256:c4e3c1ab7ad883262717b8a8843cbbd5f59b821a1fc2bc04b6334ee18309893f",
+            "package_code": "JWsprccrd",
+            "dependencies": [
+              "SUNWdtbas",
+              "SUNWmfrun",
+              "SUNWxwplt"
+            ]
+          }
+        ]
+      }
+    ],
+    "mushclient": [
+      {
+        "tag_name": "solaris-v1.0.0",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "SSTmush-1.0.0-sparc.pkg",
+            "size": 12833792,
+            "browser_download_url": "https://github.com/Sunstorm-Project/mushclient/releases/download/solaris-v1.0.0/SSTmush-1.0.0-sparc.pkg",
+            "digest": "sha256:e8d0577e10ed5ac05add267c5379a792eacdcf04a8dcc8e00ff9092e499a7732",
+            "package_code": "SSTmush",
+            "dependencies": [
+              "SSTft2",
+              "SSTlgcc",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTlstdc",
+              "SSTossl",
+              "SSTsdl2",
+              "SSTsdm",
+              "SSTzlib"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
