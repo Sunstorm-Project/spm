@@ -22,3 +22,11 @@ A fresh scratch database in the Solaris 7 SPARC QEMU guest received the released
 Using the preserved configuration, the installed CLI fetched the 134-entry catalog over HTTPS and verified and installed libgcc, libstdc++ and GNU Chess r2. Libsolcompat was already installed. Native package records confirmed all four package IDs and GNU Chess PSTAMP linux1796805484. The guest used a loopback HTTPS fixture serving the public catalog and release bytes with a test CA. Direct GitHub DNS was unavailable in this guest.
 
 All 38 host tests passed. GitHub CodeQL reported zero open PR findings. SHA256SUMS records the digests of the tested compressed files.
+
+## Live GitHub and Motif on a physical SPARCstation 4
+
+On Solaris 7, the host downloaded the published SPM 1.0.1 archive from GitHub and verified its SHA-256. Native pkgadd upgraded SPM and preserved the existing repository configuration byte-for-byte. The first update stopped at an obsolete repository that returned HTTP 404. After removing that entry, `spm update` succeeded with 136 packages from the live catalog and two from the other configured repositories.
+
+With both libraries initially absent, `spm install SSTlvor` downloaded and installed libogg 1.3.5 followed by libvorbis 1.3.7. Both commands exited successfully. A native program initialized and cleared an Ogg stream and a Vorbis info structure and reported `Xiph.Org libVorbis 1.3.7`.
+
+The harness launched the installed Motif client on the SPARCstation. A separate authenticated X11 display rendered its window. Selecting a package and clicking **Deps** displayed its dependency tree and a successful completion message. This exercised the GUI on the SPARC without taking over the physical console.
