@@ -126,3 +126,5 @@ install: all
 	@echo "Or use the CLI: spm update"
 
 .PHONY: all cli gui agent clean install
+
+integrity.o: catalog-key.inc

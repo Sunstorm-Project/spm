@@ -108,3 +108,67 @@ FILE *spm_open_regular(const char *path)
     if (!file) close(fd);
     return file;
 }
+
+static int decode_hex(const char *src, unsigned char *out, size_t length)
+{
+    static const char digits[] = "0123456789abcdef";
+    size_t i;
+    for (i = 0; i < length; i++) {
+        const char *hi = strchr(digits, src[2*i]);
+        const char *lo = strchr(digits, src[2*i+1]);
+        if (!hi || !lo || !*hi || !*lo) return -1;
+        out[i] = (unsigned char)(((hi - digits) << 4) | (lo - digits));
+    }
+    return 0;
+}
+
+int spm_verify_catalog(char *body, size_t length)
+{
+    static const char public_hex[] =
+#include "catalog-key.inc"
+        ;
+    static const char prefix[] = "{\"signature\":\"";
+    const size_t offset = sizeof(prefix) - 1;
+    unsigned char pub[32], signature[64];
+    char saved[128];
+    void *library, *key = NULL;
+    EVP_MD_CTX *ctx = NULL;
+    void *(*new_key)(void *, const char *, const char *, const unsigned char *, size_t);
+    void (*free_key)(void *);
+    EVP_MD_CTX *(*new_ctx)(void);
+    void (*free_ctx)(EVP_MD_CTX *);
+    int (*init)(EVP_MD_CTX *, void **, const EVP_MD *, void *, void *);
+    int (*verify)(EVP_MD_CTX *, const unsigned char *, size_t, const unsigned char *, size_t);
+    int result = -1;
+
+    if (!body || length < offset + sizeof(saved) + 3 || memchr(body, 0, length) ||
+        memcmp(body, prefix, offset) || memcmp(body + offset + sizeof(saved), "\",\n", 3) ||
+        sizeof(public_hex) != 65 || decode_hex(public_hex, pub, sizeof(pub)) ||
+        decode_hex(body + offset, signature, sizeof(signature))) return -1;
+#ifdef SPM_TEST_CRYPTO_LIBRARY
+    library = dlopen(SPM_TEST_CRYPTO_LIBRARY, RTLD_NOW | RTLD_LOCAL);
+#else
+    library = dlopen("/opt/sst/lib/libcrypto.so.3", RTLD_NOW | RTLD_LOCAL);
+#endif
+    if (!library) return -1;
+    new_key = dlsym(library, "EVP_PKEY_new_raw_public_key_ex");
+    free_key = dlsym(library, "EVP_PKEY_free");
+    new_ctx = dlsym(library, "EVP_MD_CTX_new");
+    free_ctx = dlsym(library, "EVP_MD_CTX_free");
+    init = dlsym(library, "EVP_DigestVerifyInit");
+    verify = dlsym(library, "EVP_DigestVerify");
+    if (!new_key || !free_key || !new_ctx || !free_ctx || !init || !verify) goto done;
+    key = new_key(NULL, "ED25519", NULL, pub, sizeof(pub));
+    ctx = new_ctx();
+    if (!ctx || !key || init(ctx, NULL, NULL, NULL, key) != 1) goto done;
+    memcpy(saved, body + offset, sizeof(saved));
+    memset(body + offset, '0', sizeof(saved));
+    if (verify(ctx, signature, sizeof(signature), (unsigned char *)body, length) == 1)
+        result = 0;
+    memcpy(body + offset, saved, sizeof(saved));
+done:
+    if (ctx) free_ctx(ctx);
+    if (key) free_key(key);
+    dlclose(library);
+    return result;
+}

@@ -1,5 +1,5 @@
 PKG_CODE="SSTspmbs"
-VERSION="1.0.1"
+VERSION="1.0.2"
 # spm source comes from the spm GitHub repo, mounted at /opt/spm-src
 # in the cross-compile container.
 SPM_SRC_DEFAULT="/opt/spm-src"

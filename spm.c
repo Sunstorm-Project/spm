@@ -21,6 +21,7 @@
  */
 
 #include "config.h"
+#include "integrity.h"
 #include "http.h"
 #include "html.h"
 #include "json.h"
@@ -151,8 +152,12 @@ static int cmd_update(void)
 
             memset(&resp, 0, sizeof(resp));
             if (strncmp(r->url, "https://", 8) == 0 &&
-                http_get(r->url, &resp) == 0 && resp.status_code == 200 && resp.body)
-                count = pkgdb_add_catalog(g_db, resp.body, r->name);
+                http_get(r->url, &resp) == 0 && resp.status_code == 200 && resp.body && resp.body_len > 0) {
+                if (spm_verify_catalog(resp.body, (size_t)resp.body_len) == 0)
+                    count = pkgdb_add_catalog(g_db, resp.body, r->name);
+                else
+                    fprintf(stderr, "spm: catalog signature verification failed for %s\n", r->name);
+            }
             http_response_free(&resp);
             if (count < 0) {
                 fprintf(stderr, "Could not refresh catalog %s. Existing index retained.\n", r->name);
