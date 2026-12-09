@@ -56,7 +56,7 @@ int http_get(const char *url, http_response_t *resp);
  * Handles redirects.  progress_cb is called periodically (may be NULL).
  * Returns 0 on success, -1 on error.
  */
-int http_download(const char *url, const char *dest_path,
+int http_download_fd(const char *url, int fd,
                   http_progress_fn progress_cb);
 
 /*

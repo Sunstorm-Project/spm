@@ -688,13 +688,12 @@ int http_get(const char *url, http_response_t *resp)
  * HTTP DOWNLOAD (streaming to file)
  * ================================================================ */
 
-static int do_http_download(const char *url, const char *dest_path,
+static int do_http_download(const char *url, int out_fd,
                             http_progress_fn progress_cb, int depth)
 {
     parsed_url_t u;
     http_conn_t *c;
     int use_ssl;
-    int out_fd;
     char header[4096];
     int hlen;
     char buf[HTTP_RECV_BUF];
@@ -769,7 +768,7 @@ static int do_http_download(const char *url, const char *dest_path,
                 char *new_url = redirect_url(&u, loc);
                 free(loc); free(hdr_buf); conn_close(c);
                 if (!new_url) return -1;
-                n = do_http_download(new_url, dest_path, progress_cb, depth + 1);
+                n = do_http_download(new_url, out_fd, progress_cb, depth + 1);
                 free(new_url);
                 return n;
             }
@@ -789,18 +788,11 @@ static int do_http_download(const char *url, const char *dest_path,
         }
     }
 
-    out_fd = open(dest_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-    if (out_fd < 0) {
-        fprintf(stderr, "spm: cannot create %s: %s\n", dest_path, strerror(errno));
-        free(hdr_buf); conn_close(c);
-        return -1;
-    }
-
     body_offset = body_start - hdr_buf;
     if (hdr_len > body_offset) {
         long initial_body = hdr_len - body_offset;
         if (write(out_fd, body_start, initial_body) != initial_body) {
-            free(hdr_buf); conn_close(c); close(out_fd); unlink(dest_path);
+            free(hdr_buf); conn_close(c);
             return -1;
         }
         total_recv = initial_body;
@@ -809,7 +801,7 @@ static int do_http_download(const char *url, const char *dest_path,
 
     while ((n = conn_recv(c, buf, sizeof(buf))) > 0) {
         if (write(out_fd, buf, n) != n) {
-            conn_close(c); close(out_fd); unlink(dest_path);
+            conn_close(c);
             return -1;
         }
         total_recv += n;
@@ -817,20 +809,17 @@ static int do_http_download(const char *url, const char *dest_path,
     }
 
     conn_close(c);
-    close(out_fd);
 
     if (n < 0 || (content_length >= 0 && total_recv != content_length)) {
         fprintf(stderr, "spm: incomplete download (%ld/%ld bytes)\n",
                 total_recv, content_length);
-        unlink(dest_path);
         return -1;
     }
 
     return 0;
 }
 
-int http_download(const char *url, const char *dest_path,
-                  http_progress_fn progress_cb)
+int http_download_fd(const char *url, int fd, http_progress_fn progress_cb)
 {
-    return do_http_download(url, dest_path, progress_cb, 0);
+    return do_http_download(url, fd, progress_cb, 0);
 }

@@ -1,6 +1,8 @@
 /* Streaming digests through runtime-loaded OpenSSL, like http.c. */
 #include "integrity.h"
 #include <ctype.h>
+#include <fcntl.h>
+#include <unistd.h>
 #include <stdio.h>
 #include <string.h>
 #include <dlfcn.h>
@@ -34,7 +36,6 @@ int spm_verify_file(const char *path, const char *expected, int require_sha256)
     unsigned int digest_length = 0;
     size_t length, n, i;
     FILE *stream = NULL;
-    struct stat st;
     char hex[129];
     const char *algorithm;
     int result = -1;
@@ -52,7 +53,7 @@ int spm_verify_file(const char *path, const char *expected, int require_sha256)
     else goto done;
     for (i = 0; i < length; i++)
         if (!isxdigit((unsigned char)expected[i])) goto done;
-    if (lstat(path, &st) != 0 || !S_ISREG(st.st_mode) || st.st_size <= 0) goto done;
+
 #ifdef SPM_TEST_CRYPTO_LIBRARY
     library = dlopen(SPM_TEST_CRYPTO_LIBRARY, RTLD_NOW | RTLD_LOCAL);
 #else
@@ -70,11 +71,11 @@ int spm_verify_file(const char *path, const char *expected, int require_sha256)
     if (!ctx_new || !ctx_free || !method || !init || !update || !finish) goto done;
     ctx = ctx_new();
     if (!ctx || init(ctx, method(), NULL) != 1) goto done;
-    stream = fopen(path, "rb");
+    stream = spm_open_regular(path);
     if (!stream) goto done;
     while ((n = fread(buffer, 1, sizeof(buffer), stream)) > 0)
         if (update(ctx, buffer, n) != 1) goto done;
-    if (ferror(stream) || finish(ctx, digest, &digest_length) != 1 ||
+    if (ftell(stream) <= 0 || ferror(stream) || finish(ctx, digest, &digest_length) != 1 ||
         digest_length * 2 != length) goto done;
     for (i = 0; i < digest_length; i++) sprintf(hex + i * 2, "%02x", digest[i]);
     hex[length] = '\0';
@@ -87,4 +88,23 @@ done:
     if (library) dlclose(library);
     if (result) fprintf(stderr, "spm: package checksum missing, unsupported, or mismatched: %s\n", path);
     return result;
+}
+
+/* Solaris 7 lacks O_NOFOLLOW. Compare the opened object with the directory
+ * entry before reading, and keep the same descriptor for the read. */
+FILE *spm_open_regular(const char *path)
+{
+    struct stat opened, entry;
+    FILE *file;
+    int fd = open(path, O_RDONLY | O_NONBLOCK);
+    if (fd < 0) return NULL;
+    if (fstat(fd, &opened) != 0 || !S_ISREG(opened.st_mode) ||
+        lstat(path, &entry) != 0 || !S_ISREG(entry.st_mode) ||
+        opened.st_dev != entry.st_dev || opened.st_ino != entry.st_ino) {
+        close(fd);
+        return NULL;
+    }
+    file = fdopen(fd, "rb");
+    if (!file) close(fd);
+    return file;
 }

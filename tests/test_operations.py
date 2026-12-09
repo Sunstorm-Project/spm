@@ -40,8 +40,8 @@ static char *root_directory;
 static char cache_directory[512], history_directory[512];
 static int downloads, adds, removes, records, fail_add, fail_remove, fail_unpack, gzip_calls, fail_primary;
 static void download_progress(long a, long b) { (void)a; (void)b; }
-int http_download(const char *url, const char *path, http_progress_fn cb) {
-    FILE *f = fopen(path, "wb"); (void)url; (void)cb;
+int http_download_fd(const char *url, int fd, http_progress_fn cb) {
+    FILE *f = fdopen(dup(fd), "wb"); (void)url; (void)cb;
     downloads++; if (!f) return -1; fputs("xyz", f); fclose(f); return 0;
 }
 int spm_run(char *const argv[], int fd) {

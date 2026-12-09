@@ -35,7 +35,12 @@ int main(int argc, char **argv) {
     if (strcmp(argv[3], "get") == 0) {
         rc = http_get(argv[2], &response);
         if (!rc) { if (response.body) fwrite(response.body, 1, response.body_len, stdout); http_response_free(&response); }
-    } else rc = http_download(argv[2], argv[4], NULL);
+    } else {
+        FILE *out = fopen(argv[4], "wb");
+        rc = out ? http_download_fd(argv[2], fileno(out), NULL) : -1;
+        if (out) fclose(out);
+        if (rc) remove(argv[4]);
+    }
     http_shutdown(); return rc == 0 ? 0 : 3;
 }
 ''')

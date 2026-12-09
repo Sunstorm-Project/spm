@@ -36,8 +36,8 @@ static char *cache_directory;
 static int downloads, commands, records, corrupt_download;
 static void download_progress(long a, long b) { (void)a; (void)b; }
 static const char *pkgadd_admin_file(void) { return "/test/admin"; }
-int http_download(const char *url, const char *path, http_progress_fn callback) {
-    FILE *f = fopen(path, "wb"); (void)url; (void)callback;
+int http_download_fd(const char *url, int fd, http_progress_fn callback) {
+    FILE *f = fdopen(dup(fd), "wb"); (void)url; (void)callback;
     downloads++; if (!f) return -1;
     fputs(corrupt_download ? "abd" : "abc", f); fclose(f); return 0;
 }

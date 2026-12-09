@@ -445,7 +445,7 @@ static void create_progress_dialog(void)
 }
 
 /* Launch a command in the progress dialog */
-static void run_in_progress_dialog(const char *title, const char *cmd)
+static void run_in_progress_dialog(const char *title, char *const args[])
 {
     int pipefd[2];
     pid_t pid;
@@ -487,7 +487,7 @@ static void run_in_progress_dialog(const char *title, const char *cmd)
         dup2(pipefd[1], STDOUT_FILENO);
         dup2(pipefd[1], STDERR_FILENO);
         close(pipefd[1]);
-        execl("/bin/sh", "sh", "-c", cmd, (char *)NULL);
+        execv(SPM_CLI, args);
         _exit(127);
     }
 
@@ -1326,7 +1326,7 @@ static void update_cb(Widget w, XtPointer client, XtPointer call)
     append_log("Refreshing package index from all repositories...\n\n");
 
     /* Run update in progress dialog (non-blocking with output streaming) */
-    run_in_progress_dialog("Updating Package Index", "spm update 2>&1");
+    run_in_progress_dialog("Updating Package Index", (char *[]){SPM_CLI, "update", NULL});
 
     /* Reload the database */
     pkgdb_free(g_db);
@@ -1343,7 +1343,6 @@ static void update_cb(Widget w, XtPointer client, XtPointer call)
 static void install_cb(Widget w, XtPointer client, XtPointer call)
 {
     const avail_pkg_t *p;
-    char cmd[2048];
     char title[256];
     char msg[1024];
     int use_idx;
@@ -1412,7 +1411,7 @@ static void install_cb(Widget w, XtPointer client, XtPointer call)
             /* Re-installing same or newer — still confirm */
             snprintf(msg, sizeof(msg),
                 "Re-install %s version %s?\n"
-                "The current installation will be removed first.",
+                "The package manager will apply the selected package.",
                 p->name, p->version);
             if (!show_confirm_dialog("Confirm Re-install", msg)) {
                 set_status("Install cancelled.");
@@ -1421,30 +1420,15 @@ static void install_cb(Widget w, XtPointer client, XtPointer call)
         }
     }
 
-    /* Build the command: remove first if installed, then install */
-    if (sel_is_installed) {
-        const char *pkg_code = g_db->installed[sel_inst_idx].pkg_code;
-        snprintf(title, sizeof(title), "Re-installing %s %s", p->name, p->version);
-        snprintf(cmd, sizeof(cmd),
-            "echo 'Removing current installation...'\n"
-            "spm remove %s 2>&1\n"
-            "echo ''\n"
-            "echo 'Installing %s %s...'\n"
-            "spm install %s 2>&1",
-            p->name, p->name, p->version, p->name);
-    } else {
-        snprintf(title, sizeof(title), "Installing %s %s", p->name, p->version);
-        snprintf(cmd, sizeof(cmd), "spm install %s 2>&1", p->name);
-    }
-
+    snprintf(title, sizeof(title), "Installing %s %s", p->name, p->version);
     set_status(title);
-    run_in_progress_dialog(title, cmd);
+    run_in_progress_dialog(title, (char *[]){SPM_CLI, sel_is_installed ? "upgrade" : "install",
+                                             (char *)p->name, NULL});
 }
 
 /* Remove selected package */
 static void remove_cb(Widget w, XtPointer client, XtPointer call)
 {
-    char cmd[1024];
     char title[256];
     int map_val;
     const char *pkg_name;
@@ -1472,16 +1456,13 @@ static void remove_cb(Widget w, XtPointer client, XtPointer call)
     }
 
     snprintf(title, sizeof(title), "Removing %s", pkg_name);
-    snprintf(cmd, sizeof(cmd), "spm remove %s 2>&1", pkg_name);
-
     set_status(title);
-    run_in_progress_dialog(title, cmd);
+    run_in_progress_dialog(title, (char *[]){SPM_CLI, "remove", (char *)pkg_name, NULL});
 }
 
 /* Upgrade selected package (remove old, install latest) */
 static void upgrade_cb(Widget w, XtPointer client, XtPointer call)
 {
-    char cmd[2048];
     char title[256];
     const char *uname;
     const avail_pkg_t *latest;
@@ -1516,23 +1497,13 @@ static void upgrade_cb(Widget w, XtPointer client, XtPointer call)
     snprintf(title, sizeof(title), "Upgrading %s to %s",
              uname, latest->version);
 
-    /* Remove then install (upgrade = remove old + install latest) */
-    snprintf(cmd, sizeof(cmd),
-        "echo 'Removing %s...'\n"
-        "spm remove %s 2>&1\n"
-        "echo ''\n"
-        "echo 'Installing %s %s...'\n"
-        "spm install %s 2>&1",
-        uname, uname, uname, latest->version, uname);
-
     set_status(title);
-    run_in_progress_dialog(title, cmd);
+    run_in_progress_dialog(title, (char *[]){SPM_CLI, "upgrade", (char *)uname, NULL});
 }
 
 /* Upgrade all packages */
 static void upgrade_all_cb(Widget w, XtPointer client, XtPointer call)
 {
-    char cmd[4096];
     char title[128];
     int n;
 
@@ -1547,17 +1518,16 @@ static void upgrade_all_cb(Widget w, XtPointer client, XtPointer call)
     snprintf(title, sizeof(title), "Upgrading %d packages", n);
 
     /* Build a command that upgrades all via spm CLI */
-    snprintf(cmd, sizeof(cmd), "spm upgrade 2>&1");
 
     set_status(title);
-    run_in_progress_dialog(title, cmd);
+    run_in_progress_dialog(title, (char *[]){SPM_CLI, "upgrade", NULL});
 }
 
 /* Install entire distribution (all available SST packages) */
 static void install_distro_cb(Widget w, XtPointer client, XtPointer call)
 {
-    char cmd[8192];
-    int pos, i, count;
+    char **args;
+    int i, count;
 
     (void)w; (void)client; (void)call;
 
@@ -1567,19 +1537,20 @@ static void install_distro_cb(Widget w, XtPointer client, XtPointer call)
         return;
 
     /* Build install command for all SST packages */
-    pos = snprintf(cmd, sizeof(cmd), "spm install");
+    args = calloc(g_db->avail_count + 3, sizeof(*args));
+    if (!args) { set_status("Out of memory."); return; }
+    args[0] = SPM_CLI;
+    args[1] = "install";
     count = 0;
-    for (i = 0; i < g_db->avail_count && pos < (int)sizeof(cmd) - 64; i++) {
+    for (i = 0; i < g_db->avail_count; i++) {
         const avail_pkg_t *p = &g_db->available[i];
         if (!pkgdb_is_latest_version(g_db, i)) continue;
         if (strncmp(p->pkg_code, "SST", 3) != 0) continue;
         if (pkgdb_avail_is_installed(g_db, i)) continue;
-        pos += snprintf(cmd + pos, sizeof(cmd) - pos, " %s", p->name);
-        count++;
+        args[2 + count++] = (char *)p->name;
     }
-    snprintf(cmd + pos, sizeof(cmd) - pos, " 2>&1");
-
     if (count == 0) {
+        free(args);
         set_status("All Sunstorm packages already installed.");
         return;
     }
@@ -1588,7 +1559,8 @@ static void install_distro_cb(Widget w, XtPointer client, XtPointer call)
         char title[128];
         snprintf(title, sizeof(title), "Installing %d Sunstorm packages", count);
         set_status(title);
-        run_in_progress_dialog(title, cmd);
+        run_in_progress_dialog(title, args);
+        free(args);
     }
     populate_list();
 }
@@ -1596,8 +1568,8 @@ static void install_distro_cb(Widget w, XtPointer client, XtPointer call)
 /* Remove entire distribution (all installed SST packages) */
 static void remove_distro_cb(Widget w, XtPointer client, XtPointer call)
 {
-    char cmd[8192];
-    int pos, i, count;
+    char **args;
+    int i, count;
 
     (void)w; (void)client; (void)call;
 
@@ -1606,17 +1578,18 @@ static void remove_distro_cb(Widget w, XtPointer client, XtPointer call)
             "This cannot be undone."))
         return;
 
-    pos = snprintf(cmd, sizeof(cmd), "spm remove");
+    args = calloc(g_db->inst_count + 3, sizeof(*args));
+    if (!args) { set_status("Out of memory."); return; }
+    args[0] = SPM_CLI;
+    args[1] = "remove";
     count = 0;
-    for (i = 0; i < g_db->inst_count && pos < (int)sizeof(cmd) - 64; i++) {
+    for (i = 0; i < g_db->inst_count; i++) {
         const installed_pkg_t *p = &g_db->installed[i];
         if (strncmp(p->pkg_code, "SST", 3) != 0) continue;
-        pos += snprintf(cmd + pos, sizeof(cmd) - pos, " %s", p->name);
-        count++;
+        args[2 + count++] = (char *)p->name;
     }
-    snprintf(cmd + pos, sizeof(cmd) - pos, " 2>&1");
-
     if (count == 0) {
+        free(args);
         set_status("No Sunstorm packages installed.");
         return;
     }
@@ -1625,7 +1598,8 @@ static void remove_distro_cb(Widget w, XtPointer client, XtPointer call)
         char title[128];
         snprintf(title, sizeof(title), "Removing %d Sunstorm packages", count);
         set_status(title);
-        run_in_progress_dialog(title, cmd);
+        run_in_progress_dialog(title, args);
+        free(args);
     }
     populate_list();
 }
@@ -1633,9 +1607,6 @@ static void remove_distro_cb(Widget w, XtPointer client, XtPointer call)
 /* Show dependency tree */
 static void deps_cb(Widget w, XtPointer client, XtPointer call)
 {
-    char cmd[1024];
-    char line[512];
-    FILE *fp;
     const char *pkg_name;
     int map_val;
 
@@ -1668,16 +1639,7 @@ static void deps_cb(Widget w, XtPointer client, XtPointer call)
         append_log(buf);
     }
 
-    snprintf(cmd, sizeof(cmd), "spm deps %s 2>&1", pkg_name);
-    fp = popen(cmd, "r");
-    if (fp) {
-        while (fgets(line, sizeof(line), fp)) {
-            append_log(line);
-        }
-        pclose(fp);
-    }
-
-    set_status("Dependency tree shown.");
+    run_in_progress_dialog("Dependency tree", (char *[]){SPM_CLI, "deps", (char *)pkg_name, NULL});
 }
 
 /* Repo list */
@@ -2523,12 +2485,10 @@ static void check_startup_upgrades(void)
         "\nUpgrade now?");
 
     if (show_confirm_dialog("Updates Available", msg)) {
-        char cmd[256];
         char title[128];
         snprintf(title, sizeof(title), "Upgrading %d packages", n);
-        snprintf(cmd, sizeof(cmd), "spm upgrade 2>&1");
         set_status(title);
-        run_in_progress_dialog(title, cmd);
+        run_in_progress_dialog(title, (char *[]){SPM_CLI, "upgrade", NULL});
         /* Refresh the package list after upgrade */
         populate_list();
     }

@@ -1165,12 +1165,10 @@ static int save_history(const avail_pkg_t *current, const avail_pkg_t *previous)
 static int load_history(const installed_pkg_t *current, avail_pkg_t *previous, char *journal, size_t size)
 {
     char line[2048], *fields[8], *cursor;
-    struct stat st;
     FILE *file;
     int i;
-    if (history_path(current->pkg_code, journal, size) != 0 ||
-        lstat(journal, &st) != 0 || !S_ISREG(st.st_mode)) return -1;
-    file = fopen(journal, "r");
+    if (history_path(current->pkg_code, journal, size) != 0) return -1;
+    file = spm_open_regular(journal);
     if (!file) return -1;
     if (!fgets(line, sizeof(line), file) || !strchr(line, '\n')) { fclose(file); return -1; }
     if (fgetc(file) != EOF || ferror(file)) { fclose(file); return -1; }
@@ -1284,15 +1282,17 @@ int pkgdb_install(pkgdb_t *db, int avail_idx)
                          SPM_CACHE) >= (int)sizeof(temporary)) return -1;
             fd = mkstemp(temporary);
             if (fd < 0) return -1;
-            close(fd);
             printf("  Downloading %s (%s)...\n", pkg->filename, pkg->size_str);
-            if (http_download(pkg->download_url, temporary, download_progress) < 0 ||
+            int received = http_download_fd(pkg->download_url, fd, download_progress);
+            int closed = close(fd);
+            if (received < 0 || closed != 0 ||
                 spm_verify_file(temporary, pkg->md5, require_sha256) != 0 ||
-                rename(temporary, cache_path) != 0) {
+                link(temporary, cache_path) != 0) {
                 unlink(temporary);
                 fprintf(stderr, "spm: download or integrity verification failed\n");
                 return -1;
             }
+            unlink(temporary);
             fprintf(stderr, "\n");
         }
     }

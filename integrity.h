@@ -1,5 +1,7 @@
 #ifndef SPM_INTEGRITY_H
 #define SPM_INTEGRITY_H
+#include <stdio.h>
+FILE *spm_open_regular(const char *path);
 /* Strict basename validation for privileged package operations. */
 int spm_safe_component(const char *name);
 /* Accept sha256:<64 hex>, bare SHA-256, and legacy MD5 digests.
