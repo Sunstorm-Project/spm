@@ -1,4 +1,4 @@
-{"signature":"862c2158d6fbaee5e9ddfd1ba6e938b690c0c8047c3b2cc31dfd505fcef5dd05571a18cda3c5d98cd2c8a424ba4fa7c879b6e9718948700efa9b6e2d4e99e70d",
+{"signature":"e3077100add741178ecb2084f570908ab80ea9f2495eb80c2d6619c597a4f85d5cc30a3f0c6a4498782dd2b66881b758044600b3643ebafdae902d3c95ab9a0e",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -2856,6 +2856,32 @@
               "SSTlsolc"
             ],
             "pstamp": "linux1796858059"
+          }
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "tag_name": "sunstorm-2.4.19",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTcups-2.4.19.sst-sunos5.7-sparc.pkg",
+            "size": 22771200,
+            "browser_download_url": "https://github.com/Sunstorm-Project/cups/releases/download/sunstorm-2.4.19/SSTcups-2.4.19.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:e22460e18b0bd14ae6fec679aa05476f76281ba7516a6958eb068dde0b5ea5cf",
+            "package_code": "SSTcups",
+            "dependencies": [
+              "SSTjpeg",
+              "SSTlgcc",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTlstdc",
+              "SSTossl",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1796857197"
           }
         ]
       }
