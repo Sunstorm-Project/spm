@@ -7,7 +7,7 @@
 # Produces: spm-VERSION-sparc.pkg
 
 PKGNAME="SSTspm"
-VERSION="0.1.0"
+VERSION="1.0.1"
 BASEDIR="/opt/sst"
 SRCDIR=${SRCDIR:-`pwd`}
 BUILDDIR="/tmp/spm-build"
@@ -71,43 +71,7 @@ cp ${SRCDIR}/dt/icons/Spm.m.pm ${STAGEDIR}${BASEDIR}/share/dt/
 cp ${SRCDIR}/dt/icons/Spm.l.bm ${STAGEDIR}${BASEDIR}/share/dt/
 
 # Generate default config if not present
-if [ ! -f ${STAGEDIR}${BASEDIR}/etc/repos.conf ]; then
-    cat > ${STAGEDIR}${BASEDIR}/etc/repos.conf <<CONFEOF
-# spm repository configuration
-#
-# SSL settings (CA certificate bundle for HTTPS)
-[ssl]
-ca_bundle = /opt/sst/etc/ssl/certs/ca-bundle.crt
-
-[agent]
-interval = 21600
-notify = yes
-
-# TGCware Solaris 7 SPARC repository
-[repo:tgcware]
-type = tgcware
-name = TGCware Solaris 7 SPARC
-url = https://jupiterrise.com/tgcware/sunos5.7_sparc/stable/
-source = https://github.com/AstroVPK/tgcwarev2-for-solaris
-enabled = yes
-
-# firefly128 GitHub releases
-[repo:firefly128]
-type = github
-name = firefly128 SPARC Apps
-owner = firefly128
-repos = pizzafool,sparccord,wesnoth-sparc
-enabled = yes
-
-# Sunstorm Distribution
-[repo:sunstorm]
-type = github
-name = Sunstorm Distribution
-owner = firefly128
-repos = sunstorm
-enabled = yes
-CONFEOF
-fi
+cp "${SRCDIR}/repos.conf.example" "${STAGEDIR}${BASEDIR}/etc/repos.conf.example"
 
 echo "Staged to ${STAGEDIR}"
 
@@ -141,7 +105,7 @@ f none ${BASEDIR}/bin/spm 0755 root bin
 f none ${BASEDIR}/bin/spm-gui 0755 root bin
 f none ${BASEDIR}/bin/spm-agent 0755 root bin
 d none ${BASEDIR}/etc 0755 root bin
-f none ${BASEDIR}/etc/repos.conf 0644 root bin
+f none ${BASEDIR}/etc/repos.conf.example 0644 root bin
 d none ${BASEDIR}/var 0755 root bin
 d none ${BASEDIR}/var/cache 0755 root bin
 d none ${BASEDIR}/var/index 0755 root bin

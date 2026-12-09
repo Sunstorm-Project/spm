@@ -22,6 +22,7 @@
 
 typedef struct {
     char name[128];         /* Human name: "curl", "pizzafool" */
+    char pstamp[64];        /* Exact native build stamp, when verified */
     char version[64];       /* "8.18.0", "1.0" */
     int  release;           /* Release number (TGCware) or 0 */
     char arch[32];          /* "sparc", "sparcv8", "sparc64" */
@@ -29,7 +30,7 @@ typedef struct {
     char description[256];
     char download_url[512]; /* Full download URL */
     char filename[320];     /* Filename of the package file */
-    char md5[64];           /* MD5 (TGCware) or SHA256 (GitHub) */
+    char md5[80];           /* Legacy field name: MD5 or sha256:<64 hex> */
     char deps[512];         /* Comma-sep dep codes (TGCware) */
     char size_str[16];      /* "720K" */
     char repo_name[64];     /* "tgcware" or "firefly128" */
@@ -47,6 +48,7 @@ typedef struct {
     char version[64];
     char pkg_code[64];
     char repo_name[64];
+    char pstamp[64];
     char install_date[32];
     char pkg_file[256];     /* Cached .pkg path for rollback */
     int  source_type;
@@ -92,7 +94,9 @@ void pkgdb_add_tgcware(pkgdb_t *db, const tgc_index_t *idx,
  * gh_repo: "pizzafool" (the GitHub repository name).
  * owner: "firefly128" (the GitHub username).
  */
-void pkgdb_add_github(pkgdb_t *db, const char *json_body,
+int pkgdb_add_catalog(pkgdb_t *db, const char *body, const char *repo_name);
+
+int pkgdb_add_github(pkgdb_t *db, const char *json_body,
                        const char *repo_name, const char *gh_repo,
                        const char *owner);
 
@@ -135,6 +139,9 @@ int pkgdb_find_installed(const pkgdb_t *db, const char *name);
  * Find available package by SVR4 package code.
  * Returns index or -1.
  */
+/* Return 1 for newer, 0 otherwise, or -1 for ambiguous build identity. */
+int pkgdb_upgrade_status(const pkgdb_t *db, int available, int installed);
+
 int pkgdb_find_by_code(const pkgdb_t *db, const char *code);
 
 /*
@@ -151,7 +158,7 @@ int pkgdb_remove(pkgdb_t *db, int inst_idx);
 
 /*
  * Rollback an installed package to the previous version.
- * Requires a previous backup in the rollback directory.
+ * Requires recorded previous-version history and a verified cached artifact.
  * Returns 0 on success, -1 on error.
  */
 int pkgdb_rollback(pkgdb_t *db, int inst_idx);

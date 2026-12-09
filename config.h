@@ -8,12 +8,14 @@
 #ifndef SPM_CONFIG_H
 #define SPM_CONFIG_H
 
-#define SPM_VERSION   "0.1.0"
+#define SPM_VERSION   "1.0.1"
 #define SPM_BASE      "/opt/sst"
+#define SPM_CLI       SPM_BASE "/bin/spm"
 #define SPM_ETC       SPM_BASE "/etc"
 #define SPM_VAR       SPM_BASE "/var"
 #define SPM_CACHE     SPM_VAR  "/cache"
 #define SPM_ROLLBACK  SPM_VAR  "/rollback"
+#define SPM_CATALOG_URL "https://raw.githubusercontent.com/Sunstorm-Project/spm/catalog/catalog.json"
 #define SPM_CONF      SPM_ETC  "/repos.conf"
 #define SPM_INSTALLED SPM_VAR  "/installed.db"
 #define SPM_IDX_DIR   SPM_VAR  "/index"
@@ -21,19 +23,19 @@
 #define SPM_AGENT_LOG SPM_VAR  "/agent.log"
 #define SPM_UPDATE_STATUS SPM_VAR "/update.status"
 
-#define SPM_CA_BUNDLE     "/usr/tgcware/etc/curl-ca-bundle.pem"
-#define SPM_CA_BUNDLE_ALT SPM_BASE "/etc/ssl/certs/ca-bundle.crt"
+#define SPM_CA_BUNDLE SPM_BASE "/etc/ssl/cert.pem"
 
 #define REPO_TYPE_TGCWARE   1
 #define REPO_TYPE_GITHUB    2
+#define REPO_TYPE_CATALOG   3
 
 #define MAX_REPOS           16
-#define MAX_GH_REPOS        32
+#define MAX_GH_REPOS        128
 
 /* Repository definition */
 typedef struct {
-    char name[64];            /* Short ID: "tgcware", "firefly128" */
-    char display_name[128];   /* Human name: "TGCware Solaris 7 SPARC" */
+    char name[64];            /* Short ID: "sunstorm", "firefly128" */
+    char display_name[128];   /* Human-readable repository name */
     int  type;                /* REPO_TYPE_TGCWARE or REPO_TYPE_GITHUB */
     int  enabled;             /* 1 = enabled, 0 = disabled */
 

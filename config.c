@@ -4,14 +4,7 @@
  * INI-style config parser for repos.conf:
  *
  *   [ssl]
- *   ca_bundle = /usr/tgcware/etc/curl-ca-bundle.pem
- *
- *   [repo:tgcware]
- *   type = tgcware
- *   name = TGCware Solaris 7 SPARC
- *   url = https://jupiterrise.com/tgcware/sunos5.7_sparc/stable/
- *   source = https://github.com/AstroVPK/tgcwarev2-for-solaris
- *   enabled = yes
+ *   ca_bundle = /opt/sst/etc/ssl/cert.pem
  *
  *   [repo:firefly128]
  *   type = github
@@ -85,57 +78,27 @@ void config_defaults(spm_config_t *cfg)
 {
     memset(cfg, 0, sizeof(*cfg));
 
-    /* Default CA bundle: prefer Sunstorm OpenSSL, fall back to TGCware */
-    {
-        struct stat _st;
-        if (stat(SPM_CA_BUNDLE_ALT, &_st) == 0)
-            strcpy(cfg->ca_bundle, SPM_CA_BUNDLE_ALT);
-        else
-            strcpy(cfg->ca_bundle, SPM_CA_BUNDLE);
-    }
+    /* Use the package-owned trust store independently of host filesystem state. */
+    strcpy(cfg->ca_bundle, SPM_CA_BUNDLE);
 
     /* Agent defaults */
     cfg->agent_interval = AGENT_DEFAULT_INTERVAL;
     cfg->agent_notify = 1;
 
-    /* TGCware repo */
-    cfg->repos[0].type = REPO_TYPE_TGCWARE;
+    cfg->repos[0].type = REPO_TYPE_CATALOG;
     cfg->repos[0].enabled = 1;
-    strcpy(cfg->repos[0].name, "tgcware");
-    strcpy(cfg->repos[0].display_name, "TGCware Solaris 7 SPARC");
-    strcpy(cfg->repos[0].url,
-           "https://jupiterrise.com/tgcware/sunos5.7_sparc/stable/");
-    strcpy(cfg->repos[0].source_url,
-           "https://github.com/AstroVPK/tgcwarev2-for-solaris");
-
-    /* firefly128 GitHub releases */
-    cfg->repos[1].type = REPO_TYPE_GITHUB;
-    cfg->repos[1].enabled = 1;
-    strcpy(cfg->repos[1].name, "firefly128");
-    strcpy(cfg->repos[1].display_name, "firefly128 SPARC Apps");
-    strcpy(cfg->repos[1].owner, "firefly128");
-    strcpy(cfg->repos[1].repos[0], "pizzafool");
-    strcpy(cfg->repos[1].repos[1], "sparccord");
-    strcpy(cfg->repos[1].repos[2], "wesnoth-sparc");
-    cfg->repos[1].repo_count = 3;
-
-    /* Sunstorm distribution packages */
-    cfg->repos[2].type = REPO_TYPE_GITHUB;
-    cfg->repos[2].enabled = 1;
-    strcpy(cfg->repos[2].name, "sunstorm");
-    strcpy(cfg->repos[2].display_name, "Sunstorm Distribution");
-    strcpy(cfg->repos[2].owner, "firefly128");
-    strcpy(cfg->repos[2].repos[0], "sunstorm");
-    cfg->repos[2].repo_count = 1;
-
-    cfg->repo_count = 3;
+    strcpy(cfg->repos[0].name, "sunstorm");
+    strcpy(cfg->repos[0].display_name, "Sunstorm Distribution");
+    strcpy(cfg->repos[0].url, SPM_CATALOG_URL);
+    cfg->repo_count = 1;
 }
 
 int config_load(spm_config_t *cfg)
 {
     FILE *f;
-    char line[1024];
+    char line[MAX_GH_REPOS * 65 + 16];
     char section[128] = "";
+    int i;
     repo_def_t *cur_repo = NULL;
 
     config_defaults(cfg);
@@ -207,6 +170,8 @@ int config_load(spm_config_t *cfg)
                     cur_repo->type = REPO_TYPE_TGCWARE;
                 else if (strcmp(val, "github") == 0)
                     cur_repo->type = REPO_TYPE_GITHUB;
+                else if (strcmp(val, "catalog") == 0)
+                    cur_repo->type = REPO_TYPE_CATALOG;
             } else if (strcmp(key, "name") == 0) {
                 strncpy(cur_repo->display_name, val,
                         sizeof(cur_repo->display_name) - 1);
@@ -238,6 +203,28 @@ int config_load(spm_config_t *cfg)
     }
 
     fclose(f);
+
+    /* The original installer selected this filename. Keep an existing local
+     * trust bundle, including a site-managed symlink. */
+    if (strcmp(cfg->ca_bundle, "/opt/sst/etc/ssl/certs/ca-bundle.crt") == 0) {
+        struct stat st;
+        if (lstat(cfg->ca_bundle, &st) < 0 && errno == ENOENT)
+            strcpy(cfg->ca_bundle, SPM_CA_BUNDLE);
+    }
+
+    /* Migrate the retired built-in source in memory. Custom sources keep
+     * their URLs, names, and enabled settings. */
+    for (i = 0; i < cfg->repo_count; ++i) {
+        repo_def_t *repo = &cfg->repos[i];
+        if (repo->type == REPO_TYPE_GITHUB &&
+            strcmp(repo->name, "sunstorm") == 0 &&
+            (strcmp(repo->owner, "Sunstorm-Project") == 0 ||
+             strcmp(repo->owner, "firefly128") == 0) &&
+            repo->repo_count == 1 && strcmp(repo->repos[0], "sunstorm") == 0) {
+            repo->type = REPO_TYPE_CATALOG;
+            strcpy(repo->url, SPM_CATALOG_URL);
+        }
+    }
 
     return 0;
 }
@@ -271,11 +258,12 @@ int config_save(const spm_config_t *cfg)
 
         fprintf(f, "[repo:%s]\n", r->name);
         fprintf(f, "type = %s\n",
+                r->type == REPO_TYPE_CATALOG ? "catalog" :
                 r->type == REPO_TYPE_TGCWARE ? "tgcware" : "github");
         fprintf(f, "name = %s\n", r->display_name);
         fprintf(f, "enabled = %s\n", r->enabled ? "yes" : "no");
 
-        if (r->type == REPO_TYPE_TGCWARE) {
+        if (r->type == REPO_TYPE_TGCWARE || r->type == REPO_TYPE_CATALOG) {
             fprintf(f, "url = %s\n", r->url);
             if (r->source_url[0])
                 fprintf(f, "source = %s\n", r->source_url);

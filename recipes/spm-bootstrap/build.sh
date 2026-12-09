@@ -1,5 +1,5 @@
 PKG_CODE="SSTspmbs"
-VERSION="0.1.0"
+VERSION="1.0.1"
 # spm source comes from the spm GitHub repo, mounted at /opt/spm-src
 # in the cross-compile container.
 SPM_SRC_DEFAULT="/opt/spm-src"
@@ -31,7 +31,8 @@ build_spm_bootstrap() {
     cp -a "${spm_source_dir}" "${spm_work_dir}"
     cd "${spm_work_dir}"
 
-    local spm_cflags="${COMMON_CFLAGS} ${COMMON_CPPFLAGS} -Wall -D_REENTRANT"
+    # SPM uses native Solaris sockets with no emulated creation flags.
+    local spm_cflags="${COMMON_CFLAGS} ${COMMON_CPPFLAGS} -Wall -D_REENTRANT -DSOLCOMPAT_NATIVE_SOCKET"
     local spm_ldflags="${COMMON_LDFLAGS} ${COMMON_LIBS}"
 
     log "  Building spm CLI (no GUI, no agent)..."
