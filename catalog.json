@@ -2798,6 +2798,37 @@
           }
         ]
       }
+    ],
+    "spm": [
+      {
+        "tag_name": "v1.0.1",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "SSTspm-1.0.1.sst-sunos5.7-sparc.pkg.Z",
+            "size": 135310,
+            "browser_download_url": "https://github.com/Sunstorm-Project/spm/releases/download/v1.0.1/SSTspm-1.0.1.sst-sunos5.7-sparc.pkg.Z",
+            "digest": "sha256:6532086266908dc994c357fbde79eca81528dd3ba198627884c4e64f635316d7",
+            "package_code": "SSTspm",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTossl"
+            ],
+            "pstamp": "linux1796856363"
+          },
+          {
+            "name": "SSTspmbs-1.0.1.sst-sunos5.7-sparc.pkg.Z",
+            "size": 42635,
+            "browser_download_url": "https://github.com/Sunstorm-Project/spm/releases/download/v1.0.1/SSTspmbs-1.0.1.sst-sunos5.7-sparc.pkg.Z",
+            "digest": "sha256:b0ef7af694e6ecfcd4703f0650bc07e8b4600a8c3a85fb40b6657b5452aabc40",
+            "package_code": "SSTspmbs",
+            "dependencies": [
+              "SSTlsolc"
+            ],
+            "pstamp": "linux1796856363"
+          }
+        ]
+      }
     ]
   }
 }
