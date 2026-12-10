@@ -1,4 +1,4 @@
-{"signature":"0cc64d0938f828328b90f06a2d2cc183110f527a45f2571c79640860301761b23261ff37f9d34e86092409c1a14e69bb03b791c554f2c3663f626e880d77410b",
+{"signature":"4d973beaee9f8491b922ee1f3d974f949ef7c4b256966a0f2d3ebb7307be7dbf379dad46cebd009f15aaa1f26b05b4ef74b6a9e0042a25c5b266f004fa25a00b",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -22,7 +22,8 @@
               "SSTsdm",
               "SSTsphw",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796811058"
           }
         ]
       }
@@ -44,7 +45,8 @@
               "SSTlibfi",
               "SSTliconv",
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796797160"
           }
         ]
       }
@@ -64,7 +66,8 @@
               "SSTlsolc",
               "SSTm4",
               "SSTperl"
-            ]
+            ],
+            "pstamp": "linux1796793652"
           }
         ]
       }
@@ -84,7 +87,8 @@
               "SSTaconf",
               "SSTlsolc",
               "SSTperl"
-            ]
+            ],
+            "pstamp": "linux1796793652"
           }
         ]
       }
@@ -104,7 +108,8 @@
               "SSTlsolc",
               "SSTncurs",
               "SSTrdln"
-            ]
+            ],
+            "pstamp": "linux1796793588"
           }
         ]
       }
@@ -123,7 +128,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796781785"
           }
         ]
       },
@@ -147,7 +153,8 @@
               "SSTncurs",
               "SSTrdln",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796785577"
           }
         ]
       }
@@ -166,7 +173,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTm4"
-            ]
+            ],
+            "pstamp": "linux1796793312"
           }
         ]
       }
@@ -184,7 +192,8 @@
             "package_code": "SSTboost",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796800878"
           }
         ]
       }
@@ -202,7 +211,8 @@
             "package_code": "SSTbz2",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796786177"
           }
         ]
       }
@@ -231,7 +241,8 @@
               "SSTpixm",
               "SSTxrnd",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796796946"
           }
         ]
       }
@@ -251,7 +262,8 @@
               "SSTlsolc",
               "SSTsdl2",
               "SSTsphw"
-            ]
+            ],
+            "pstamp": "linux1796827965"
           }
         ]
       }
@@ -273,7 +285,8 @@
               "SSTncurs",
               "SSTossl",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796798087"
           }
         ]
       }
@@ -299,7 +312,8 @@
               "SSTsdttf",
               "SSTsphw",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796822778"
           }
         ]
       }
@@ -317,7 +331,8 @@
             "package_code": "SSTcorut",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796792618"
           }
         ]
       }
@@ -337,7 +352,8 @@
               "SSTlsolc",
               "SSTossl",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796794741"
           }
         ]
       },
@@ -351,7 +367,8 @@
             "browser_download_url": "https://github.com/Sunstorm-Project/curl/releases/download/sunstorm-ca-2026.11.05/SSTca-2026.11.05.sst-sunos5.7-sparc.pkg",
             "digest": "sha256:75382451da313777401e51f059e7f6179c30850beb4bcef5ae017de4a8371e64",
             "package_code": "SSTca",
-            "dependencies": []
+            "dependencies": [],
+            "pstamp": "linux1796783000"
           }
         ]
       }
@@ -369,7 +386,8 @@
             "package_code": "SSTdiffu",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796792618"
           }
         ]
       }
@@ -387,7 +405,8 @@
             "package_code": "SSTexpat",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796785576"
           }
         ]
       }
@@ -405,7 +424,8 @@
             "package_code": "SSTfindu",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796792276"
           }
         ]
       }
@@ -424,7 +444,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTm4"
-            ]
+            ],
+            "pstamp": "linux1796793876"
           }
         ]
       }
@@ -447,7 +468,8 @@
               "SSTlpng",
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796796050"
           }
         ]
       }
@@ -466,7 +488,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSToal"
-            ]
+            ],
+            "pstamp": "linux1796792034"
           }
         ]
       }
@@ -486,7 +509,8 @@
               "SSTlpng",
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796784293"
           }
         ]
       }
@@ -504,7 +528,8 @@
             "package_code": "SSTfbd",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796794260"
           }
         ]
       }
@@ -523,7 +548,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTrdln"
-            ]
+            ],
+            "pstamp": "linux1796779688"
           }
         ]
       }
@@ -549,7 +575,8 @@
               "SSTmpfr",
               "SUNWcsr",
               "SUNWcsu"
-            ]
+            ],
+            "pstamp": "linux1796782264"
           },
           {
             "name": "SSTlgcc-15.3.0.sst-sunos5.7-sparc.pkg",
@@ -559,7 +586,8 @@
             "package_code": "SSTlgcc",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796779884"
           },
           {
             "name": "SSTlstdc-15.3.0.sst-sunos5.7-sparc.pkg",
@@ -570,7 +598,8 @@
             "dependencies": [
               "SSTlgcc",
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796779884"
           }
         ]
       }
@@ -588,7 +617,8 @@
             "package_code": "SSTgdbm",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796794260"
           }
         ]
       }
@@ -613,7 +643,8 @@
               "SSTlpng",
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796797161"
           }
         ]
       }
@@ -632,7 +663,8 @@
             "dependencies": [
               "SSTliconv",
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796795713"
           }
         ]
       }
@@ -658,7 +690,8 @@
               "SSTpcre2",
               "SSTperl",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796795527"
           }
         ]
       }
@@ -680,7 +713,8 @@
               "SSTliconv",
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796796423"
           }
         ]
       }
@@ -698,7 +732,8 @@
             "package_code": "SSTgmp",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796779913"
           }
         ]
       }
@@ -757,7 +792,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTpcre2"
-            ]
+            ],
+            "pstamp": "linux1796793066"
           }
         ]
       }
@@ -775,7 +811,8 @@
             "package_code": "SSTgzip",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796776588"
           }
         ]
       }
@@ -800,7 +837,8 @@
               "SSTlpng",
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796797323"
           }
         ]
       }
@@ -820,7 +858,8 @@
               "SSTlsolc",
               "SSTncurs",
               "SSTrdln"
-            ]
+            ],
+            "pstamp": "linux1796800394"
           }
         ]
       }
@@ -839,7 +878,8 @@
             "dependencies": [
               "SSTgmp",
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796795714"
           }
         ]
       }
@@ -858,7 +898,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTncurs"
-            ]
+            ],
+            "pstamp": "linux1796793370"
           }
         ]
       }
@@ -882,7 +923,8 @@
               "SSTlsolc",
               "SSTxml2",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796797160"
           }
         ]
       }
@@ -900,7 +942,8 @@
             "package_code": "SSTlibfi",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796794259"
           }
         ]
       }
@@ -918,7 +961,8 @@
             "package_code": "SSTliconv",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796779476"
           }
         ]
       }
@@ -936,7 +980,8 @@
             "package_code": "SSTjpeg",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796784294"
           }
         ]
       }
@@ -954,7 +999,8 @@
             "package_code": "SSTlmad",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796778588"
           }
         ]
       }
@@ -972,7 +1018,8 @@
             "package_code": "SSTlogg",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796784294"
           }
         ]
       }
@@ -991,7 +1038,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796777396"
           }
         ]
       }
@@ -1027,7 +1075,8 @@
               "SSTpixm",
               "SSTxml2",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796797323"
           }
         ]
       }
@@ -1079,7 +1128,8 @@
               "SSTlsolc",
               "SSTossl",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796794877"
           }
         ]
       }
@@ -1100,7 +1150,8 @@
               "SSTbinut",
               "SSTgcc",
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796807085"
           }
         ]
       }
@@ -1118,7 +1169,8 @@
             "package_code": "SSTutf8p",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796795714"
           }
         ]
       }
@@ -1137,7 +1189,8 @@
             "dependencies": [
               "SSTlogg",
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796784294"
           }
         ]
       }
@@ -1155,7 +1208,8 @@
             "package_code": "SSTxau",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796795346"
           }
         ]
       }
@@ -1176,7 +1230,8 @@
               "SSTxau",
               "SSTxcbp",
               "SSTxdmcp"
-            ]
+            ],
+            "pstamp": "linux1796795441"
           }
         ]
       }
@@ -1194,7 +1249,8 @@
             "package_code": "SSTxdmcp",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796795347"
           }
         ]
       }
@@ -1218,7 +1274,8 @@
               "SSTlsolc",
               "SSTxrnd",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796796135"
           }
         ]
       }
@@ -1240,7 +1297,8 @@
               "SSTxcb",
               "SSTxcbp",
               "SSTxdmcp"
-            ]
+            ],
+            "pstamp": "linux1796800626"
           }
         ]
       }
@@ -1260,7 +1318,8 @@
               "SSTliconv",
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796794609"
           }
         ]
       }
@@ -1278,7 +1337,8 @@
             "package_code": "SSTxrnd",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796796135"
           }
         ]
       }
@@ -1300,7 +1360,8 @@
               "SSTossl",
               "SSTxz",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796796682"
           }
         ]
       }
@@ -1321,7 +1382,8 @@
               "SSTncurs",
               "SSTossl",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796794543"
           }
         ]
       }
@@ -1339,7 +1401,8 @@
             "package_code": "SSTlua51",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796776145"
           }
         ]
       }
@@ -1359,7 +1422,8 @@
               "SSTlsolc",
               "SSTncurs",
               "SSTossl"
-            ]
+            ],
+            "pstamp": "linux1796799819"
           }
         ]
       }
@@ -1377,7 +1441,8 @@
             "package_code": "SSTm4",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796792618"
           }
         ]
       }
@@ -1395,7 +1460,8 @@
             "package_code": "SSTmake",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796792619"
           }
         ]
       }
@@ -1413,7 +1479,8 @@
             "package_code": "SSTmdish",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796799445"
           }
         ]
       }
@@ -1433,7 +1500,8 @@
               "SSTgmp",
               "SSTlsolc",
               "SSTmpfr"
-            ]
+            ],
+            "pstamp": "linux1796779916"
           }
         ]
       }
@@ -1452,7 +1520,8 @@
             "dependencies": [
               "SSTgmp",
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796779914"
           }
         ]
       }
@@ -1497,7 +1566,8 @@
               "SSTxdmcp",
               "SSTxkbc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796824575"
           }
         ]
       }
@@ -1515,7 +1585,8 @@
             "package_code": "SSTncurs",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796785576"
           }
         ]
       }
@@ -1535,7 +1606,8 @@
               "SSTgzip",
               "SSTlsolc",
               "SSTncurs"
-            ]
+            ],
+            "pstamp": "linux1796808705"
           }
         ]
       }
@@ -1553,7 +1625,8 @@
             "package_code": "SSTngh2",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796794821"
           }
         ]
       }
@@ -1613,7 +1686,8 @@
               "SSTlgcc",
               "SSTlsolc",
               "SSTlstdc"
-            ]
+            ],
+            "pstamp": "linux1796792033"
           }
         ]
       }
@@ -1634,7 +1708,8 @@
               "SSTossl",
               "SSTprngd",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796782990"
           }
         ]
       }
@@ -1655,7 +1730,8 @@
               "SSTlsolc",
               "SSTprngd",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796782990"
           }
         ]
       }
@@ -1688,7 +1764,8 @@
               "SSTxft",
               "SSTxrnd",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796797323"
           }
         ]
       }
@@ -1706,7 +1783,8 @@
             "package_code": "SSTpatch",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796776588"
           }
         ]
       }
@@ -1725,7 +1803,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796792258"
           }
         ]
       }
@@ -1746,7 +1825,8 @@
               "SSTgcc",
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796790000"
           }
         ]
       }
@@ -1764,7 +1844,8 @@
             "package_code": "SSTpixm",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796796050"
           }
         ]
       }
@@ -1782,7 +1863,8 @@
             "package_code": "SSTpkgcf",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796793389"
           }
         ]
       }
@@ -1802,7 +1884,8 @@
               "SSTlsolc",
               "SSTncurs",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796801088"
           }
         ]
       }
@@ -1823,7 +1906,8 @@
               "SSTtcl",
               "SSTtk",
               "SSTtls"
-            ]
+            ],
+            "pstamp": "linux1796811378"
           }
         ]
       }
@@ -1841,7 +1925,8 @@
             "package_code": "SSTprngd",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796787896"
           }
         ]
       }
@@ -1859,7 +1944,8 @@
             "package_code": "SSTpugi",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796794821"
           }
         ]
       }
@@ -1887,7 +1973,8 @@
               "SSTsqlit",
               "SSTxz",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796802826"
           }
         ]
       }
@@ -1984,7 +2071,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTncurs"
-            ]
+            ],
+            "pstamp": "linux1796785576"
           }
         ]
       }
@@ -2008,7 +2096,8 @@
               "SSTsdn",
               "SSTsphw",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796799909"
           }
         ]
       }
@@ -2028,7 +2117,8 @@
               "SSTlsolc",
               "SSTossl",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796795083"
           }
         ]
       }
@@ -2047,7 +2137,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTncurs"
-            ]
+            ],
+            "pstamp": "linux1796804779"
           }
         ]
       }
@@ -2079,7 +2170,8 @@
               "SSTsdn",
               "SSTsphw",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796800524"
           }
         ]
       }
@@ -2099,7 +2191,8 @@
               "SSTliconv",
               "SSTlsolc",
               "SSTsphw"
-            ]
+            ],
+            "pstamp": "linux1796798253"
           }
         ]
       }
@@ -2121,7 +2214,8 @@
               "SSTlsolc",
               "SSTsdl2",
               "SSTsphw"
-            ]
+            ],
+            "pstamp": "linux1796798254"
           }
         ]
       }
@@ -2141,7 +2235,8 @@
               "SSTlsolc",
               "SSTsdl2",
               "SSTsphw"
-            ]
+            ],
+            "pstamp": "linux1796798254"
           }
         ]
       }
@@ -2161,7 +2256,8 @@
               "SSTlsolc",
               "SSTsdl2",
               "SSTsphw"
-            ]
+            ],
+            "pstamp": "linux1796798254"
           }
         ]
       }
@@ -2184,7 +2280,8 @@
               "SSTsdl2",
               "SSTsphw",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796798254"
           }
         ]
       }
@@ -2202,7 +2299,8 @@
             "package_code": "SSTsed",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796779688"
           }
         ]
       }
@@ -2220,7 +2318,8 @@
             "package_code": "SSTsphw",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796773367"
           }
         ]
       },
@@ -2255,7 +2354,8 @@
             "package_code": "SSTsqlit",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796794260"
           }
         ]
       }
@@ -2273,7 +2373,8 @@
             "package_code": "SSTsudo",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796812441"
           }
         ]
       }
@@ -2291,7 +2392,8 @@
             "package_code": "SSTtar",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796793312"
           }
         ]
       }
@@ -2310,7 +2412,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796796682"
           }
         ]
       }
@@ -2330,7 +2433,8 @@
               "SSTlsolc",
               "SSTossl",
               "SSTtcl"
-            ]
+            ],
+            "pstamp": "linux1796797948"
           }
         ]
       }
@@ -2349,7 +2453,8 @@
             "dependencies": [
               "SSTlsolc",
               "SSTperl"
-            ]
+            ],
+            "pstamp": "linux1796799846"
           }
         ]
       }
@@ -2369,7 +2474,8 @@
               "SSTlsolc",
               "SSTncurs",
               "SSTossl"
-            ]
+            ],
+            "pstamp": "linux1796796682"
           }
         ]
       }
@@ -2389,7 +2495,8 @@
               "SSTlsolc",
               "SSTtcl",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796809196"
           }
         ]
       }
@@ -2407,7 +2514,8 @@
             "package_code": "SSTtop",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796800394"
           }
         ]
       }
@@ -2425,7 +2533,8 @@
             "package_code": "SSTunzip",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796795098"
           }
         ]
       }
@@ -2446,7 +2555,8 @@
               "SSTliconv",
               "SSTlsolc",
               "SSTncurs"
-            ]
+            ],
+            "pstamp": "linux1796795934"
           }
         ]
       }
@@ -2467,7 +2577,8 @@
               "SSTossl",
               "SSTpcre2",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796794821"
           }
         ]
       }
@@ -2503,7 +2614,8 @@
               "SSTxft",
               "SSTxrnd",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796803491"
           }
         ]
       }
@@ -2541,7 +2653,8 @@
               "SSTrsvg",
               "SSTxml2",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796805220"
           }
         ]
       }
@@ -2559,7 +2672,8 @@
             "package_code": "SSTxcbp",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796795347"
           }
         ]
       }
@@ -2581,7 +2695,8 @@
               "SSTxcb",
               "SSTxcbp",
               "SSTxdmcp"
-            ]
+            ],
+            "pstamp": "linux1796795650"
           }
         ]
       }
@@ -2606,7 +2721,8 @@
               "SSTxcbr",
               "SSTxcbu",
               "SSTxdmcp"
-            ]
+            ],
+            "pstamp": "linux1796795650"
           }
         ]
       }
@@ -2629,7 +2745,8 @@
               "SSTxcbp",
               "SSTxcbu",
               "SSTxdmcp"
-            ]
+            ],
+            "pstamp": "linux1796795650"
           }
         ]
       }
@@ -2651,7 +2768,8 @@
               "SSTxcb",
               "SSTxcbp",
               "SSTxdmcp"
-            ]
+            ],
+            "pstamp": "linux1796795650"
           }
         ]
       }
@@ -2673,7 +2791,8 @@
               "SSTxcb",
               "SSTxcbp",
               "SSTxdmcp"
-            ]
+            ],
+            "pstamp": "linux1796795650"
           }
         ]
       }
@@ -2695,7 +2814,8 @@
               "SSTxcb",
               "SSTxcbp",
               "SSTxdmcp"
-            ]
+            ],
+            "pstamp": "linux1796795650"
           }
         ]
       }
@@ -2713,7 +2833,8 @@
             "package_code": "SSTxz",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796779688"
           }
         ]
       }
@@ -2731,7 +2852,8 @@
             "package_code": "SSTzip",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796795098"
           }
         ]
       }
@@ -2749,7 +2871,8 @@
             "package_code": "SSTzlib",
             "dependencies": [
               "SSTlsolc"
-            ]
+            ],
+            "pstamp": "linux1796776837"
           }
         ]
       }
@@ -2768,7 +2891,8 @@
             "dependencies": [
               "SUNWdtbas",
               "SUNWxwplt"
-            ]
+            ],
+            "pstamp": "20260301230053"
           }
         ]
       }
@@ -2788,7 +2912,8 @@
               "SUNWdtbas",
               "SUNWmfrun",
               "SUNWxwplt"
-            ]
+            ],
+            "pstamp": "20260302125545"
           }
         ]
       }
