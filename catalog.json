@@ -1,4 +1,4 @@
-{"signature":"ef9b2950948b55d563b4a3bd208417f8acb9f2bbb55085afac91146d2268641085cf55dab3d5cb745651cdbb4db03d913d0c3a365dc2073ecce05672625dbf0c",
+{"signature":"3c97a4f4e120f5aeb96dc224e35c54300baa83c3afb014ba2995799014a651df8e938fe04fdaad9217c133a283dc595f29225c0a03deb37e0e6c62fe1be04a07",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -2794,25 +2794,6 @@
               "SSTsdm",
               "SSTzlib"
             ]
-          }
-        ]
-      }
-    ],
-    "sparcmidi": [
-      {
-        "tag_name": "sunstorm-1.1.1",
-        "prerelease": true,
-        "assets": [
-          {
-            "name": "SSTspmi-1.1.1.sst-sunos5.7-sparc.pkg.Z",
-            "size": 30560,
-            "browser_download_url": "https://github.com/Sunstorm-Project/sparcmidi/releases/download/sunstorm-1.1.1/SSTspmi-1.1.1.sst-sunos5.7-sparc.pkg.Z",
-            "digest": "sha256:7ba831a71fb4771fe5fd62990661659951af720f31853cf7a19a97f881ae1507",
-            "package_code": "SSTspmi",
-            "dependencies": [
-              "SSTlsolc"
-            ],
-            "pstamp": "linux1796774071"
           }
         ]
       }
