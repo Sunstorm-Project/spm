@@ -1,4 +1,4 @@
-{"signature":"3c97a4f4e120f5aeb96dc224e35c54300baa83c3afb014ba2995799014a651df8e938fe04fdaad9217c133a283dc595f29225c0a03deb37e0e6c62fe1be04a07",
+{"signature":"a7df389ad68e382f07855adb990adfc2bdba348ae67c8427375b7f6a60cbbdbc79f3108b0087b26f1fba0bd113a40f5678fa54b102005c6b4f6ac9ff678c4804",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -2793,7 +2793,34 @@
               "SSTsdl2",
               "SSTsdm",
               "SSTzlib"
-            ]
+            ],
+            "pstamp": "linux1796755758"
+          }
+        ]
+      },
+      {
+        "tag_name": "solaris-v1.0.0-r2",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "SSTmush-1.0.0-r2.sst-sunos5.7-sparc.pkg",
+            "size": 12833280,
+            "browser_download_url": "https://github.com/Sunstorm-Project/mushclient/releases/download/solaris-v1.0.0-r2/SSTmush-1.0.0-r2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:ed8e7ad99602ce390600c95fe824405a08cafe52c1204104b270dc578af2fe5b",
+            "package_code": "SSTmush",
+            "dependencies": [
+              "SSTft2",
+              "SSTlgcc",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTlstdc",
+              "SSTossl",
+              "SSTsdl2",
+              "SSTsdm",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1796858896"
           }
         ]
       }
