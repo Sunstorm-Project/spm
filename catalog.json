@@ -1,4 +1,4 @@
-{"signature":"db2de311a9c9dffbb8dc2c8ca49097d85afd3743951597d7536db5c12fb899d8cb55b3b275cb1531546f1913a847c4fb99718e2631f9eda1f244631955bf5108",
+{"signature":"57d286dc9bf9c21755237cc6a3acabee63639484f4d6aad857a7d1a0f442fe3913d035e6aca319ae7a679e1fee776be322a0a694e7119a58bcb3207a1599720a",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -3118,6 +3118,26 @@
               "SSTprngd"
             ],
             "pstamp": "linux1796935451"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-5.82-gcc15.3",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTstun-5.82.sst-sunos5.7-sparc.pkg",
+            "size": 353792,
+            "browser_download_url": "https://github.com/Sunstorm-Project/stunnel/releases/download/sunstorm-5.82-gcc15.3/SSTstun-5.82.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:ffa6bdb891a7b94cc78b06cb40cef092247207ebc797854b4b882aabbd13db94",
+            "package_code": "SSTstun",
+            "dependencies": [
+              "SSTca",
+              "SSTlsolc",
+              "SSTossl",
+              "SSTprngd"
+            ],
+            "pstamp": "linux1796937680"
           }
         ]
       }
