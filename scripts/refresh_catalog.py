@@ -99,6 +99,8 @@ def refresh(check_only, pending):
     changed = bootstrap
     # Older catalog entries lack the SVR4 build stamp used for same-version upgrades.
     legacy_stamps = {
+        "sha256:8e8963354ccfffc0482f2da3b2d2c084ef2508e5812fa59075c5ff459fe691e8": "linux1796796817",
+        "sha256:16a64c89a767f1e4e81cd306d646e59c3060780b8525d8fe02b97809bffc5a50": "linux1796783509",
         "sha256:e8d0577e10ed5ac05add267c5379a792eacdcf04a8dcc8e00ff9092e499a7732": "linux1796755758",
         "sha256:0054027bae15783d2352382dda7b33cc01d131d89637dcd4419b006ddec14077": "linux1796813623",
     }
