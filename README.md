@@ -1,6 +1,6 @@
 # spm — Sunstorm Package Manager
 
-A package manager for Solaris 7 SPARC. Aggregates packages from the [Sunstorm](https://github.com/Sunstorm-Project/sunstorm) distribution and configured GitHub releases, and installs them via the native SVR4 `pkgadd`/`pkgrm` tools.
+SPM installs Solaris 7 SPARC packages from their owning repositories’ GitHub Releases. It verifies the signed Sunstorm catalog and package checksums and uses the native SVR4 tools to install and remove packages.
 
 Public repo: github.com/firefly128/spm — v1.0.0 released.
 
@@ -128,10 +128,9 @@ interval = 21600
 notify = yes
 
 [repo:sunstorm]
-type = github
+type = catalog
 name = Sunstorm Distribution
-owner = Sunstorm-Project
-repos = sunstorm
+url = https://raw.githubusercontent.com/Sunstorm-Project/spm/catalog/catalog.json
 enabled = yes
 ```
 
