@@ -1,4 +1,4 @@
-{"signature":"e3077100add741178ecb2084f570908ab80ea9f2495eb80c2d6619c597a4f85d5cc30a3f0c6a4498782dd2b66881b758044600b3643ebafdae902d3c95ab9a0e",
+{"signature":"41ccc219d549de1a7a099d2b946f05ae6d3918b8ea6cfc98b86f368bf5e3150a1e553219d5dba05a58231b5e49baca551fbff238a0b9428618c2dd5b946bee08",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -2882,6 +2882,33 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796857197"
+          }
+        ]
+      }
+    ],
+    "netsurf": [
+      {
+        "tag_name": "sunstorm-3.12dev",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTnsurf-3.12dev.sst-sunos5.7-sparc.pkg",
+            "size": 12973568,
+            "browser_download_url": "https://github.com/Sunstorm-Project/netsurf/releases/download/sunstorm-3.12dev/SSTnsurf-3.12dev.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:06b18025b75f2fda7574ebc9c73c9b64fe4c6b6068f80227193ac37ae04a2e57",
+            "package_code": "SSTnsurf",
+            "dependencies": [
+              "SSTcurl",
+              "SSTexpat",
+              "SSTjpeg",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTossl",
+              "SSTutf8p",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1796862758"
           }
         ]
       }
