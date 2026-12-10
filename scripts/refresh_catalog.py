@@ -97,18 +97,6 @@ def refresh(check_only, pending):
     old = {a["browser_download_url"]: a for releases in repositories.values()
            for release in releases for a in release["assets"]}
     changed = bootstrap
-    # Older catalog entries lack the SVR4 build stamp used for same-version upgrades.
-    legacy_stamps = {
-        "sha256:8e8963354ccfffc0482f2da3b2d2c084ef2508e5812fa59075c5ff459fe691e8": "linux1796796817",
-        "sha256:16a64c89a767f1e4e81cd306d646e59c3060780b8525d8fe02b97809bffc5a50": "linux1796783509",
-        "sha256:e8d0577e10ed5ac05add267c5379a792eacdcf04a8dcc8e00ff9092e499a7732": "linux1796755758",
-        "sha256:0054027bae15783d2352382dda7b33cc01d131d89637dcd4419b006ddec14077": "linux1796813623",
-    }
-    for asset in old.values():
-        stamp = legacy_stamps.get(asset["digest"])
-        if stamp and "pstamp" not in asset:
-            asset["pstamp"] = stamp
-            changed = True
     for repo in pages(f"orgs/{OWNER}/repos?type=public&per_page=100"):
         name = repo["name"]
         if repo["archived"] or name.lower() in {"sunstorm", "sparcmidi"}:
@@ -126,12 +114,14 @@ def refresh(check_only, pending):
                 if not re.fullmatch(r"[A-Za-z0-9_.+-]+\.pkg(?:\.gz|\.Z)?", filename):
                     continue
                 url, digest = asset["browser_download_url"], asset.get("digest")
-                if url in old:
-                    if digest and digest != old[url]["digest"]:
+                existing = old.get(url)
+                if existing is not None:
+                    if digest and digest != existing["digest"]:
                         raise ValueError(f"Published digest changed for {url}")
-                    continue
+                    if "pstamp" in existing:
+                        continue
                 # Upstream forks may also publish installers for other systems.
-                if not (filename.endswith((".sst-sunos5.7-sparc.pkg", ".sst-sunos5.7-sparc.pkg.gz", ".sst-sunos5.7-sparc.pkg.Z"))
+                if existing is None and not (filename.endswith((".sst-sunos5.7-sparc.pkg", ".sst-sunos5.7-sparc.pkg.gz", ".sst-sunos5.7-sparc.pkg.Z"))
                         or name.lower() in {"sparchw", "pizzafool", "sparccord", "mushclient"}
                         and any(a["package_code"] in filename or filename.startswith(a["name"].split("-")[0] + "-")
                                 for r in repositories.get(name, []) for a in r["assets"])):
@@ -146,10 +136,14 @@ def refresh(check_only, pending):
                 if filename.endswith((".gz", ".Z")):
                     data = subprocess.check_output(["gzip", "-dc"], input=data)
                 code, deps, stamp = sv_metadata(data)
+                if existing is not None:
+                    if code != existing["package_code"]:
+                        raise ValueError(f"Package code mismatch for {url}")
+                    existing["pstamp"] = stamp
+                    changed = True
+                    continue
                 item = dict(name=filename, size=asset["size"], browser_download_url=url,
-                            digest=digest, package_code=code, dependencies=deps)
-                if stamp:
-                    item["pstamp"] = stamp
+                            digest=digest, package_code=code, dependencies=deps, pstamp=stamp)
                 releases = repositories.setdefault(name, [])
                 entry = next((r for r in releases if r["tag_name"] == tag), None)
                 if entry is None:
