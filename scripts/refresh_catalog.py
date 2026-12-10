@@ -118,7 +118,7 @@ def refresh(check_only, pending):
                 if existing is not None:
                     if digest and digest != existing["digest"]:
                         raise ValueError(f"Published digest changed for {url}")
-                    if "pstamp" in existing:
+                    if existing.get("pstamp"):
                         continue
                 # Upstream forks may also publish installers for other systems.
                 if existing is None and not (filename.endswith((".sst-sunos5.7-sparc.pkg", ".sst-sunos5.7-sparc.pkg.gz", ".sst-sunos5.7-sparc.pkg.Z"))
@@ -136,14 +136,22 @@ def refresh(check_only, pending):
                 if filename.endswith((".gz", ".Z")):
                     data = subprocess.check_output(["gzip", "-dc"], input=data)
                 code, deps, stamp = sv_metadata(data)
+                if stamp and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,62}", stamp):
+                    raise ValueError(f"Unsupported SVR4 build stamp for {url}")
                 if existing is not None:
                     if code != existing["package_code"]:
                         raise ValueError(f"Package code mismatch for {url}")
-                    existing["pstamp"] = stamp
-                    changed = True
+                    if stamp:
+                        existing["pstamp"] = stamp
+                        changed = True
+                    elif "pstamp" in existing:
+                        del existing["pstamp"]
+                        changed = True
                     continue
                 item = dict(name=filename, size=asset["size"], browser_download_url=url,
-                            digest=digest, package_code=code, dependencies=deps, pstamp=stamp)
+                            digest=digest, package_code=code, dependencies=deps)
+                if stamp:
+                    item["pstamp"] = stamp
                 releases = repositories.setdefault(name, [])
                 entry = next((r for r in releases if r["tag_name"] == tag), None)
                 if entry is None:
