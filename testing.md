@@ -30,3 +30,11 @@ On Solaris 7, the host downloaded the published SPM 1.0.1 archive from GitHub an
 With both libraries initially absent, `spm install SSTlvor` downloaded and installed libogg 1.3.5 followed by libvorbis 1.3.7. Both commands exited successfully. A native program initialized and cleared an Ogg stream and a Vorbis info structure and reported `Xiph.Org libVorbis 1.3.7`.
 
 The harness launched the installed Motif client on the SPARCstation. A separate authenticated X11 display rendered its window. Selecting a package and clicking **Deps** displayed its dependency tree and a successful completion message. This exercised the GUI on the SPARC without taking over the physical console.
+
+## Catalog build stamps
+
+SPM 1.0.2 imported 142 package files from the signed catalog on an emulated Solaris 7 SPARCstation 4. The guest retrieved the catalog from a local HTTPS test server. The SHA-256 of the tested catalog was `a1fa98364833ac100fc5152c6c537682b0ec1bdd98e746dde67b80dd9e888d74`.
+
+A host-side test exercised the SPM catalog importer, native package database reader, and installed-status lookup. For each of the 142 files, a fixture with the published package code and build stamp matched exactly that file. Replacing the stamp with an unknown value produced no match. All 284 checks passed.
+
+On the Solaris guest, `spm upgrade omni` installed Omnispeak r2 from the verified package cache. Solaris `pkgchk SSTomni` succeeded and the installed build stamp matched the r2 catalog entry.
