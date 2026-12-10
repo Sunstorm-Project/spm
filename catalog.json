@@ -1,4 +1,4 @@
-{"signature":"4d973beaee9f8491b922ee1f3d974f949ef7c4b256966a0f2d3ebb7307be7dbf379dad46cebd009f15aaa1f26b05b4ef74b6a9e0042a25c5b266f004fa25a00b",
+{"signature":"db2de311a9c9dffbb8dc2c8ca49097d85afd3743951597d7536db5c12fb899d8cb55b3b275cb1531546f1913a847c4fb99718e2631f9eda1f244631955bf5108",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -1109,6 +1109,21 @@
             "package_code": "SSTlsolc",
             "dependencies": [],
             "pstamp": "linux1796783509"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-1.0.2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlsolc-1.0.2.sst-sunos5.7-sparc.pkg",
+            "size": 461312,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libsolcompat/releases/download/sunstorm-1.0.2/SSTlsolc-1.0.2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:36b196d9a7354766c9beabf151eef040977f48515b62e53f629122ad0f57d889",
+            "package_code": "SSTlsolc",
+            "dependencies": [],
+            "pstamp": "linux1796935451"
           }
         ]
       }
@@ -3081,6 +3096,28 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796862758"
+          }
+        ]
+      }
+    ],
+    "stunnel": [
+      {
+        "tag_name": "sunstorm-5.82",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTstun-5.82.sst-sunos5.7-sparc.pkg",
+            "size": 329216,
+            "browser_download_url": "https://github.com/Sunstorm-Project/stunnel/releases/download/sunstorm-5.82/SSTstun-5.82.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:9fd6ff48442b079b6fe7f3ba1758b58e9a75b3f2887d044b9560281183659d9a",
+            "package_code": "SSTstun",
+            "dependencies": [
+              "SSTca",
+              "SSTlsolc",
+              "SSTossl",
+              "SSTprngd"
+            ],
+            "pstamp": "linux1796935451"
           }
         ]
       }
