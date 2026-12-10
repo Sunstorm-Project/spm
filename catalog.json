@@ -1,4 +1,4 @@
-{"signature":"46d4a876de90b26c77a2ef505ed62d664f1e834d4ed013179949259555bb590d0910a7ddf6f2f186ace2e9658b8dd5c3d3097bfabcb9eb9714907bec55a07502",
+{"signature":"0cc64d0938f828328b90f06a2d2cc183110f527a45f2571c79640860301761b23261ff37f9d34e86092409c1a14e69bb03b791c554f2c3663f626e880d77410b",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -1043,7 +1043,8 @@
             "browser_download_url": "https://github.com/Sunstorm-Project/libsolcompat/releases/download/sunstorm-1.0.1/SSTlsolc-1.0.1.sst-sunos5.7-sparc.pkg",
             "digest": "sha256:8e8963354ccfffc0482f2da3b2d2c084ef2508e5812fa59075c5ff459fe691e8",
             "package_code": "SSTlsolc",
-            "dependencies": []
+            "dependencies": [],
+            "pstamp": "linux1796796817"
           }
         ]
       },
@@ -1057,7 +1058,8 @@
             "browser_download_url": "https://github.com/Sunstorm-Project/libsolcompat/releases/download/sunstorm-1.0.0/SSTlsolc-1.0.0.sst-sunos5.7-sparc.pkg",
             "digest": "sha256:16a64c89a767f1e4e81cd306d646e59c3060780b8525d8fe02b97809bffc5a50",
             "package_code": "SSTlsolc",
-            "dependencies": []
+            "dependencies": [],
+            "pstamp": "linux1796783509"
           }
         ]
       }
