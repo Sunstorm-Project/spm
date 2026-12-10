@@ -97,15 +97,16 @@ def refresh(check_only, pending):
     old = {a["browser_download_url"]: a for releases in repositories.values()
            for release in releases for a in release["assets"]}
     changed = bootstrap
-    # This release predates catalog build stamps. Its SVR4 pkginfo supplies
-    # the installed identity needed to distinguish the two 1.0.0 builds.
-    original_mush = old.get(f"https://github.com/{OWNER}/mushclient/releases/download/"
-                            "solaris-v1.0.0/SSTmush-1.0.0-sparc.pkg")
-    if original_mush and "pstamp" not in original_mush:
-        if original_mush["digest"] != "sha256:e8d0577e10ed5ac05add267c5379a792eacdcf04a8dcc8e00ff9092e499a7732":
-            raise ValueError("Unexpected MUSHclient 1.0.0 asset digest")
-        original_mush["pstamp"] = "linux1796755758"
-        changed = True
+    # Older catalog entries lack the SVR4 build stamp used for same-version upgrades.
+    legacy_stamps = {
+        "sha256:e8d0577e10ed5ac05add267c5379a792eacdcf04a8dcc8e00ff9092e499a7732": "linux1796755758",
+        "sha256:0054027bae15783d2352382dda7b33cc01d131d89637dcd4419b006ddec14077": "linux1796813623",
+    }
+    for asset in old.values():
+        stamp = legacy_stamps.get(asset["digest"])
+        if stamp and "pstamp" not in asset:
+            asset["pstamp"] = stamp
+            changed = True
     for repo in pages(f"orgs/{OWNER}/repos?type=public&per_page=100"):
         name = repo["name"]
         if repo["archived"] or name.lower() in {"sunstorm", "sparcmidi"}:
