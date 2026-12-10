@@ -1,4 +1,4 @@
-{"signature":"a7df389ad68e382f07855adb990adfc2bdba348ae67c8427375b7f6a60cbbdbc79f3108b0087b26f1fba0bd113a40f5678fa54b102005c6b4f6ac9ff678c4804",
+{"signature":"064475d4bbe77b131690b647252237f472a53502209f9ef8e069d3be9793db221eabdbb740d7e4e7bcc0c5bbf37eeb44ac8e5085b7aaba1f5fa1b862e2fc2306",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -1572,6 +1572,25 @@
               "SSTsdl2",
               "SSTsphw"
             ]
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-2026.11.03-r2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTomni-2026.11.03-r2.sst-sunos5.7-sparc.pkg",
+            "size": 976896,
+            "browser_download_url": "https://github.com/Sunstorm-Project/omnispeak/releases/download/sunstorm-2026.11.03-r2/SSTomni-2026.11.03-r2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:b44bf63904974a6fb9521dd7bb147fb3ea4877337eea07997aa2b4ce828f20c8",
+            "package_code": "SSTomni",
+            "dependencies": [
+              "SSTliconv",
+              "SSTsdl2",
+              "SSTsphw"
+            ],
+            "pstamp": "linux1796868870"
           }
         ]
       }
