@@ -70,6 +70,21 @@ KEY = ROOT / "catalog-key.inc"
 UNSIGNED_BASELINE = "46a7ca7e1ddb46c61336f06ba3d233db6f46220d65f226c9b56376af6d4e0096"
 
 
+def retire_midi_source(repositories):
+    """Remove the old owner only when sparchw carries every identical package."""
+    source = repositories.get("sparcmidi", [])
+    if not source:
+        return False
+    def identity(asset):
+        return {key: value for key, value in asset.items() if key != "browser_download_url"}
+    replacements = [identity(asset) for release in repositories.get("sparchw", [])
+                    for asset in release["assets"]]
+    if not all(identity(asset) in replacements for release in source for asset in release["assets"]):
+        return False
+    del repositories["sparcmidi"]
+    return True
+
+
 def refresh(check_only, pending):
     record = json.loads(subprocess.check_output(["gh", "api", CONTENT + "?ref=catalog"]))
     original = base64.b64decode(record["content"])
@@ -84,7 +99,7 @@ def refresh(check_only, pending):
     changed = bootstrap
     for repo in pages(f"orgs/{OWNER}/repos?type=public&per_page=100"):
         name = repo["name"]
-        if repo["archived"] or name.lower() == "sunstorm":
+        if repo["archived"] or name.lower() in {"sunstorm", "sparcmidi"}:
             continue
         endpoint = f"repos/{OWNER}/{name}/releases"
         for release in pages(endpoint + "?per_page=100"):
@@ -130,6 +145,7 @@ def refresh(check_only, pending):
                     releases.append(entry)
                 entry["assets"].append(item)
                 changed = True
+    changed = retire_midi_source(repositories) or changed
     if check_only:
         print("Catalog refresh has pending updates" if changed else "Catalog is current")
         return
