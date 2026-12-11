@@ -85,6 +85,32 @@ def retire_midi_source(repositories):
     return True
 
 
+def prune_withdrawn_builds(releases, published):
+    """Keep each package available even if a release listing is incomplete."""
+    assets = [asset for release in releases for asset in release["assets"]]
+    available = {a["package_code"] for a in assets if a["browser_download_url"] in published}
+    withdrawn = set()
+    for asset in assets:
+        url = asset["browser_download_url"]
+        if url in published or asset["package_code"] not in available:
+            continue
+        # Check the public GitHub link itself. A redirect to storage is a live link.
+        status = subprocess.check_output([
+            "curl", "-qsS", "--proto", "=https", "--head", "--max-time", "30",
+            "--output", os.devnull, "--write-out", "%{http_code}", url
+        ])
+        if status in (b"404", b"410"):
+            withdrawn.add(url)
+        elif not status.startswith((b"2", b"3")):
+            raise ValueError(f"Could not confirm withdrawal of {url}: HTTP {status.decode()}")
+    if not withdrawn:
+        return False
+    for release in releases:
+        release["assets"] = [a for a in release["assets"] if a["browser_download_url"] not in withdrawn]
+    releases[:] = [release for release in releases if release["assets"]]
+    return True
+
+
 def refresh(check_only, pending):
     record = json.loads(subprocess.check_output(["gh", "api", CONTENT + "?ref=catalog"]))
     original = base64.b64decode(record["content"])
@@ -102,6 +128,7 @@ def refresh(check_only, pending):
         if repo["archived"] or name.lower() in {"sunstorm", "sparcmidi"}:
             continue
         endpoint = f"repos/{OWNER}/{name}/releases"
+        published = set()
         for release in pages(endpoint + "?per_page=100"):
             if release["draft"]:
                 continue
@@ -114,6 +141,7 @@ def refresh(check_only, pending):
                 if not re.fullmatch(r"[A-Za-z0-9_.+-]+\.pkg(?:\.gz|\.Z)?", filename):
                     continue
                 url, digest = asset["browser_download_url"], asset.get("digest")
+                published.add(url)
                 existing = old.get(url)
                 if existing is not None:
                     if digest and digest != existing["digest"]:
@@ -159,6 +187,7 @@ def refresh(check_only, pending):
                     releases.append(entry)
                 entry["assets"].append(item)
                 changed = True
+        changed = prune_withdrawn_builds(repositories.get(name, []), published) or changed
     changed = retire_midi_source(repositories) or changed
     if check_only:
         print("Catalog refresh has pending updates" if changed else "Catalog is current")
