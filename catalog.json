@@ -1,4 +1,4 @@
-{"signature":"ec85eef2b98a6de2990ce3104ba39b3f21015d83de7a6534ffc6cc04879d5eb40d94ad51701785c440b41311e4d5b4dbecf638a6ccf329498d6b7601e2223005",
+{"signature":"a52b8a6460d5bcc5befb02baae53ae3b9b4d0ecb615b37c5e3c209d1712a89f60a2b2855ae3bf851be8cbbb13e4dc9e92152781e532a925eb5519d7a3220e806",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -1942,6 +1942,23 @@
               "SSTlsolc"
             ],
             "pstamp": "linux1796787896"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-0.9.29-1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTprngd-0.9.29-1.sst-sunos5.7-sparc.pkg",
+            "size": 88576,
+            "browser_download_url": "https://github.com/Sunstorm-Project/prngd/releases/download/sunstorm-0.9.29-1/SSTprngd-0.9.29-1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:54a39930ffa95b46004c7e38de1b4fd9d728ce5dcc0f9cbfcb3ad704b70531d3",
+            "package_code": "SSTprngd",
+            "dependencies": [
+              "SSTlsolc"
+            ],
+            "pstamp": "linux1797029028"
           }
         ]
       }
