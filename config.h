@@ -34,17 +34,17 @@
 
 /* Repository definition */
 typedef struct {
-    char name[64];            /* Short ID: "sunstorm", "firefly128" */
+    char name[64];            /* Configured repository ID */
     char display_name[128];   /* Human-readable repository name */
-    int  type;                /* REPO_TYPE_TGCWARE or REPO_TYPE_GITHUB */
+    int  type;                /* REPO_TYPE_CATALOG, REPO_TYPE_TGCWARE or REPO_TYPE_GITHUB */
     int  enabled;             /* 1 = enabled, 0 = disabled */
 
-    /* TGCware specific */
-    char url[512];            /* Base URL for package index */
+    /* Catalog and TGCware settings */
+    char url[512];            /* Catalog URL or TGCware base URL */
     char source_url[256];     /* GitHub URL for TGCware source */
 
     /* GitHub specific */
-    char owner[64];           /* GitHub username: "firefly128" */
+    char owner[64];           /* GitHub user or organization */
     char repos[MAX_GH_REPOS][64]; /* List of repo names */
     int  repo_count;
 } repo_def_t;
@@ -76,7 +76,7 @@ int config_load(spm_config_t *cfg);
 int config_save(const spm_config_t *cfg);
 
 /*
- * Initialize default config (TGCware + firefly128 repos).
+ * Initialize the default signed Sunstorm catalog and agent settings.
  */
 void config_defaults(spm_config_t *cfg);
 

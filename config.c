@@ -1,25 +1,4 @@
-/*
- * config.c - Configuration management for spm
- *
- * INI-style config parser for repos.conf:
- *
- *   [ssl]
- *   ca_bundle = /opt/sst/etc/ssl/cert.pem
- *
- *   [repo:firefly128]
- *   type = github
- *   name = firefly128 SPARC Apps
- *   owner = firefly128
- *   repos = pizzafool,sparccord,wesnoth-sparc
- *   enabled = yes
- *
- *   [repo:sunstorm]
- *   type = github
- *   name = Sunstorm Distribution
- *   owner = firefly128
- *   repos = sunstorm
- *   enabled = yes
- */
+/* Configuration management for spm. See repos.conf.example for the default catalog. */
 
 #include "config.h"
 #include <stdio.h>

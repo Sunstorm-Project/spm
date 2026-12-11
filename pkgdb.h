@@ -33,7 +33,7 @@ typedef struct {
     char md5[80];           /* Legacy field name: MD5 or sha256:<64 hex> */
     char deps[512];         /* Comma-sep dep codes (TGCware) */
     char size_str[16];      /* "720K" */
-    char repo_name[64];     /* "tgcware" or "firefly128" */
+    char repo_name[64];     /* Configured repository ID */
     int  source_type;       /* SRC_TGCWARE or SRC_GITHUB */
     char source_url[256];   /* Link to source on GitHub */
     char source_repo[128];  /* GitHub source repo (for TGCware correlation) */
@@ -87,15 +87,10 @@ void pkgdb_add_tgcware(pkgdb_t *db, const tgc_index_t *idx,
                         const char *base_url, const char *source_base,
                         const char *repo_name);
 
-/*
- * Add available packages from GitHub releases JSON.
- * json_body: raw JSON string from GitHub API.
- * repo_name: "firefly128" (the spm repo name).
- * gh_repo: "pizzafool" (the GitHub repository name).
- * owner: "firefly128" (the GitHub username).
- */
+/* Import packages from the signed Sunstorm catalog. */
 int pkgdb_add_catalog(pkgdb_t *db, const char *body, const char *repo_name);
 
+/* Import GitHub release JSON for one owner and repository. */
 int pkgdb_add_github(pkgdb_t *db, const char *json_body,
                        const char *repo_name, const char *gh_repo,
                        const char *owner);
