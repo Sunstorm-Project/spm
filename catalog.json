@@ -1,4 +1,4 @@
-{"signature":"a52b8a6460d5bcc5befb02baae53ae3b9b4d0ecb615b37c5e3c209d1712a89f60a2b2855ae3bf851be8cbbb13e4dc9e92152781e532a925eb5519d7a3220e806",
+{"signature":"49f3d67f1b020ed3697fa660d8a320141a647058acb53411a4ed50f8a07527305e4b6a238a016190268c2a8bb4bf41cbad512d793cc5a54bbc98621c9d0ae10b",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -3060,6 +3060,35 @@
               "SSTlsolc"
             ],
             "pstamp": "linux1796858059"
+          }
+        ]
+      },
+      {
+        "tag_name": "v1.0.3",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "SSTspm-1.0.3.sst-sunos5.7-sparc.pkg.Z",
+            "size": 142185,
+            "browser_download_url": "https://github.com/Sunstorm-Project/spm/releases/download/v1.0.3/SSTspm-1.0.3.sst-sunos5.7-sparc.pkg.Z",
+            "digest": "sha256:0dc8bdb9cc12e91be299e9498073ebb0f7904d6d7b4927ba1c8ade81a35829da",
+            "package_code": "SSTspm",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTossl"
+            ],
+            "pstamp": "linux1797037014"
+          },
+          {
+            "name": "SSTspmbs-1.0.3.sst-sunos5.7-sparc.pkg.Z",
+            "size": 43682,
+            "browser_download_url": "https://github.com/Sunstorm-Project/spm/releases/download/v1.0.3/SSTspmbs-1.0.3.sst-sunos5.7-sparc.pkg.Z",
+            "digest": "sha256:61e90152af4ed41aa39058b2c49e8c4557f489a47dda83352e7fc282a1404b93",
+            "package_code": "SSTspmbs",
+            "dependencies": [
+              "SSTlsolc"
+            ],
+            "pstamp": "linux1797037014"
           }
         ]
       }
