@@ -7,5 +7,5 @@ if [ -f "$conf" ]; then
 fi
 if { [ -z "${PKG_INSTALL_ROOT}" ] || [ "$PKG_INSTALL_ROOT" = / ]; } &&
    [ -x /etc/init.d/spm-agent ] && [ -f /opt/sst/var/agent.pid ]; then
-    /usr/xpg4/bin/sh /etc/init.d/spm-agent stop
+    /etc/init.d/spm-agent stop
 fi

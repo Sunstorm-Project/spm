@@ -8,7 +8,7 @@
 #ifndef SPM_CONFIG_H
 #define SPM_CONFIG_H
 
-#define SPM_VERSION   "1.0.2"
+#define SPM_VERSION   "1.0.3"
 #define SPM_BASE      "/opt/sst"
 #define SPM_CLI       SPM_BASE "/bin/spm"
 #define SPM_ETC       SPM_BASE "/etc"

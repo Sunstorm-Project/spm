@@ -326,7 +326,22 @@ static int cmd_list(int installed_only)
 static int cmd_info(const char *name)
 {
     int idx = pkgdb_find_avail(g_db, name);
-    int iidx = pkgdb_find_installed(g_db, name);
+    int iidx = -1, i;
+
+    if (idx < 0)
+        idx = pkgdb_find_by_code(g_db, name);
+    if (idx >= 0 && g_db->available[idx].pkg_code[0]) {
+        /* Native NAME can include a description or match another provider. */
+        for (i = 0; i < g_db->inst_count; i++) {
+            if (strcmp(g_db->installed[i].pkg_code,
+                       g_db->available[idx].pkg_code) == 0) {
+                iidx = i;
+                break;
+            }
+        }
+    } else {
+        iidx = pkgdb_find_installed(g_db, name);
+    }
 
     if (idx < 0 && iidx < 0) {
         fprintf(stderr, "Package '%s' not found.\n", name);
@@ -336,7 +351,9 @@ static int cmd_info(const char *name)
     if (idx >= 0) {
         const avail_pkg_t *p = &g_db->available[idx];
         printf("Package:      %s\n", p->name);
-        printf("Version:      %s-%d\n", p->version, p->release);
+        printf("Version:      %s", p->version);
+        if (p->release > 0) printf("-%d", p->release);
+        putchar('\n');
         printf("Architecture: %s\n", p->arch);
         printf("Package Code: %s\n", p->pkg_code);
         printf("Description:  %s\n", p->description);
@@ -351,7 +368,9 @@ static int cmd_info(const char *name)
             printf("Dependencies: none\n");
         if (p->source_url[0])
             printf("Source:       %s\n", p->source_url);
-        if (p->md5[0])
+        if (strncmp(p->md5, "sha256:", 7) == 0)
+            printf("SHA-256:      %s\n", p->md5 + 7);
+        else if (p->md5[0])
             printf("MD5:          %s\n", p->md5);
     }
 
@@ -376,8 +395,9 @@ static int cmd_info(const char *name)
             for (vi = 0; vi < nver; vi++) {
                 const avail_pkg_t *vp = &g_db->available[ver_list[vi]];
                 int ver_inst = pkgdb_avail_is_installed(g_db, ver_list[vi]);
-                printf("  %s-%d  [%s]%s%s\n",
-                    vp->version, vp->release,
+                printf("  %s", vp->version);
+                if (vp->release > 0) printf("-%d", vp->release);
+                printf("  [%s]%s%s\n",
                     vp->pkg_code,
                     ver_inst ? " (installed)" : "",
                     ver_list[vi] == idx ? " *latest" : "");

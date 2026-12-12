@@ -38,3 +38,20 @@ SPM 1.0.2 imported 142 package files from the signed catalog on an emulated Sola
 A host-side test exercised the SPM catalog importer, native package database reader, and installed-status lookup. For each of the 142 files, a fixture with the published package code and build stamp matched exactly that file. Replacing the stamp with an unknown value produced no match. All 284 checks passed.
 
 On the Solaris guest, `spm upgrade omni` installed Omnispeak r2 from the verified package cache. Solaris `pkgchk SSTomni` succeeded and the installed build stamp matched the r2 catalog entry.
+
+## Package lookup and core Solaris 7 upgrades
+
+On an emulated Solaris 7 SPARCstation 4, SPM 1.0.2 imported the signed
+catalog over local HTTPS and directly from GitHub. Guest DNS timed out,
+so the direct check used a host entry. The catalog contained one stunnel
+download, version 5.82-1. With PRNGD 0.9.29-1 installed, the 145-file
+catalog selected the correct package but the summary reported it missing.
+The upgrade also failed when the preinstall script requested an absent
+XPG4 shell.
+
+GCC 15.3 built both SPM 1.0.3 packages. The bootstrap package installed on
+the core guest with libsolcompat. The full package upgraded from 1.0.2,
+preserved repos.conf byte for byte and left one running agent and one
+link each for startup and shutdown. Both clients recognized installed
+PRNGD by its SVR4 code or catalog name. The full CLI reported the SHA-256
+digest and the working stunnel URL. All 44 host tests passed.

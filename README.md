@@ -15,9 +15,9 @@ directory on your Solaris system. The table lists the packages in install order.
 | libsolcompat | [SSTlsolc-1.0.1.sst-sunos5.7-sparc.pkg](https://github.com/Sunstorm-Project/libsolcompat/releases/download/sunstorm-1.0.1/SSTlsolc-1.0.1.sst-sunos5.7-sparc.pkg) |
 | zlib | [SSTzlib-1.3.2.sst-sunos5.7-sparc.pkg](https://github.com/Sunstorm-Project/zlib/releases/download/sunstorm-1.3.2/SSTzlib-1.3.2.sst-sunos5.7-sparc.pkg) |
 | CA certificates | [SSTca-2026.11.05.sst-sunos5.7-sparc.pkg](https://github.com/Sunstorm-Project/curl/releases/download/sunstorm-ca-2026.11.05/SSTca-2026.11.05.sst-sunos5.7-sparc.pkg) |
-| prngd | [SSTprngd-0.9.29.sst-sunos5.7-sparc.pkg](https://github.com/Sunstorm-Project/prngd/releases/download/sunstorm-0.9.29/SSTprngd-0.9.29.sst-sunos5.7-sparc.pkg) |
+| prngd | [SSTprngd-0.9.29-1.sst-sunos5.7-sparc.pkg](https://github.com/Sunstorm-Project/prngd/releases/download/sunstorm-0.9.29-1/SSTprngd-0.9.29-1.sst-sunos5.7-sparc.pkg) |
 | OpenSSL | [SSTossl-3.5.9.sst-sunos5.7-sparc.pkg](https://github.com/Sunstorm-Project/openssl/releases/download/sunstorm-3.5.9/SSTossl-3.5.9.sst-sunos5.7-sparc.pkg) |
-| SPM | [SSTspm-1.0.2.sst-sunos5.7-sparc.pkg.Z](https://github.com/Sunstorm-Project/spm/releases/download/v1.0.2/SSTspm-1.0.2.sst-sunos5.7-sparc.pkg.Z) |
+| SPM | [SSTspm-1.0.3.sst-sunos5.7-sparc.pkg.Z](https://github.com/Sunstorm-Project/spm/releases/download/v1.0.3/SSTspm-1.0.3.sst-sunos5.7-sparc.pkg.Z) |
 
 From that directory, run these commands as root:
 
@@ -25,10 +25,11 @@ From that directory, run these commands as root:
 pkgadd -d "./SSTlsolc-1.0.1.sst-sunos5.7-sparc.pkg" SSTlsolc
 pkgadd -d "./SSTzlib-1.3.2.sst-sunos5.7-sparc.pkg" SSTzlib
 pkgadd -d "./SSTca-2026.11.05.sst-sunos5.7-sparc.pkg" SSTca
-pkgadd -d "./SSTprngd-0.9.29.sst-sunos5.7-sparc.pkg" SSTprngd
+pkgadd -d "./SSTprngd-0.9.29-1.sst-sunos5.7-sparc.pkg" SSTprngd
 pkgadd -d "./SSTossl-3.5.9.sst-sunos5.7-sparc.pkg" SSTossl
-uncompress SSTspm-1.0.2.sst-sunos5.7-sparc.pkg.Z
-pkgadd -d "./SSTspm-1.0.2.sst-sunos5.7-sparc.pkg" SSTspm
+/etc/init.d/sst_prngd start
+uncompress SSTspm-1.0.3.sst-sunos5.7-sparc.pkg.Z
+pkgadd -d "./SSTspm-1.0.3.sst-sunos5.7-sparc.pkg" SSTspm
 ```
 
 Set up your shell and refresh the catalog:
@@ -46,11 +47,11 @@ upgrade, and remove packages as root.
 ### Bootstrap CLI
 
 For a minimal CLI installation, install `SSTlsolc` from the table, then install
-[SSTspmbs-1.0.2.sst-sunos5.7-sparc.pkg.Z](https://github.com/Sunstorm-Project/spm/releases/download/v1.0.2/SSTspmbs-1.0.2.sst-sunos5.7-sparc.pkg.Z).
+[SSTspmbs-1.0.3.sst-sunos5.7-sparc.pkg.Z](https://github.com/Sunstorm-Project/spm/releases/download/v1.0.3/SSTspmbs-1.0.3.sst-sunos5.7-sparc.pkg.Z).
 
 ```sh
-uncompress SSTspmbs-1.0.2.sst-sunos5.7-sparc.pkg.Z
-pkgadd -d "./SSTspmbs-1.0.2.sst-sunos5.7-sparc.pkg" SSTspmbs
+uncompress SSTspmbs-1.0.3.sst-sunos5.7-sparc.pkg.Z
+pkgadd -d "./SSTspmbs-1.0.3.sst-sunos5.7-sparc.pkg" SSTspmbs
 /opt/sst/bin/spm-bootstrap --version
 ```
 

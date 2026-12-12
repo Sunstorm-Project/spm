@@ -1,5 +1,5 @@
 PKG_CODE="SSTspm"
-VERSION="1.0.2"
+VERSION="1.0.3"
 # spm source lives at libs/spm (git submodule of this repo) and is
 # bind-mounted into the cross-compile container at /opt/spm-src by
 # scripts/cross-compile-package.sh.  The submodule pin in the outer
