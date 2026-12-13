@@ -1,4 +1,4 @@
-{"signature":"76a7cd75959a67174aecf4fe2b9df4790b9c374849081c4c3890730156f896ed857c8412e592f09fecb241391a4dafc658edd907f882a4cfe3e503df4fa0d805",
+{"signature":"8d8d103f1f7da2c4b50db843cfd5bc92afafaab13ac23824920464fba642178fd47b6d5c0f85fed23ffd5e4fc693a55a6ba602591796d8065b00a6e08b482e09",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -2103,6 +2103,33 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796802826"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-3.14.11",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpy3-3.14.11.sst-sunos5.7-sparc.pkg.gz",
+            "size": 60904928,
+            "browser_download_url": "https://github.com/Sunstorm-Project/python3/releases/download/sunstorm-3.14.11/SSTpy3-3.14.11.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:dfd623b00278a72393c317def819c294e83d8479f45b343e64dae30d45311e8e",
+            "package_code": "SSTpy3",
+            "dependencies": [
+              "SSTbz2",
+              "SSTexpat",
+              "SSTgdbm",
+              "SSTlibfi",
+              "SSTlsolc",
+              "SSTncurs",
+              "SSTossl",
+              "SSTrdln",
+              "SSTsqlit",
+              "SSTxz",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797192135"
           }
         ]
       }
