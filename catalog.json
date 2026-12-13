@@ -1,4 +1,4 @@
-{"signature":"8d8d103f1f7da2c4b50db843cfd5bc92afafaab13ac23824920464fba642178fd47b6d5c0f85fed23ffd5e4fc693a55a6ba602591796d8065b00a6e08b482e09",
+{"signature":"de7e1065dbc01436498904607a706ceffd4e3bf8bf45c00c7152060299abbc219d26e5c2443ddf44fccb76097ab62246334610e7d771f741f8fc654bfcd9a50c",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -2771,6 +2771,42 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796803491"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-3.4.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTwxwd-3.4.0.sst-sunos5.7-sparc.pkg.gz",
+            "size": 17445986,
+            "browser_download_url": "https://github.com/Sunstorm-Project/wxwidgets/releases/download/sunstorm-3.4.0/SSTwxwd-3.4.0.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:b86140556c74bf784b138521e8fbf1b43c830218dae9b0a4efc906bb5447de2e",
+            "package_code": "SSTwxwd",
+            "dependencies": [
+              "SSTcairo",
+              "SSTcurl",
+              "SSTexpat",
+              "SSTfbd",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTglib",
+              "SSTgtxt",
+              "SSThbz",
+              "SSTjpeg",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTlstdc",
+              "SSTpango",
+              "SSTpixm",
+              "SSTxft",
+              "SSTxrnd",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797193257"
           }
         ]
       }
