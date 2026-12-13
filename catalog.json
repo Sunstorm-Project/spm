@@ -1,4 +1,4 @@
-{"signature":"de7e1065dbc01436498904607a706ceffd4e3bf8bf45c00c7152060299abbc219d26e5c2443ddf44fccb76097ab62246334610e7d771f741f8fc654bfcd9a50c",
+{"signature":"ef5bc8cb20a6ffb763c20a63a5f1ec5a0c6f3a9197a078c24ca3b4fac0db5619adc6018f70dbe5bd6e3d5e55d017db668ec6dd679b707bd11650becc76d31900",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -1200,6 +1200,21 @@
             "package_code": "SSTlsolc",
             "dependencies": [],
             "pstamp": "linux1797192822"
+          }
+        ]
+      },
+      {
+        "tag_name": "solrandom-1.0.0",
+        "prerelease": false,
+        "assets": [
+          {
+            "name": "SSTrand-1.0.0.sst-sunos5.7-sparc.pkg",
+            "size": 54272,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libsolcompat/releases/download/solrandom-1.0.0/SSTrand-1.0.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:5f5fd281c8e7a00c81a709704bba08f511da53f52e0db223399d35b344598f40",
+            "package_code": "SSTrand",
+            "dependencies": [],
+            "pstamp": "linux1797201711"
           }
         ]
       }
