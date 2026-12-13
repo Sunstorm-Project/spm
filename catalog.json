@@ -1,4 +1,4 @@
-{"signature":"49f3d67f1b020ed3697fa660d8a320141a647058acb53411a4ed50f8a07527305e4b6a238a016190268c2a8bb4bf41cbad512d793cc5a54bbc98621c9d0ae10b",
+{"signature":"ad661ffb84da62df9eb205d6de97e7cbc6b0e0876afc983b64a60a688aa6364a7659f712e7d7ad64f511d1ccb46aae05035fffd0e84bffa18d24a3ddb18bf60b",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -407,6 +407,23 @@
               "SSTlsolc"
             ],
             "pstamp": "linux1796785576"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-2.9.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTexpat-2.9.0.sst-sunos5.7-sparc.pkg",
+            "size": 543744,
+            "browser_download_url": "https://github.com/Sunstorm-Project/expat/releases/download/sunstorm-2.9.0/SSTexpat-2.9.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:456e93cca1fe1d399f7baea63730e48dd60e9d9f72cd24b2e02d22fd338ddd73",
+            "package_code": "SSTexpat",
+            "dependencies": [
+              "SSTlsolc"
+            ],
+            "pstamp": "linux1797188436"
           }
         ]
       }
