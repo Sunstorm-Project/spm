@@ -1,4 +1,4 @@
-{"signature":"ad661ffb84da62df9eb205d6de97e7cbc6b0e0876afc983b64a60a688aa6364a7659f712e7d7ad64f511d1ccb46aae05035fffd0e84bffa18d24a3ddb18bf60b",
+{"signature":"300f11301dd83eb40ef32f104e0d5be5db761a4346ba996e98ffced516d9e86383cb0df3fb46312b989e1bea90ed949515e33e1194f3c5a5a6ceb17a27afa40d",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -371,6 +371,25 @@
             "pstamp": "linux1796783000"
           }
         ]
+      },
+      {
+        "tag_name": "sunstorm-8.24.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTcurl-8.24.0.sst-sunos5.7-sparc.pkg",
+            "size": 4969984,
+            "browser_download_url": "https://github.com/Sunstorm-Project/curl/releases/download/sunstorm-8.24.0/SSTcurl-8.24.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:e53ff703a67a901901b4122eefbc872360bf4b2ceae1314294ebb5ccc4237cb8",
+            "package_code": "SSTcurl",
+            "dependencies": [
+              "SSTlsolc",
+              "SSTossl",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797188814"
+          }
+        ]
       }
     ],
     "diffutils": [
@@ -709,6 +728,31 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796795527"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-2.53.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgit-2.53.1.sst-sunos5.7-sparc.pkg",
+            "size": 114073088,
+            "browser_download_url": "https://github.com/Sunstorm-Project/git/releases/download/sunstorm-2.53.1/SSTgit-2.53.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:4f642c2bc645caf9c05d8b1b1188001f64e876e5fcab022b3e442a7e1e628fac",
+            "package_code": "SSTgit",
+            "dependencies": [
+              "SSTbash",
+              "SSTcurl",
+              "SSTexpat",
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTossl",
+              "SSTpcre2",
+              "SSTperl",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797189001"
           }
         ]
       }
@@ -1764,6 +1808,26 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796782990"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-3.5.10",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTossl-3.5.10.sst-sunos5.7-sparc.pkg",
+            "size": 17316352,
+            "browser_download_url": "https://github.com/Sunstorm-Project/openssl/releases/download/sunstorm-3.5.10/SSTossl-3.5.10.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:cdc3c042653b53f977b2af1efe261ffe85fca93d8588bb02ecab45338e41ce14",
+            "package_code": "SSTossl",
+            "dependencies": [
+              "SSTca",
+              "SSTlsolc",
+              "SSTprngd",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797188646"
           }
         ]
       }
