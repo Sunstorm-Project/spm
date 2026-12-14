@@ -1,4 +1,4 @@
-{"signature":"8a47dcefc7fcbcbef6257c82677e55722642d9c75f4cc84941a970b5ed83ae45bd5680e041fd4bbde1f23a07b397161fe943ed894c30bc6021dfa4e27020b50a",
+{"signature":"9f7e250452158947058b882ff9561c3c14d8a9541be4504d44c1b23f86daf1fb27f608fe1eb835555aa89c33806fa482170f06b71ac3d268328e3c26a083890d",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -659,6 +659,31 @@
               "SSTlsolc"
             ],
             "pstamp": "linux1796779884"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-15.3.0-2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTgcc-15.3.0-2.sst-sunos5.7-sparc.pkg",
+            "size": 83223552,
+            "browser_download_url": "https://github.com/Sunstorm-Project/gcc/releases/download/sunstorm-15.3.0-2/SSTgcc-15.3.0-2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:a7ef97feb30f6161d17f8d77ff286dddacb2501fb82ff1030f684848cc9b170d",
+            "package_code": "SSTgcc",
+            "dependencies": [
+              "SSTbinut",
+              "SSTgmp",
+              "SSTlgcc",
+              "SSTlsolc",
+              "SSTlstdc",
+              "SSTmpc",
+              "SSTmpfr",
+              "SUNWcsr",
+              "SUNWcsu"
+            ],
+            "pstamp": "linux1797215973"
           }
         ]
       }
