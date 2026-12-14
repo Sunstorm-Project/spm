@@ -1,4 +1,4 @@
-{"signature":"051e7bcd745b1bcff2f614f36190b5f84ddb3e8499dc82d43dc25dab73af51e5699706f25534809f2d7632e56f2eac1029db3a5954d0efb43f7ccc4910aa0203",
+{"signature":"606d9c07ed32b309a75025045e658fabadd79693301136aa5ecc63f2dc6d278dc5f53e384e312d62ebbd342be7648f170fe97877b837b2be0517b1ba26a8f50d",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -1449,6 +1449,25 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796794609"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-2.15.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTxml2-2.15.4.sst-sunos5.7-sparc.pkg.gz",
+            "size": 1289055,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libxml2/releases/download/sunstorm-2.15.4/SSTxml2-2.15.4.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:be0e784d508324f346d0718bb8bf11aaf784cc8c73257938c205184993416ab4",
+            "package_code": "SSTxml2",
+            "dependencies": [
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797211702"
           }
         ]
       }
