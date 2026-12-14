@@ -1162,7 +1162,34 @@ static int save_history(const avail_pkg_t *current, const avail_pkg_t *previous)
     return 0;
 }
 
-static int load_history(const installed_pkg_t *current, avail_pkg_t *previous, char *journal, size_t size)
+/* A fresh scan normalizes a missing SVR4 REV to -1, but the journal
+ * stores the release filename version. Only accept that alternate spelling
+ * when the installed PSTAMP identifies the exact release in the index. */
+static int history_version_matches(const pkgdb_t *db, const installed_pkg_t *current,
+                                   const char *recorded)
+{
+    size_t length;
+    int i, found = 0;
+    if (strncmp(current->pkg_code, "SST", 3) != 0)
+        return version_matches(recorded, current->version);
+    if (!spm_safe_component(recorded)) return 0;
+    if (strcmp(recorded, current->version) == 0) return 1;
+    length = strlen(recorded);
+    if (!current->pstamp[0] || strncmp(current->version, recorded, length) ||
+        strcmp(current->version + length, "-1") != 0) return 0;
+    for (i = 0; i < db->avail_count; i++) {
+        const avail_pkg_t *candidate = &db->available[i];
+        if (candidate->source_type != SRC_GITHUB ||
+            strcmp(candidate->pkg_code, current->pkg_code) ||
+            strcmp(candidate->pstamp, current->pstamp)) continue;
+        if (strcmp(candidate->version, recorded)) return 0;
+        found = 1;
+    }
+    return found;
+}
+
+static int load_history(const pkgdb_t *db, const installed_pkg_t *current,
+                        avail_pkg_t *previous, char *journal, size_t size)
 {
     char line[2048], *fields[8], *cursor;
     FILE *file;
@@ -1181,7 +1208,7 @@ static int load_history(const installed_pkg_t *current, avail_pkg_t *previous, c
         if (i < 7) { if (!cursor) return -1; *cursor++ = '\0'; }
         else if (cursor) return -1;
     }
-    if (!version_matches(fields[0], current->version) ||
+    if (!history_version_matches(db, current, fields[0]) || strcmp(fields[0], fields[2]) == 0 ||
         version_matches(fields[2], current->version) || strcmp(fields[7], current->pkg_code) != 0 ||
         !spm_safe_component(fields[1]) || !spm_safe_component(fields[2]) ||
         !spm_safe_component(fields[3]) || !spm_safe_component(fields[6]) ||
@@ -1381,7 +1408,7 @@ int pkgdb_rollback(pkgdb_t *db, int inst_idx)
     int rc;
     if (inst_idx < 0 || inst_idx >= db->inst_count) return -1;
     current = &db->installed[inst_idx];
-    if (load_history(current, &previous, journal, sizeof(journal)) != 0) {
+    if (load_history(db, current, &previous, journal, sizeof(journal)) != 0) {
         fprintf(stderr, "spm: no verified previous-version history; rollback refused\n");
         return -1;
     }

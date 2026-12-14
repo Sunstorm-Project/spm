@@ -120,11 +120,26 @@ int main(int argc, char **argv) {
     if (fail_add) return rc != 0 && records == 0 && access(journal, F_OK) != 0 ? 0 : 6;
     if (rc || access(journal, F_OK) != 0 || records != 1) return 7;
     before = adds;
+    /* A fresh CLI invocation re-reads VERSION=2.0 as 2.0-1. */
+    if (strncmp(argv[2], "reload-", 7) == 0) {
+        strcpy(installed[0].version, "2.0-1");
+        strcpy(installed[0].pstamp, "linux1797211702");
+        strcpy(available[1].pstamp, "linux1797211702");
+        if (strcmp(argv[2], "reload-wrong-stamp") == 0) strcpy(installed[0].pstamp, "other");
+        if (strcmp(argv[2], "reload-missing-stamp") == 0) installed[0].pstamp[0] = 0;
+        if (strcmp(argv[2], "reload-revision-two") == 0) strcpy(installed[0].version, "2.0-2");
+        if (strcmp(argv[2], "reload-stale-index") == 0) strcpy(available[1].version, "2.0-1");
+        if (strcmp(argv[2], "reload-wrong-code") == 0) strcpy(available[1].pkg_code, "SSTother");
+        if (strcmp(argv[2], "reload-conflict") == 0) strcpy(available[0].pstamp, installed[0].pstamp);
+        if (strcmp(argv[2], "reload-corrupt") == 0) put(oldpath, "abd");
+    }
     if (strcmp(argv[2], "corrupt-rollback") == 0) put(oldpath, "abd");
     if (strcmp(argv[2], "stale-history") == 0) strcpy(installed[0].version, "3.0");
     if (strcmp(argv[2], "rollback-failure") == 0) fail_add = 1;
     if (strcmp(argv[2], "malformed-history") == 0) put(journal, "bad|record\n");
     rc = pkgdb_rollback(&db, 0);
+    if (strncmp(argv[2], "reload-", 7) == 0 && strcmp(argv[2], "reload-default") != 0)
+        return rc != 0 && adds == before && removes == 0 && records == 1 && access(journal, F_OK) == 0 ? 0 : 11;
     if (strcmp(argv[2], "corrupt-rollback") == 0 || strcmp(argv[2], "stale-history") == 0 || strcmp(argv[2], "malformed-history") == 0)
         return rc != 0 && adds == before && removes == 0 && records == 1 ? 0 : 8;
     if (fail_add) return rc != 0 && removes == 0 && records == 1 && access(journal, F_OK) == 0 ? 0 : 9;
@@ -142,7 +157,9 @@ int main(int argc, char **argv) {
     def test_operations(self):
         for scenario in ['upgrade-rollback', 'revision-upgrade-rollback', 'remove-failure', 'unsafe-remove', 'legacy-rollback',
                          'unpack-failure', 'gzip-fallback', 'compress-success', 'install-failure',
-                         'corrupt-rollback', 'stale-history', 'rollback-failure', 'malformed-history']:
+                         'reload-default', 'reload-wrong-stamp', 'reload-missing-stamp',
+                         'reload-revision-two', 'reload-stale-index', 'reload-wrong-code',
+                         'reload-conflict', 'reload-corrupt', 'corrupt-rollback', 'stale-history', 'rollback-failure', 'malformed-history']:
             with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as tmp:
                 result = subprocess.run([str(self.binary), tmp, scenario], capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stdout+result.stderr)

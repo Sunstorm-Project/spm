@@ -19,6 +19,13 @@ fields are not accepted as a matching release. Native installed and local spool
 imports use this normalization. Revision-only upgrades can retain verified
 rollback history, and installed revision 1 stays distinct from revision 2.
 
+An unrevisioned release such as 2.15.4 is written literally to the journal.
+A new CLI invocation reads its native VERSION as 2.15.4-1. For this single
+default-revision difference, rollback requires the installed SST package
+code and PSTAMP to identify the journal version in the GitHub index.
+Missing stamps, conflicting index versions and other revisions fail closed.
+This does not change the journal format or the checks on cached package data.
+
 Rollback checks that history matches the current version, verifies the old
 artifact again, and invokes pkgadd with overwrite policy. It never removes
 the current package first. A failed decompression or installation does not
