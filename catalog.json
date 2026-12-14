@@ -1,4 +1,4 @@
-{"signature":"9f7e250452158947058b882ff9561c3c14d8a9541be4504d44c1b23f86daf1fb27f608fe1eb835555aa89c33806fa482170f06b71ac3d268328e3c26a083890d",
+{"signature":"dcaa6c7899457fe0bbfccef7ed3b8293ce911d06c3afded71bddd4af8e9d28f8ddb1ba6418610d924c93c6e5acd5d814ae37ebda50f748c71db07ad36ea82f05",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -1322,6 +1322,36 @@
             "pstamp": "linux1797201711"
           }
         ]
+      },
+      {
+        "tag_name": "sunstorm-1.0.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTlsolc-1.0.4.sst-sunos5.7-sparc.pkg",
+            "size": 440320,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libsolcompat/releases/download/sunstorm-1.0.4/SSTlsolc-1.0.4.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:2ef651ec782d657252c0a07ffef6abf2db03acf30c9c2cf0eaa3cb5670b9cd5f",
+            "package_code": "SSTlsolc",
+            "dependencies": [],
+            "pstamp": "linux1797226115"
+          }
+        ]
+      },
+      {
+        "tag_name": "sstvfs-1.0.0",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTvfs-1.0.0.sst-sunos5.7-sparc.pkg",
+            "size": 20480,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libsolcompat/releases/download/sstvfs-1.0.0/SSTvfs-1.0.0.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:2a66acad07e9e01992b0057f2e7d1cf5e83199e1098de86e0d3e30934408bcbc",
+            "package_code": "SSTvfs",
+            "dependencies": [],
+            "pstamp": "linux1797226117"
+          }
+        ]
       }
     ],
     "libssh2": [
@@ -2445,6 +2475,27 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796795083"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-3.5.2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTrsync-3.5.2.sst-sunos5.7-sparc.pkg",
+            "size": 1014784,
+            "browser_download_url": "https://github.com/Sunstorm-Project/rsync/releases/download/sunstorm-3.5.2/SSTrsync-3.5.2.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:543cf8e8649c827c13dee678364d31e5ee2a765eed7dfa7acfee5945eef997c5",
+            "package_code": "SSTrsync",
+            "dependencies": [
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTossl",
+              "SSTvfs",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797226148"
           }
         ]
       }
