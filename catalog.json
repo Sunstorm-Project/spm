@@ -1,4 +1,4 @@
-{"signature":"1c2b6e17009370c8d340358b4c9a98b8ec16e7e2d0cd43ebbf13957ddbcf42db2f2a265743c5920089bc672c0c62c736d5a67d68eb47d0d295aa8e1ea8267100",
+{"signature":"8a47dcefc7fcbcbef6257c82677e55722642d9c75f4cc84941a970b5ed83ae45bd5680e041fd4bbde1f23a07b397161fe943ed894c30bc6021dfa4e27020b50a",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -1183,6 +1183,41 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796797323"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-2.63.4",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTrsvg-2.63.4.sst-sunos5.7-sparc.pkg.gz",
+            "size": 4329284,
+            "browser_download_url": "https://github.com/Sunstorm-Project/librsvg/releases/download/sunstorm-2.63.4/SSTrsvg-2.63.4.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:f2dc269f729cc5faf579122cb1b9fedf2cca132bcf7b2fd5b961f7fe6572b8e0",
+            "package_code": "SSTrsvg",
+            "dependencies": [
+              "SSTcairo",
+              "SSTexpat",
+              "SSTfbd",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTgdkpb",
+              "SSTglib",
+              "SSTgtxt",
+              "SSThbz",
+              "SSTjpeg",
+              "SSTlgcc",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTpango",
+              "SSTpixm",
+              "SSTxml2",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797214721"
           }
         ]
       }
