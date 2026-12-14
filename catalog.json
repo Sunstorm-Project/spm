@@ -1,4 +1,4 @@
-{"signature":"606d9c07ed32b309a75025045e658fabadd79693301136aa5ecc63f2dc6d278dc5f53e384e312d62ebbd342be7648f170fe97877b837b2be0517b1ba26a8f50d",
+{"signature":"108c9141c4de020d4937260192c73a333f0c412f93abe6725cb9395bb01ce73ebb2fb1f7f989df9b2c1330a676f9d6cbd0bd89deaca5b4cf2ce90a2b24935206",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -799,6 +799,28 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796796423"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-2.90.2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTglib-2.90.2.sst-sunos5.7-sparc.pkg.gz",
+            "size": 2164672,
+            "browser_download_url": "https://github.com/Sunstorm-Project/glib/releases/download/sunstorm-2.90.2/SSTglib-2.90.2.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:e6cd85c54f838c64f86d7cca483b7b1ff88edf267eaa7442b6bf54cb4c3edb95",
+            "package_code": "SSTglib",
+            "dependencies": [
+              "SSTgtxt",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlsolc",
+              "SSTpcre2",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797211311"
           }
         ]
       }
