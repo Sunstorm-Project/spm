@@ -1,4 +1,4 @@
-{"signature":"108c9141c4de020d4937260192c73a333f0c412f93abe6725cb9395bb01ce73ebb2fb1f7f989df9b2c1330a676f9d6cbd0bd89deaca5b4cf2ce90a2b24935206",
+{"signature":"1c2b6e17009370c8d340358b4c9a98b8ec16e7e2d0cd43ebbf13957ddbcf42db2f2a265743c5920089bc672c0c62c736d5a67d68eb47d0d295aa8e1ea8267100",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -1956,6 +1956,38 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796797323"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-1.58.3",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTpango-1.58.3.sst-sunos5.7-sparc.pkg.gz",
+            "size": 356923,
+            "browser_download_url": "https://github.com/Sunstorm-Project/pango/releases/download/sunstorm-1.58.3/SSTpango-1.58.3.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:39d1ca7e8aca35092e42692535487a9ec319a9ccdc66c9cfaa0e554d874095da",
+            "package_code": "SSTpango",
+            "dependencies": [
+              "SSTcairo",
+              "SSTexpat",
+              "SSTfbd",
+              "SSTfcfg",
+              "SSTft2",
+              "SSTglib",
+              "SSTgtxt",
+              "SSThbz",
+              "SSTlibfi",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTpixm",
+              "SSTxft",
+              "SSTxrnd",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797213173"
           }
         ]
       }
