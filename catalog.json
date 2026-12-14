@@ -1,4 +1,4 @@
-{"signature":"ef5bc8cb20a6ffb763c20a63a5f1ec5a0c6f3a9197a078c24ca3b4fac0db5619adc6018f70dbe5bd6e3d5e55d017db668ec6dd679b707bd11650becc76d31900",
+{"signature":"051e7bcd745b1bcff2f614f36190b5f84ddb3e8499dc82d43dc25dab73af51e5699706f25534809f2d7632e56f2eac1029db3a5954d0efb43f7ccc4910aa0203",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -506,6 +506,29 @@
               "SSTzlib"
             ],
             "pstamp": "linux1796796050"
+          }
+        ]
+      },
+      {
+        "tag_name": "sunstorm-2.17.1-2",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTfcfg-2.17.1-2.sst-sunos5.7-sparc.pkg.gz",
+            "size": 210493,
+            "browser_download_url": "https://github.com/Sunstorm-Project/fontconfig/releases/download/sunstorm-2.17.1-2/SSTfcfg-2.17.1-2.sst-sunos5.7-sparc.pkg.gz",
+            "digest": "sha256:6434ae4570b65f43cef09fcd4c3f01da1e59577ce506ce93540ee2cc8b164a9c",
+            "package_code": "SSTfcfg",
+            "dependencies": [
+              "SSTexpat",
+              "SSTft2",
+              "SSTgtxt",
+              "SSTliconv",
+              "SSTlpng",
+              "SSTlsolc",
+              "SSTzlib"
+            ],
+            "pstamp": "linux1797211702"
           }
         ]
       }
