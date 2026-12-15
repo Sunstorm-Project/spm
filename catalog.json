@@ -1,4 +1,4 @@
-{"signature":"dcaa6c7899457fe0bbfccef7ed3b8293ce911d06c3afded71bddd4af8e9d28f8ddb1ba6418610d924c93c6e5acd5d814ae37ebda50f748c71db07ad36ea82f05",
+{"signature":"88c71323a50a1b964d9b3cedd0121ed73a6c10e0d70d1663b96b5c004ea3c7d803511c2867b9bccb1084fc16b075eaae5113398f4decccd69279b130f68edb03",
 
   "schema": 1,
   "owner": "Sunstorm-Project",
@@ -1350,6 +1350,21 @@
             "package_code": "SSTvfs",
             "dependencies": [],
             "pstamp": "linux1797226117"
+          }
+        ]
+      },
+      {
+        "tag_name": "sstvfs-1.0.1",
+        "prerelease": true,
+        "assets": [
+          {
+            "name": "SSTvfs-1.0.1.sst-sunos5.7-sparc.pkg",
+            "size": 20480,
+            "browser_download_url": "https://github.com/Sunstorm-Project/libsolcompat/releases/download/sstvfs-1.0.1/SSTvfs-1.0.1.sst-sunos5.7-sparc.pkg",
+            "digest": "sha256:094b9b90f803a9feffb83163345f982e93eba0e1382bd4681421f6cc7ec862b0",
+            "package_code": "SSTvfs",
+            "dependencies": [],
+            "pstamp": "linux1797310512"
           }
         ]
       }
